@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="th" class="d3">
+<head>
+<meta charset="utf-8">
+<title>สถานีไอที: แผนที่สายงานและเงินเดือน IT</title>
+<meta name="claude:search" content="A 3D career map of twenty-two IT career paths, drawn as a miniature city: pick a path, then scroll or press Next as its train climbs from Junior to Principal. Each of the 104 stations is an office diorama beside a card of duties, skills and next steps. A six-question quiz suggests three paths, and two paths can be compared side by side. Also a career ladder, roadmap or job guide. In Thai with English technical terms.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Mitr:wght@400;500;600&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='8' width='48' height='46' rx='17' fill='%23ff7a59'/%3E%3Crect x='14' y='17' width='36' height='22' rx='10' fill='%23fff'/%3E%3Ccircle cx='25' cy='28' r='4.5' fill='%232a2760'/%3E%3Ccircle cx='39' cy='28' r='4.5' fill='%232a2760'/%3E%3C/svg%3E">
+<script>{let t;try{t=localStorage.getItem('itmap-theme')}catch(_){}document.documentElement.dataset.theme=t==='dark'?'dark':'light'}</script>
+<style>
+/* ---------- พื้นฐาน สี และรายชื่อหน้าแรก ---------- */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1830);--ink:light-dark(#15202e,#f1f4fa);--card:light-dark(#fff,#18243f);--soft:light-dark(#4e5a68,#aebbd2);--rule:light-dark(#dbe0e4,#31415f);--sign:light-dark(#15202e,#0a1225);--hov:light-dark(#edf1f3,#253452);--c:#15181b;--t:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{line-height:1.25;font-weight:700;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.r{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--t);font-weight:700;font-size:15px;line-height:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[style*="--c:"]{--a:light-dark(var(--c),color-mix(in oklab,var(--c),#fff 42%))}
+.r svg,#bar .r svg{width:56%;height:56%;margin:0!important}
+@media(min-width:641px){.hero .lines{max-width:470px}.hero .lines a{height:38px;font-size:14px;gap:7px;padding-right:12px}.hero .lines .r{width:28px;height:28px}}@media(min-width:641px) and (max-height:820px){.hero .lines a{height:33px;font-size:13px;padding:2px 10px 2px 3px}.hero .lines .r{width:27px;height:27px}.hero .lines{gap:5px}.hero .lines h2{margin-bottom:2px;font-size:13px}.hero h1{font-size:34px}.hero .ask{min-height:40px}}@media(min-width:641px) and (max-height:750px){.hero h1{font-size:30px;margin-bottom:4px}.hero p:not(.hint){display:none}.hero .hint{margin-top:2px;font-size:13px}.hero h2{margin-top:5px}.hero .lines a{height:31px}}
+#hero{display:grid;gap:6px;margin-top:14px;max-width:420px}
+.hero .cat{background:var(--card);border-radius:16px;box-shadow:0 1px 3px rgb(0 0 0/.16)}
+.hero .cat h2{margin:0;font-size:16px}
+.cat button{width:100%;min-height:48px;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 16px;border:0;border-radius:16px;background:none;color:var(--ink);font:inherit;font-weight:600;text-align:left;cursor:pointer}.cat button:hover{background:var(--hov)}
+.cat button>span:first-child{flex:1}.cat button>svg{width:18px;height:18px;flex:none;transition:rotate .25s}.cat [aria-expanded=true]>svg{rotate:180deg}
+.stack{display:flex;transition:opacity .2s}.stack .r{width:26px;height:26px;margin-left:-6px;box-shadow:0 0 0 2px var(--card)}.stack svg{width:14px;height:14px}.cat [aria-expanded=true] .stack{opacity:0}
+.fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .28s cubic-bezier(.2,.7,.2,1),visibility .28s}.fold>div{overflow:hidden;min-height:0}.fold.on{grid-template-rows:1fr;visibility:visible}
+.hero .cat .lines{max-width:none;gap:6px;padding:2px 12px 14px}.hero .cat .lines a{height:40px;font-size:15px;gap:8px;padding:0 14px 0 5px;box-shadow:inset 0 0 0 1px var(--rule)}.hero .cat .lines .r{width:30px;height:30px}
+@media(min-width:641px){main>.hero{align-items:start}.hero .card{margin-top:clamp(0px,calc(50vh - 330px),160px)}}
+@media(max-width:640px){#hero{max-width:none}.hero .cat{box-shadow:inset 0 0 0 1px var(--rule)}.hero .cat .lines a{height:44px}}
+@media(prefers-reduced-motion:reduce){.fold,.stack,.cat button>svg{transition:none}}
+
+/* ---------- แถบบน เมนู ป้าย และหน้าแรก ---------- */
+#gl{position:fixed;top:0;left:0;width:100%;height:100%;display:block}
+#bar{position:fixed;z-index:3;top:0;left:0;right:0;height:64px;color:var(--ink);pointer-events:none;display:flex;align-items:center;gap:10px;padding:0 max(12px,2vw)}
+#bar button,#bar .home{display:flex;align-items:center;gap:10px;height:44px;border:0;border-radius:22px;font:inherit;font-size:16px;font-weight:600;line-height:1;color:var(--ink);background:var(--card);box-shadow:0 2px 10px rgb(20 32 50/.16);pointer-events:auto;text-decoration:none;cursor:pointer}
+#bar .home{padding:0 16px 0 12px}#bar button{padding:0 14px 0 5px;white-space:nowrap}#bar button.none{padding-left:18px}
+#bar button:hover,#bar .home:hover{background:var(--hov)}#bar .r{width:34px;height:34px;font-size:13px}#bar svg{width:20px;height:20px;flex:none}
+#bar .askme{margin-left:auto;padding:0 18px;background:var(--ink);color:var(--bg)}#bar .askme:hover{background:var(--ink);opacity:.88}#steps:not([hidden])~.askme{margin-left:0}#bar #vs{padding:0 16px 0 12px}
+.pop .askme{width:100%;margin-bottom:14px}@media(max-width:1240px){#vs span{display:none}#bar #vs{padding:0 12px}}
+#bar :focus-visible,#steps :focus-visible{outline-color:var(--ink);outline-offset:-3px}
+#steps{pointer-events:auto;margin:0 auto!important;padding:0 14px!important;background:var(--card);border-radius:26px;box-shadow:0 2px 10px rgb(20 32 50/.16);width:min(560px,48vw);display:flex;justify-content:center;list-style:none;margin:0;padding:0}#steps[hidden]{display:none}
+#steps li{flex:1;position:relative}#steps li+li::before{content:"";position:absolute;top:13px;right:50%;width:100%;height:3px;background:var(--rule)}
+#steps a{position:relative;z-index:1;display:grid;justify-items:center;align-content:center;gap:3px;height:52px;font-size:13px;line-height:1.3;color:var(--soft);text-decoration:none;border-radius:8px;white-space:nowrap}
+#steps i{width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--rule);transition:.25s}
+#steps{--b:light-dark(var(--c),color-mix(in oklab,var(--c),#fff 42%))}#steps .on::before{background:var(--b)!important}#steps .on i{border-color:var(--b)}#steps a:hover{color:var(--ink)}
+#steps [aria-current]{color:var(--ink);font-weight:700}#steps [aria-current] i{background:var(--b);border-color:var(--b);box-shadow:0 0 0 4px color-mix(in srgb,var(--b) 25%,transparent)}
+.pop{position:fixed;inset:64px auto auto max(12px,2vw);width:min(1120px,calc(100vw - 24px));max-height:calc(100dvh - 80px);overflow:auto;margin:0;padding:20px 22px;border:0;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 18px 50px rgb(0 0 0/.35)}
+.pop>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:16px 14px}
+.pop h2{font-size:14px;color:var(--soft);font-weight:600;margin:0 0 4px 8px}
+.pop a{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 8px;border-radius:24px;text-decoration:none;font-size:15px;line-height:1.3}
+.pop a:hover{background:var(--hov)}.pop [aria-current]{background:var(--c);color:var(--t)}.pop .r{width:36px;height:36px;font-size:13px}
+@media(max-width:1000px){#steps li{flex-basis:92px}}
+@media(max-width:820px){
+ #bar .askme{display:none}
+ #bar{gap:8px}#now{flex:1;justify-content:flex-start!important}#now svg{margin-left:auto}#bar #vs{order:0;margin:0;padding:0 12px}#vs span{display:none}#steps{order:1}#bar .home{padding:0 12px}#bar .home span{display:none}
+ #bar{height:auto;flex-wrap:wrap;gap:6px 8px;padding-block:8px}#steps{flex:1 0 100%;width:auto}#steps li{flex:1}
+}
+#pins div{position:fixed;z-index:1;top:0;left:0;opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;max-width:250px;background:#fff;color:#15181b;border-radius:20px;padding:5px 14px 5px 5px;font-size:15px;font-weight:600;line-height:1.35;box-shadow:0 4px 14px rgb(0 0 0/.22)}
+#pins div::after{content:"";position:absolute;top:100%;left:var(--x,50%);width:2px;height:var(--h,0);background:#fff;box-shadow:0 0 0 1px rgb(0 0 0/.18)}
+#pins b,.acts b{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);color:var(--t);font-size:14px;line-height:1}
+@media(max-width:640px){#pins div{padding:3px}#pins span{display:none}}
+main{position:relative;z-index:1;pointer-events:none}
+main>section{min-height:104vh;display:flex;align-items:center;padding:76px 16px 24px max(4vw,16px)}main>section[hidden]{display:none}
+.card{pointer-events:auto;width:min(420px,46vw);background:var(--card);border-radius:20px;overflow:clip;box-shadow:0 18px 44px rgb(0 0 0/.2)}
+.hero .card{background:none;box-shadow:none;overflow:visible;width:min(502px,46vw)}
+.hero h1{font-size:clamp(36px,4.6vw,56px);line-height:1.12;margin-bottom:12px}
+.hero p{font-size:18px;line-height:1.55;max-width:400px;margin-bottom:18px}
+.hero h2{font-size:14px;font-weight:600;line-height:1.4;margin:12px 0 5px}
+.lines{display:flex;flex-wrap:wrap;gap:6px}
+.lines a{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 5px;border-radius:22px;background:var(--card);text-decoration:none;font-size:15px;font-weight:500;line-height:1;box-shadow:0 1px 3px rgb(0 0 0/.16);transition:background .15s,color .15s}
+.lines a:hover,.lines a:focus-visible{background:var(--c);color:var(--t)}.lines a:hover .r{background:var(--t);color:var(--c)}.lines .r{width:34px;height:34px;font-size:13px}
+#gl.hit{cursor:pointer}
+.hero .ask{background:var(--ink);color:var(--bg);border-color:var(--ink);margin-bottom:4px}.hero .hint{font-size:14px;line-height:1.45;margin:6px 0 0;max-width:none}.hero .ask:hover{opacity:.88}
+@media(max-height:860px) and (min-width:641px){main>section{padding-block:66px 10px}.hero h1{font-size:42px;margin-bottom:8px}.hero p{font-size:16px;margin-bottom:8px}.hero h2{margin:8px 0 3px}.lines{gap:5px 6px}}
+@media(max-width:1000px){.hero .card{background:var(--bg);padding:20px;width:min(460px,56vw)}.lines a{box-shadow:inset 0 0 0 1px var(--rule)}}
+@media(max-width:640px){
+ main>section{align-items:flex-end;min-height:125vh;padding:45vh 12px 16px}
+ .card,.hero .card{width:100%}
+ main>.hero{min-height:0;padding:calc(56px + 38vh) 0 0}
+ .hero .card{padding:22px 16px 28px;border-radius:22px 22px 0 0}
+ .hero h1{font-size:34px}.hero p{font-size:16px;max-width:none;margin-bottom:10px}
+}
+
+/* ---------- การ์ด แบบทดสอบ และหน้าเทียบ ---------- */
+.head{background:var(--c);color:var(--t);padding:20px 20px 18px;display:flex;gap:14px;align-items:center}
+.head h2{font-size:26px;line-height:1.15}.head small{display:block;font-size:14px;line-height:1.4;margin-top:3px}
+.head .r{background:var(--t);color:var(--c);width:48px;height:48px;font-size:16px}
+.body{padding:16px 20px 18px;display:grid;gap:14px}
+.body h3{font-size:14px;font-weight:600;color:var(--soft);line-height:1.4;margin-bottom:6px}
+.body .lead{font-size:19px;font-weight:600;line-height:1.45}
+.aka{font-size:14px;line-height:1.5;color:var(--soft)}
+.acts{list-style:none;margin:0;padding:0;display:grid;gap:6px}.acts li{display:flex;gap:10px;align-items:center;line-height:1.4}
+@media(min-width:641px){.d3 .acts{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}.body>.aka{margin-bottom:-6px}.chips li{font-size:14px;line-height:1.4;padding:4px 10px;border-radius:8px;background:color-mix(in oklab,var(--a) 13%,transparent)}
+.goal{background:color-mix(in srgb,var(--a) 15%,var(--card));border-radius:14px;padding:12px 14px}.goal h3{color:var(--ink);margin-bottom:2px}.goal p{line-height:1.5}
+.mix{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px}.mix i,.key i{background:var(--a)}.mix i+i,.key span+span i{opacity:.55}.mix i+i+i,.key span+span+span i{opacity:.28}
+.key{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;line-height:1.5;margin-top:6px}.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.fork{list-style:none;margin:0;padding:0;display:grid;gap:4px}.fork a{display:flex;gap:10px;align-items:center;min-height:48px;padding:5px 8px 5px 6px;margin-inline:-6px;border-radius:14px;text-decoration:none;font-size:14px;line-height:1.35}
+.fork b{display:block;font-size:15px}.fork a:hover,.fork [aria-current]{background:var(--hov)}.fork .r{width:36px;height:36px;font-size:13px}
+.foot{display:flex;gap:8px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:6px 18px;border-radius:24px;text-decoration:none;font-size:16px;font-weight:600;line-height:1.25;border:2px solid var(--rule);background:none;color:inherit;font-family:inherit;cursor:pointer}
+.btn:hover{border-color:currentColor}.btn.go{flex:1;background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn.go:hover{opacity:.88}.btn.back{padding:0;width:52px;flex:none}.btn svg{width:18px;height:18px;flex:none}
+.line .in{padding:22px 20px 20px;display:grid;gap:16px}.line .top{background:var(--c);color:var(--t);padding:22px 20px 20px}
+.line h2{font-size:clamp(28px,3vw,36px);line-height:1.15;margin-bottom:8px}.line .top p{font-size:17px;line-height:1.5}
+.line h3{font-size:14px;font-weight:600;line-height:1.4;color:var(--soft);margin-bottom:2px}
+.ladder{list-style:none;margin:0 -8px;padding:0;position:relative}.ladder::before{content:"";position:absolute;left:18px;top:22px;bottom:22px;width:4px;background:var(--a)}
+.ladder a{position:relative;display:flex;align-items:center;gap:14px;min-height:44px;padding:4px 10px 4px 12px;border-radius:12px;text-decoration:none;line-height:1.3;font-weight:600}.ladder a:hover{background:var(--hov)}
+.ladder i{width:16px;height:16px;flex:none;border-radius:50%;background:var(--card);border:4px solid var(--a)}.ladder small{margin-left:auto;font-size:14px;font-weight:400;color:var(--soft);white-space:nowrap}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+dialog{border:0;padding:0;border-radius:20px;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 32px);box-shadow:0 24px 70px rgb(0 0 0/.45)}dialog::backdrop{background:rgb(10 14 18/.62)}
+#cmp{width:min(920px,calc(100vw - 24px))}
+.dh{position:sticky;top:0;z-index:2;background:var(--card);display:flex;align-items:center;gap:12px;padding:14px 14px 12px 22px;box-shadow:0 1px 0 var(--rule)}.dh h2{font-size:22px;flex:1}
+.x0{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--hov);color:inherit;font:inherit;font-size:22px;line-height:1;cursor:pointer}
+.db{padding:18px 22px 22px;display:grid;gap:14px}.db>p{line-height:1.55}
+.prog{height:6px;border-radius:3px;background:var(--hov);overflow:hidden}.prog i{display:block;height:100%;background:var(--ink);transition:width .25s}
+.opts{display:grid;gap:8px}.opts button{min-height:56px;padding:10px 18px;border:2px solid var(--rule);border-radius:16px;background:none;color:inherit;font:inherit;font-size:16px;line-height:1.4;text-align:left;cursor:pointer}.opts button:hover,.opts [aria-pressed=true]{border-color:var(--ink);background:var(--hov)}
+.res{display:grid;gap:10px}.res article{border-radius:16px;overflow:clip;box-shadow:0 0 0 1px var(--rule)}.res header{background:var(--c);color:var(--t);display:flex;align-items:center;gap:12px;padding:10px 14px}.res header .r{background:var(--t);color:var(--c);width:38px;height:38px;font-size:13px}.res h3{font-size:18px;line-height:1.25;flex:1}.res .t{padding:10px 14px 12px;display:grid;gap:8px;line-height:1.5}.res .t a{justify-self:start;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+.dh h2:focus{outline:none}
+.best{border-radius:18px;overflow:clip;box-shadow:0 0 0 2px var(--c)}.best header{background:var(--c);color:var(--t);display:flex;align-items:center;gap:14px;padding:16px 18px}.best header .r{background:var(--t);color:var(--c);width:52px;height:52px}.best h3{font-size:24px;line-height:1.2}.best small{font-size:14px}
+.best .t{padding:14px 18px 18px;display:grid;gap:12px;line-height:1.5}.best ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}.best li{display:flex;gap:10px}.best li::before{content:"";flex:none;width:7px;height:12px;margin:4px 3px 0;border:solid var(--a);border-width:0 3px 3px 0;rotate:42deg}
+.near{display:grid;gap:8px}.near h3{font-size:15px}.near a{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 14px 8px 10px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--rule);text-decoration:none;line-height:1.35}.near a:hover{background:var(--hov)}.near .r{width:40px;height:40px}.near span:nth-child(2){flex:1}.near b{display:block}.near small{font-size:14px;color:var(--soft)}.near a>svg{width:18px;height:18px;flex:none}
+.split{background:var(--hov);border-radius:14px;padding:12px 14px;line-height:1.5}
+.acts3{display:flex;flex-wrap:wrap;gap:8px}.acts3 .btn{min-height:44px;font-size:15px;padding:4px 16px}
+.lv5{display:flex;flex-wrap:wrap;gap:6px}.lv5 .btn{min-height:44px;padding:4px 16px;font-size:15px}
+.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.two2>*{min-width:0}
+.two2 select{width:100%;height:48px;border:0;border-radius:14px;padding:0 10px;background:var(--c);color:var(--t);font:inherit;font-size:16px;font-weight:600;cursor:pointer}.two2 option{background:var(--card);color:var(--ink)}
+.cell{padding:12px 0;border-top:1px solid var(--rule);line-height:1.5}.cell h3{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:5px}.cell h4{margin:0;font-size:19px;line-height:1.3}
+.cell .same{font-weight:700}
+@media(max-width:640px){.dh{padding-left:16px}.db{padding:14px 16px 18px}.two2{gap:0 12px}.cell{font-size:15px}.cell h4{font-size:17px}}
+.done .card{padding:24px 22px;display:grid;gap:12px}.done h2{font-size:28px}.done .btn{justify-content:flex-start;text-align:left}
+@media(max-width:640px){.foot,.in>.go{position:sticky;bottom:0;z-index:1}.foot{background:var(--card);margin:0 -16px -16px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--rule)}.in>.go{bottom:12px}.body{padding:14px 16px 16px;gap:12px}.head{padding:14px 16px}.head h2{font-size:21px}.body .lead{font-size:16px}
+.fork{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}.fork a{flex-direction:column;gap:6px;text-align:center;font-size:0}.fork b{font-size:13px;line-height:1.3}}
+
+/* ---------- ท้ายหน้าและจอขนาดต่าง ๆ ---------- */
+#end{position:relative;z-index:2;background:var(--bg);padding:clamp(40px,6vw,80px) max(5vw,16px)}
+#end>div{max-width:1240px;margin:auto;display:grid;gap:clamp(36px,5vw,64px)}
+#end h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:18px}
+.move{display:grid;gap:20px}.move label{display:block;font-weight:600;margin-bottom:6px}.move select{width:100%;max-width:420px;height:52px;padding:0 14px;border:2px solid var(--rule);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}#cnt{margin-top:12px;max-width:46ch}
+#links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;align-content:start}
+#links a{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;height:100%;align-content:start;align-items:center;padding:16px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--rule);text-decoration:none;line-height:1.5}#links a:hover{background:var(--hov)}
+.pr2{display:flex}.pr2 .r{width:38px;height:38px;box-shadow:0 0 0 2px var(--card)}.pr2 .r+.r{margin-left:-8px}#links b{font-size:17px;line-height:1.35}#links .d{grid-column:1/-1;margin-top:6px;font-size:15px;color:var(--soft)}#links small{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}#links small svg{width:16px;height:16px}
+.names{list-style:none;margin:0;padding:0;columns:3 300px;column-gap:40px}.names li{break-inside:avoid;padding:14px 0;border-top:1px solid var(--rule)}.names b{display:block;font-size:17px;line-height:1.4}.names span{display:block;color:var(--soft);font-size:15px;line-height:1.6;margin-top:2px}
+@media(min-width:900px){.move{grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:48px}.move>div{position:sticky;top:88px;align-self:start}#end .move h2{font-size:28px}}@media(max-width:360px){.lv5 .btn{font-size:12px!important}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px 40px}#end .two h2{font-size:22px;margin-bottom:10px}
+.two p{max-width:62ch}.two p+p{margin-top:12px}
+.two dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px}.two dt{font-weight:600}.two dd{margin:0;color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}#end>div>.note{max-width:90ch}
+/* แถบบนมีพื้นทึบเมื่ออยู่ส่วนอ่าน ตัวหนังสือจะได้ไม่ลอดใต้ปุ่ม */
+#bar.solid{background:var(--bg);box-shadow:0 1px 0 var(--rule)}#bar.solid .home,#bar.solid button:not(.askme){box-shadow:inset 0 0 0 1px var(--rule)}
+@media(max-width:1100px){#steps:not([hidden])~.askme{display:none}}
+.lv5{flex-wrap:nowrap;gap:0;border-radius:24px;box-shadow:inset 0 0 0 2px var(--rule);max-width:560px}.lv5 .btn{flex:1;border:0;padding:4px 6px}
+@media(max-width:640px){.lv5 .btn{font-size:13px;padding:4px 2px}.in>.go{bottom:0;box-shadow:0 0 0 12px var(--card)}}
+/* มือถือแนวนอนและจอเตี้ย */
+@media(min-width:641px) and (max-height:560px){#bar{height:56px}#bar .home span{display:none}#bar .home{padding:0 12px}main>section{padding-block:64px 12px}.card{width:min(420px,50vw)}
+.head{padding:10px 16px}.head h2{font-size:20px}.head .r{width:38px;height:38px}.body{padding:12px 16px;gap:10px}.body .lead{font-size:16px}.line .top{padding:14px 16px}.line h2{font-size:24px;margin-bottom:4px}.line .top p{font-size:15px}.line .in{padding:12px 16px 14px;gap:12px}
+.foot{position:sticky;bottom:0;z-index:1;background:var(--card);margin:0 -16px -12px;padding:8px 16px;box-shadow:0 -1px 0 var(--rule)}.foot .btn{min-height:44px}.in>.go{position:sticky;bottom:12px;min-height:44px}.move>div{position:static}#pins div{padding:3px}#pins span{display:none}.d3 .acts{position:static;clip-path:none;width:auto;height:auto}}
+
+/* ================= ธีมเมืองของเล่น ================= */
+:root{--bg:light-dark(#eaf7ff,#211c52);--ink:light-dark(#2a2760,#fbf8ff);--card:light-dark(#fff,#2f2a6b);--soft:light-dark(#5f5c8c,#c5c0ee);--rule:light-dark(#dcdcf2,#4d4793);--hov:light-dark(#eeeeff,#3e3884);--sun:#ffd23f;--sunlo:#dd9f00;--edge:light-dark(#c9c9ea,#19153f);--on:#2a2760;--disp:"Mitr","Anuphan",system-ui,sans-serif}
+body{font-family:"Anuphan",system-ui,sans-serif}
+h1,h2,h3,.btn,#bar button,#bar .home,#steps a,.head small,.x0{font-family:var(--disp)}
+h1,h2{font-weight:600;line-height:1.35}
+::selection{background:var(--sun);color:var(--on)}
+
+/* ปุ่มของเล่น: มีขอบหนาด้านล่าง กดแล้วยุบ */
+.btn,#bar button,#bar .home,.tile,.lines a,.opts button,.x0{--lo:var(--edge);--d:4px;box-shadow:0 var(--d) 0 var(--lo);transition:translate .12s,box-shadow .12s,background .15s,color .15s}
+.btn:active,#bar button:active,#bar .home:active,.tile:active,.lines a:active,.opts button:active,.x0:active{translate:0 var(--d);box-shadow:0 0 0 var(--lo)}
+.btn{border:0;background:var(--card);box-shadow:inset 0 0 0 2px var(--rule),0 var(--d) 0 var(--lo);font-weight:500}
+.btn:active{box-shadow:inset 0 0 0 2px var(--rule)}
+.btn.go,.hero .ask,#bar .askme{--lo:var(--sunlo);background:var(--sun);color:var(--on);box-shadow:0 var(--d) 0 var(--lo)}
+.btn.go:hover,.hero .ask:hover,#bar .askme:hover{opacity:1;background:#ffdd6b}
+.btn:hover{background:var(--hov)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.foot{padding-bottom:4px}
+
+/* แถบบน */
+#bar button,#bar .home{font-weight:500}
+#bar .ib{padding:0 12px;flex:none}#bar .ib svg{width:22px;height:22px}#bar #book{font-size:15px;gap:7px}
+#bar .askme+#vs{margin-left:0}
+#steps{box-shadow:0 4px 0 var(--edge)}#steps i{width:16px;height:16px}#steps a{font-weight:400}#steps [aria-current]{font-weight:500}
+#bar.solid{background:var(--bg);box-shadow:none}#bar.solid .home,#bar.solid button:not(.askme){box-shadow:0 4px 0 var(--edge)}
+@media(max-width:1400px){#steps:not([hidden])~.askme{display:none}}
+.pop{border-radius:28px;box-shadow:0 6px 0 var(--edge),0 24px 60px rgb(42 39 96/.35);padding:22px}
+.menutop{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.pop .menutop .btn{width:auto;margin:0;flex:1 1 200px}
+.pop h2{font-size:15px;font-weight:500}
+
+/* หน้าแรก */
+.hero h1{font-size:clamp(32px,3.7vw,50px);line-height:1.32;margin-bottom:8px}
+.hero p{font-size:17px;max-width:430px;margin-bottom:14px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}.cta .btn{min-height:52px;margin:0;padding:6px 22px}.cta svg{width:22px;height:22px}
+#hero{display:block;max-width:min(436px,100%);margin:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
+.tile{--lo:color-mix(in oklab,var(--g),#2a2760 32%);--d:5px;display:grid;justify-items:start;align-content:space-between;gap:10px;min-height:88px;padding:12px;border:0;border-radius:20px;background:var(--g);color:var(--on);font:500 15px/1.3 var(--disp);text-align:left;cursor:pointer}
+.tile:hover{background:color-mix(in oklab,var(--g),#fff 22%)}
+.tile .stack .r{width:28px;height:28px;margin-left:-8px;box-shadow:0 0 0 2px var(--g)}.tile .stack .r:first-child{margin-left:0}.tile .stack svg{width:15px;height:15px}
+.tile[aria-expanded=true]{translate:0 var(--d);box-shadow:0 0 0 4px var(--ink)}
+.fold{margin-top:0}#hero .lines{gap:8px;padding:20px 3px 8px;max-width:none}
+#hero .lines a{height:44px;font-size:15px;font-weight:600;padding:0 15px 0 6px}#hero .lines .r{width:32px;height:32px}
+#hero .lines a:hover,#hero .lines a:focus-visible{--lo:color-mix(in oklab,var(--c),#2a2760 35%)}
+@media(max-width:1000px){.hero .card{border-radius:28px;background:var(--bg)}.tiles{gap:12px 8px}.tile{font-size:14px;padding:11px 10px}}
+@media(max-width:820px) and (min-width:641px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:641px) and (max-height:760px){.hero h1{font-size:32px}.cta{margin-bottom:14px}.tile{min-height:70px;padding:9px 12px;gap:5px}.hero p:not(.hint){display:block;font-size:15px}}
+
+/* การ์ดเป็นตั๋วรถไฟ */
+.card{border-radius:28px}
+.line .top,.head{position:relative}
+.head h2{font-weight:600;font-size:24px;line-height:1.35}.head small{font-size:14px}
+.head .r{width:56px;height:56px;border-radius:20px}
+.line h2{line-height:1.35}
+@media(min-width:641px){
+ main>section:not(.hero){filter:drop-shadow(0 6px 0 var(--edge)) drop-shadow(0 18px 26px rgb(42 39 96/.22))}
+ .card{box-shadow:none}
+ main>section[data-k] .card{-webkit-mask:radial-gradient(circle 11px at 0 calc(100% - 92px),#0000 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% calc(100% - 92px),#0000 97%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 calc(100% - 92px),#0000 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 11px at 100% calc(100% - 92px),#0000 97%,#000) 100% 0/51% 100% no-repeat}
+ main>section[data-k] .foot{border-top:3px dotted var(--rule);padding-top:18px;margin-top:4px}
+}
+.body .lead{font-weight:600}.body h3,.line h3{font-weight:500}
+.chips li{border-radius:999px;padding:4px 12px;font-weight:500;background:color-mix(in oklab,var(--a) 17%,var(--card))}
+.goal{border-radius:20px}.mix{height:14px;border-radius:7px}
+.ladder a{font-weight:600;border-radius:16px}.ladder i{width:18px;height:18px}.ladder .been i{background:var(--a)}
+.stamp{flex:none;margin:-6px -4px -6px auto;width:66px;height:66px;rotate:-14deg;display:none;color:var(--t)}
+.been .stamp{display:block}.been.fresh .stamp{animation:stamp .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes stamp{0%{scale:2.6;opacity:0}60%{scale:.9;opacity:1}}
+#pins div{border-radius:18px;color:#2a2760;font-weight:600;box-shadow:0 4px 0 rgb(42 39 96/.25)}
+
+/* หน้าต่าง */
+dialog{border-radius:32px;box-shadow:0 8px 0 var(--edge),0 30px 80px rgb(20 16 60/.45)}dialog::backdrop{background:rgb(42 39 96/.55)}
+dialog[open]{animation:pop .32s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{scale:.92;opacity:0}}
+.dh{box-shadow:none;padding-top:18px}.dh h2{font-size:23px}
+.x0{--d:3px;background:var(--hov)}
+.prog{overflow:visible;height:12px;border-radius:6px;margin:26px 22px 8px 0;background:var(--rule)}.prog i{position:relative;border-radius:6px;background:var(--sun);transition:width .5s cubic-bezier(.3,1.3,.5,1)}.prog .bot{position:absolute;right:-22px;bottom:-5px;width:44px;height:44px}
+.opts{gap:12px}.opts button{border:0;border-radius:20px;background:var(--hov);font-weight:600}.opts button:hover,.opts [aria-pressed=true]{background:var(--sun);color:var(--on);--lo:var(--sunlo)}
+.best{border-radius:24px}.near a{border-radius:20px}.split{border-radius:18px}
+.lv5{box-shadow:none;background:var(--hov);padding:4px}.lv5 .btn{box-shadow:none;background:none;--d:0px}.lv5 .btn[aria-pressed=true]{background:var(--ink)}
+.two2 select{border-radius:18px}
+.bot{display:block;overflow:visible}.bot .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}@keyframes blink{0%,94%,100%{scale:1}97%{scale:1 .1}}
+.done .bot{width:92px;height:92px;margin-bottom:-6px}
+
+/* สมุดตราประทับ */
+#pass{width:min(820px,calc(100vw - 24px))}
+.sumup{display:flex;align-items:center;gap:16px}.sumup .bot{width:68px;height:68px;flex:none}.sumup b{font:600 22px/1.4 var(--disp);display:block}
+.pg h3{font:500 16px/1.4 var(--disp);margin-bottom:8px}.pg ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+.pg a{display:grid;justify-items:center;gap:4px;padding:10px 4px;border-radius:20px;text-decoration:none;text-align:center;font-size:14px;font-weight:600;line-height:1.35}.pg a:hover{background:var(--hov)}
+.pg small{font-weight:400;color:var(--soft);font-size:13px}
+.ring{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:conic-gradient(var(--a) calc(var(--n)*20%),var(--rule) 0)}
+.ring>span{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--card);color:var(--soft)}.ring svg{width:28px;height:28px}
+.has .ring>span{color:var(--a)}.full .ring{rotate:-10deg}.full .ring>span{background:var(--c);color:var(--t)}
+
+/* ท้ายหน้า */
+#end{padding-top:clamp(60px,7vw,100px)}
+#end::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:clamp(36px,6vw,84px);background:var(--bg);-webkit-mask:var(--hill) center/100% 100%;mask:var(--hill) center/100% 100%;--hill:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'%3E%3Cpath d='M0 80V46C120 4 250 4 380 40S640 82 780 38 1060 2 1200 44V80z'/%3E%3C/svg%3E")}
+#links a{border-radius:24px;box-shadow:0 5px 0 var(--edge);transition:translate .15s,box-shadow .15s}#links a:hover{background:var(--card);translate:0 -3px;box-shadow:0 8px 0 var(--edge)}#links a:active{translate:0 5px;box-shadow:none}
+#links b,.names b{font-family:var(--disp);font-weight:500}
+.move select{border:0;border-radius:20px;box-shadow:0 4px 0 var(--edge)}
+.names{columns:3 290px;column-gap:14px}.names li{border:0;border-radius:24px;padding:16px 18px;margin-bottom:14px;background:light-dark(#fff3c4,#4a3f86)}.names li:nth-child(4n+2){background:light-dark(#ffe0ea,#5a3a80)}.names li:nth-child(4n+3){background:light-dark(#d5f5d6,#2f5277)}.names li:nth-child(4n){background:light-dark(#dfe2ff,#3d418f)}.names span{color:var(--ink)}
+#end .two h2{font-size:21px}
+#fx{position:fixed;inset:0;width:auto;height:auto;border:0;padding:0;margin:0;background:none;overflow:hidden;pointer-events:none}#fx i{position:absolute;width:12px;height:16px;border-radius:4px}
+
+@media(max-width:820px){#bar #vs{display:none}#bar{gap:8px 8px}#bar .ib{padding:0 11px}#now span{overflow:hidden;text-overflow:ellipsis}#now{min-width:0}}
+@media(min-width:821px){#menuvs{display:none}}
+@media(max-width:640px){
+ .hero .card{border-radius:32px 32px 0 0;padding:24px 16px 34px}.hero h1{font-size:30px}.cta .btn{flex:1 1 auto;padding:6px 16px}
+ #hero{max-width:none}.tile{min-height:92px}.tile .stack .r{width:24px;height:24px;margin-left:-9px}.tile .stack svg{width:13px;height:13px}
+ .card{box-shadow:0 10px 30px rgb(42 39 96/.25)}.head h2{font-size:20px}.head .r{width:46px;height:46px;border-radius:16px}.stamp{width:54px;height:54px}
+ .foot{padding-bottom:calc(14px + env(safe-area-inset-bottom))}.names{columns:1}
+}
+#now.none~.askme{display:none}#steps[hidden]~#vs{margin-left:auto}#now:not(.none)~#steps[hidden]~#vs{margin-left:0}
+@media(max-width:820px){#now.none{flex:0 1 auto}#now.none~#book{margin-left:auto}}
+@media(max-width:640px){.tile{font-size:13px}}
+
+/* ================= เงินเดือนและหน้าที่ ================= */
+@media(min-width:641px){.card{width:min(456px,46vw)}}
+.body{gap:13px}
+.pay{padding:12px 16px 11px;border-radius:20px;background:light-dark(#fff3c4,#4a3f86)}
+.body .pay h3{color:var(--ink);margin:0}
+.amt{font:600 25px/1.4 var(--disp);font-variant-numeric:tabular-nums}.amt small{font:500 14px/1 "Anuphan",sans-serif}
+.prange{position:relative;height:10px;border-radius:5px;margin:5px 0 7px;background:light-dark(#f3dc8a,#352d6b)}.prange i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--a)}
+.psrc{font-size:13px;line-height:1.5}.psrc b{font-weight:600}
+.duty ul,.dl{list-style:none;margin:0;padding:0;display:grid;gap:4px}.duty li,.dl li{position:relative;padding-left:18px;line-height:1.5;font-size:15px}.duty li::before,.dl li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:3px;background:var(--a)}
+.own{margin-top:8px;font-size:15px;line-height:1.5}.dl{margin-bottom:6px}
+.more summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--soft);line-height:1.6}.more[open] summary{margin-bottom:8px}.more .aka{margin-top:6px}
+.ladder small{text-align:right;font-variant-numeric:tabular-nums}.ladder small b{color:var(--ink);font-weight:600;margin-right:6px}
+.amt2{font:600 18px/1.4 var(--disp)}
+#salary .tw{overflow-x:auto;border-radius:28px;background:var(--card);box-shadow:0 5px 0 var(--edge);padding:8px 14px 14px}
+#paytab{width:100%;min-width:760px;border-collapse:separate;border-spacing:4px;font-variant-numeric:tabular-nums}
+#paytab thead th{font:500 15px/1.3 var(--disp);text-align:center;padding:10px 6px;color:var(--ink)}#paytab thead th:first-child{text-align:left;font-size:14px;color:var(--soft)}#paytab thead small{display:block;font:400 13px/1.4 "Anuphan",sans-serif;color:var(--soft)}
+#paytab [scope=rowgroup]{text-align:left;font:500 15px/1.3 var(--disp);padding:14px 4px 4px;color:var(--soft)}
+#paytab [scope=row]{text-align:left;width:200px}#paytab [scope=row] a{display:flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;font-weight:600;white-space:nowrap}#paytab .r{width:32px;height:32px}
+#paytab td a{display:grid;place-items:center;grid-auto-flow:column;justify-content:center;min-height:44px;border-radius:14px;text-decoration:none;font-weight:600;background:color-mix(in oklab,var(--a) var(--w),var(--card))}#paytab td a:hover{box-shadow:inset 0 0 0 2px var(--a)}
+#paynote{margin-top:16px;max-width:90ch;display:grid;gap:6px}
+.amt small{white-space:nowrap}
+@media(max-width:640px){#paytab [scope=row]{position:sticky;left:0;width:auto;background:var(--card)}.amt{font-size:22px}#paytab [scope=row] a{font-size:14px}#salary .tw{padding-left:8px}}
+#paytab{table-layout:fixed}#paytab thead th:first-child{width:200px}
+@media(min-width:641px){.card:not(.hero .card) .foot{position:sticky;bottom:0;z-index:2;background:var(--card);padding-top:12px;padding-bottom:12px;margin-bottom:-12px}}
+@media(max-width:640px){#paytab thead th:first-child{width:150px}#paytab [scope=row] a{white-space:normal;line-height:1.3}}
+@media(max-width:640px){.acts::before{content:"ในฉากนี้";font:500 14px/1.4 var(--disp);color:var(--soft)}#paytab{min-width:570px}#paytab thead th:first-child{width:128px}#paytab .r{width:26px;height:26px}}
+.hero h1{font-size:clamp(52px,6.6vw,88px);line-height:1.2;margin-bottom:0}.hero .tagl{font:500 clamp(20px,2vw,25px)/1.4 var(--disp);max-width:none;margin-bottom:10px}
+@media(max-width:640px){.hero .tagl{font-size:18px;text-wrap:balance}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="pins" aria-hidden="true"><div><b>1</b><span></span></div><div><b>2</b><span></span></div><div><b>3</b><span></span></div></div>
+<nav id="bar" aria-label="เมนูหลัก">
+<a class="home" href="#start" aria-label="กลับไปแผนที่ทั้งหมด"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l5-2 6 2 5-2v12l-5 2-6-2-5 2zM7 3v12M13 5v12"/></svg><span>แผนที่</span></a>
+<button type="button" id="now" class="none" popovertarget="all"></button>
+<ol id="steps" aria-label="ระดับในสายนี้" hidden></ol>
+<button type="button" class="askme">ฉันเหมาะกับสายไหน</button>
+<button type="button" id="vs" aria-label="เทียบ 2 สาย"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3" width="6" height="14" rx="1.5"/><rect x="11.5" y="3" width="6" height="14" rx="1.5"/></svg><span>เทียบสาย</span></button>
+<button type="button" id="book" class="ib" aria-label="สมุดตราประทับ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20h14M6 16h12v-2.5c0-1-.8-1.5-1.800-1.500H14c-.6-2 1.500-3 1.500-5.500a3.500 3.500 0 0 0-7 0C8.500 9 10.600 10 10 12H7.800C6.800 12 6 12.500 6 13.500z"/></svg><span id="cntst">0</span></button>
+<button type="button" id="sky" class="ib"></button>
+</nav>
+<dialog id="quiz" aria-labelledby="qh"></dialog>
+<dialog id="cmp" aria-label="เทียบ 2 สาย"></dialog>
+<dialog id="pass" aria-label="สมุดตราประทับ"></dialog>
+<div id="fx" popover="manual" aria-hidden="true"></div>
+<div class="pop" id="all" popover aria-label="เลือกสายงาน"></div>
+<main id="main">
+<section class="hero" id="start"><div class="card">
+<h1>สถานีไอที</h1>
+<p class="tagl">เลือกขบวน แล้วออกเดินทางในสายงาน IT</p>
+<p>22 สาย 104 สถานี แวะดูได้ว่าแต่ละระดับทำอะไร เงินเดือนเท่าไร และขึ้นขั้นต่อไปอย่างไร</p>
+<div class="cta"><button type="button" class="btn ask" id="ask6">ฉันเหมาะกับสายไหน</button>
+<button type="button" class="btn" id="dice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01" stroke-width="3"/></svg>สุ่มให้หน่อย</button></div>
+<div id="hero"></div>
+</div></section>
+</main>
+<div id="end"><div>
+<section class="move"><div><h2>ย้ายสายไปไหนได้บ้าง</h2><label for="pick">ตอนนี้อยู่สายไหน</label><select id="pick"></select><p class="note" id="cnt" aria-live="polite"></p></div><ul id="links"></ul></section>
+<section id="salary"><h2>เงินเดือนทุกสาย เทียบกันในตารางเดียว</h2><div class="tw" tabindex="0" role="region" aria-label="ตารางเงินเดือน"><table id="paytab"></table></div><div class="note" id="paynote"></div></section>
+<section><h2>ชื่อที่มักสับสน</h2><ul class="names">
+<li><p><b>PM</b><span>ในแผนที่นี้คือ Project Manager คุมขอบเขต เวลา และงบ บางบริษัทใช้ PM หมายถึง Product Manager ให้ดูเนื้องานในประกาศ</span></p></li>
+<li><p><b>Product Owner</b><span>ตัดสินว่าควรทำอะไรก่อนหลัง ถ้าบริษัทมีทั้งสองตำแหน่ง Product Manager มักดูกลยุทธ์ ส่วน Product Owner จะดู backlog กับทีม</span></p></li>
+<li><p><b>SDET</b><span>Software Development Engineer in Test คือคนเขียน code และเครื่องมือเพื่อทดสอบระบบ อยู่ในสาย QA</span></p></li>
+<li><p><b>Blue Team, Red Team, Purple Team</b><span>ฝั่งป้องกัน ฝั่งจำลองการโจมตี และการทำงานร่วมกันของสองฝั่ง</span></p></li>
+<li><p><b>Pentest กับ Red Team</b><span>Pentest หาช่องโหว่ในขอบเขตที่กำหนด Red Team จำลองผู้โจมตีจริงเพื่อทดสอบว่าองค์กรตรวจจับได้ไหม</span></p></li>
+<li><p><b>SRE กับ Platform Engineer</b><span>ใกล้กับ DevOps มาก SRE เน้นความเสถียร Platform เน้นสร้างเครื่องมือกลางให้ทีม dev</span></p></li>
+<li><p><b>Lead, Staff, Manager</b><span>ระดับใกล้กันแต่งานต่างกัน Lead นำทีมด้านเทคนิค Staff แก้ปัญหาข้ามทีม Manager ดูแลคน</span></p></li>
+<li><p><b>Data Analyst, Data Engineer, Data Scientist</b><span>Engineer สร้างท่อข้อมูล Analyst หาคำตอบจากข้อมูล Scientist ใช้สถิติและ model พยากรณ์ ในแผนที่นี้ Data Scientist อยู่ช่วง Senior ของสาย Data Analyst และใกล้สาย AI</span></p></li>
+<li><p><b>UX กับ UI</b><span>UX ดูว่าคนใช้ทำงานสำเร็จไหม UI ดูหน้าตาและการโต้ตอบ บริษัทในไทยมักรวมเป็นตำแหน่งเดียว</span></p></li>
+<li><p><b>ERP Functional กับ Technical</b><span>Functional ตั้งค่าระบบตาม process ธุรกิจ Technical เขียนโปรแกรมเสริม เช่น ABAP ของ SAP</span></p></li>
+<li><p><b>Embedded กับ IoT</b><span>Embedded คือ software ในอุปกรณ์ IoT คืออุปกรณ์นั้นต่อ network และส่งข้อมูลขึ้น cloud ทักษะเริ่มต้นชุดเดียวกัน แผนที่จึงรวมเป็นสายเดียว</span></p></li>
+<li><p><b>Presales กับ Sales</b><span>Presales ออกแบบและสาธิตทางเทคนิค Sales ดูแลความสัมพันธ์ ราคา และปิดการขาย</span></p></li>
+<li><p><b>BA กับ SA</b><span>Business Analyst ตอบว่าธุรกิจต้องการอะไร System Analyst ตอบว่าระบบต้องทำงานอย่างไร บางประกาศใช้ SA หมายถึง Solution Architect</span></p></li>
+</ul></section>
+<section class="two">
+<div><h2>Solution Architect อยู่ตรงไหน</h2>
+<p>เป็นปลายทางร่วม ไม่ใช่สายที่เริ่มจาก Junior ส่วนใหญ่เข้ามาตอน Senior จาก Backend, DevOps, System, Network, Security, Data, Presales หรือ System Analyst</p>
+<p>สิ่งที่ต้องเพิ่มจากสายเดิมคือความกว้าง: cloud, integration, security, cost และการอธิบาย trade-off ให้ฝั่งธุรกิจตัดสินใจได้</p></div>
+<div><h2>ทางแยกสาย Management</h2>
+<p>ตั้งแต่ Senior เป็นต้นไป ทุกสายแยกไปคุมคนได้: Team Lead, Engineering Manager, Director จนถึง CTO หรือ CIO</p>
+<p>เป็นการเปลี่ยนอาชีพมากกว่าการเลื่อนขั้น วัดผลจากผลงานของทีม ไม่ใช่งานเทคนิคของตัวเอง</p></div>
+<div><h2>ทำไม DevOps แยกตั้งแต่ Junior</h2>
+<p>คนส่วนใหญ่ย้ายเข้ามาจาก System หรือ Backend เมื่อมีพื้นฐานแล้ว ตำแหน่ง Junior ที่รับตรงก็มี จึงคงสถานีของตัวเองไว้ และบอกทางเข้าไว้ในจุดย้ายสายด้านบน</p></div>
+</section>
+<p class="note">จำนวนปีเป็นค่าประมาณ แต่ละบริษัทแบ่ง level และตั้งชื่อตำแหน่งไม่เหมือนกัน หลายที่ไม่มี Staff หรือ Principal ให้ดูขอบเขตความรับผิดชอบเป็นหลัก สัดส่วนเวลาเป็นค่าที่ประเมินแยกตามลักษณะงาน ให้เห็นแนวโน้ม ไม่ใช่ผลสำรวจ ชื่ออื่นในการ์ดเป็นตัวอย่างที่ขอบเขตงานใกล้กัน ไม่ใช่ชื่อที่ใช้แทนกันได้ทุกบริษัท</p>
+</div></div>
+
+<script>
+// ---------- ข้อมูล: แก้เนื้อหาที่นี่ ----------
+// station = [ชื่อตำแหน่ง, งานที่ทำ, ทักษะ, เงื่อนไขขึ้นขั้นถัดไป]
+const LV=['Junior','Mid','Senior','Lead / Staff','Principal'],YR=['0–2 ปี','2–5 ปี','5–8 ปี','8–12 ปี','12 ปีขึ้นไป'];
+const LINES=[
+{id:'support',code:'IT',name:'IT Support',c:'#b5602c',t:'#fff',sum:'ดูแลให้ผู้ใช้ทำงานได้ เป็นประตูเข้าวงการที่กว้างที่สุด',fit:'ใจเย็น ชอบแก้ปัญหาเฉพาะหน้า สื่อสารกับคนไม่ใช่สาย IT ได้',cert:'CompTIA A+',st:[
+['IT Support / Helpdesk','รับ ticket แก้ปัญหา PC, printer, account และลงเครื่องใหม่','Windows, Microsoft 365, network พื้นฐาน, ticketing','ปิด ticket ส่วนใหญ่ได้เองและเขียน KB ให้คนอื่นใช้ต่อได้'],
+['IT Support Specialist (L2)','รับเคสที่ L1 แก้ไม่จบ ดูแล Active Directory และ endpoint ทั้งองค์กร','AD / Entra ID, Intune, PowerShell, MDM','ลดเคสซ้ำด้วย automation แทนการแก้ทีละเครื่อง'],
+['Senior IT Support (L3)','หา root cause, วางมาตรฐานเครื่องและ software deployment','PowerShell / Python, Windows Autopilot, EDR, asset management','ดูแล vendor และโครงการ rollout ได้ทั้งโครงการ'],
+['IT Support Lead','คุมทีม service desk กำหนด SLA และกระบวนการ incident / change','ITIL, ITSM platform, รายงาน KPI, budget','พิสูจน์ว่าคุณภาพบริการดีขึ้นด้วยตัวเลขข้ามหลายทีม'],
+['Head of IT Service','วางกลยุทธ์ digital workplace และงบ IT ของทั้งองค์กร','Service strategy, vendor negotiation, governance','ปลายทาง: ขยายต่อไปเป็น IT Director หรือ CIO']]},
+{id:'network',code:'NE',name:'Network Engineer',c:'#0072bc',t:'#fff',sum:'ทำให้ทุกระบบคุยกันได้ เร็ว เสถียร และปลอดภัย',fit:'ชอบไล่ปัญหาเป็นชั้น ละเอียด รับแรงกดดันตอนระบบล่มได้',cert:'CCNA',st:[
+['Junior Network Engineer / NOC','เฝ้า monitoring, ตั้งค่า switch และ access point ตามแบบ','TCP/IP, VLAN, subnetting, Wireshark','อธิบายเส้นทาง packet และแก้ปัญหา L2/L3 ได้เอง'],
+['Network Engineer','ออกแบบและดูแล LAN, WAN, VPN, firewall ของสาขา','OSPF, BGP, firewall policy, wireless','รับงานติดตั้งไซต์ใหม่ได้ตั้งแต่ออกแบบจนส่งมอบ'],
+['Senior Network Engineer','ออกแบบ redundancy, แก้ incident ใหญ่, เริ่มทำ network automation','SD-WAN, Python, Ansible, cloud networking','ออกแบบระบบที่ล่มบางส่วนแล้วผู้ใช้ไม่รู้สึก'],
+['Lead Network Engineer','วางมาตรฐาน network หลายไซต์และเชื่อม hybrid cloud','Data center fabric, Zero Trust, capacity planning','ตัดสินใจเรื่อง network ที่มีผลกับหลายทีมหลายปี'],
+['Principal Network Engineer','กำหนด network architecture ระดับองค์กรหรือผู้ให้บริการ','Global design, SASE, cost model, vendor strategy','ปลายทาง: เป็นคนชี้ขาดทิศทาง network ขององค์กร']]},
+{id:'system',code:'SY',name:'System Engineer',c:'#5f6d9c',t:'#fff',sum:'ดูแล server, OS, virtualization และ backup ที่ทุกอย่างรันอยู่',fit:'ชอบความเป็นระเบียบ คิดเผื่อกรณีพัง สนใจว่าข้างใต้ทำงานอย่างไร',cert:'RHCSA ถ้าเน้น Linux หรือ Azure Administrator (AZ-104) ถ้าเน้น Windows และ Azure',st:[
+['Junior System Admin','ดูแล server ประจำวัน patch, user, backup ตาม checklist','Linux, Windows Server, Bash / PowerShell','กู้ระบบจาก backup จริงได้สำเร็จ'],
+['System Engineer','ติดตั้ง VM, storage, service และทำ script แทนงานซ้ำ','Proxmox VE / VMware, AD, DNS, monitoring','ย้ายหรืออัปเกรดระบบ production โดยคุม downtime ได้'],
+['Senior System Engineer','ออกแบบ HA, disaster recovery และ hardening','Proxmox cluster / Ceph, Terraform / OpenTofu, Ansible, cloud IaaS','กำหนด RTO / RPO กับธุรกิจและทดสอบผ่านจริง'],
+['Lead System Engineer','วาง platform กลางและแผน migration ขึ้น cloud','Hybrid cloud, hypervisor migration, identity, FinOps','ทำให้หลายทีมใช้ infrastructure มาตรฐานเดียวกัน'],
+['Principal System Engineer','กำหนดทิศทาง data center และ cloud ของทั้งองค์กร','Enterprise architecture, risk, compliance','ปลายทาง: รับผิดชอบความอยู่รอดของระบบทั้งองค์กร']]},
+{id:'devops',code:'DO',name:'DevOps Engineer',c:'#e87200',t:'#15181b',sum:'ทำให้ code ขึ้น production ได้บ่อย เร็ว และย้อนกลับได้',fit:'เขียน code ได้ เข้าใจ infrastructure และรำคาญงานที่ทำมือซ้ำ',cert:'AWS Solutions Architect Associate (SAA) ถ้ายังไม่เคยใช้ cloud เริ่มที่ AWS Cloud Practitioner ก่อน',st:[
+['Junior DevOps Engineer','ดูแล CI/CD pipeline และ deploy ตามขั้นตอนที่มี','Linux, Git, Docker, GitHub Actions, scripting','สร้าง pipeline ตั้งแต่ commit ถึง production ได้เอง'],
+['DevOps Engineer','ดูแล Kubernetes, IaC และ monitoring ของหลาย service','Terraform / OpenTofu, Kubernetes, AWS / Azure, Prometheus / Grafana','ทุก environment สร้างใหม่ได้จาก code ทั้งหมด'],
+['Senior DevOps Engineer','กำหนด SLO, นำการแก้ incident และทำ postmortem','OpenTelemetry, Argo CD, security scanning, Go / Python','ลด incident ซ้ำและเวลากู้ระบบได้อย่างวัดผลได้'],
+['Lead DevOps Engineer','สร้าง internal platform ให้ dev deploy ได้ด้วยตัวเอง','Internal developer platform, multi-account cloud, FinOps','หลายทีมเลือกใช้ platform เพราะเร็วกว่า ไม่ใช่เพราะถูกบังคับ'],
+['Principal DevOps Engineer','วางกลยุทธ์ reliability, cloud และ developer experience','Distributed systems, org design, cost strategy','ปลายทาง: ความเร็วในการส่งมอบของทั้งบริษัท']]},
+{id:'ai',code:'AI',name:'AI Engineer',c:'#7b3fa0',t:'#fff',sum:'นำ model ไปอยู่ใน product ที่ใช้งานจริงและวัดผลได้',fit:'ชอบทดลอง รับความไม่แน่นอนได้ แข็งทั้ง code และสถิติ',cert:'AWS AI Practitioner หรือ Azure AI Fundamentals (AI-901)',st:[
+['Junior AI Engineer','เตรียมข้อมูล ต่อ LLM API และทดลอง model ตามโจทย์','Python, SQL, สถิติ, LLM API, PyTorch','ส่ง feature ที่ใช้ model ขึ้น production พร้อมวิธีวัดผล'],
+['AI Engineer','สร้าง RAG, agent หรือ model serving ให้ผู้ใช้จริง','AI agent, RAG, evals, MCP, FastAPI','รู้ว่า model พังตรงไหนก่อนที่ผู้ใช้จะบอก'],
+['Senior AI Engineer','ออกแบบระบบ AI ทั้งเส้น คุม latency, cost และคุณภาพ','LLMOps, GPU serving, guardrails, fine-tuning','เลือกได้ว่าโจทย์ไหนไม่ควรใช้ AI และอธิบายได้'],
+['Lead AI Engineer','วาง AI platform และมาตรฐาน evaluation ให้หลายทีม','Data strategy, model governance, system design','หลาย product ใช้แนวทางเดียวกันและผลดีขึ้นจริง'],
+['Principal AI Engineer','กำหนดทิศทางเทคโนโลยี AI ขององค์กร','Research judgment, build vs buy, AI risk','ปลายทาง: ตัดสินว่าบริษัทจะลงทุนกับ AI แบบไหน']]},
+{id:'backend',code:'BE',name:'Backend Developer',c:'#00843d',t:'#fff',sum:'สร้าง API, business logic และข้อมูลที่อยู่หลังทุกหน้าจอ',fit:'ชอบ logic และโครงสร้าง คิดถึง edge case ก่อนเสมอ',cert:'ไม่บังคับ ผลงานสำคัญกว่า ถ้าจะสอบเริ่มที่ AWS Solutions Architect Associate (SAA)',st:[
+['Junior Backend Developer','เขียน API ตาม spec แก้ bug และเขียน test','Node.js / C# .NET, SQL, REST, Git','ส่งงานที่ review ผ่านโดยแก้น้อยลงเรื่อย ๆ'],
+['Backend Developer','ดูแล service ทั้งตัว ออกแบบ schema และ integration','PostgreSQL, caching, queue, auth, Docker','รับ feature กำกวมแล้วแตกงานจนส่งมอบได้เอง'],
+['Senior Backend Developer','ออกแบบระบบ แก้ performance และ mentor ทีม','System design, concurrency, observability, DDD','ทีมทำงานได้ดีขึ้นเพราะการตัดสินใจของคุณ'],
+['Lead Backend Developer','นำงานเทคนิคข้ามทีม วางขอบเขต service และแผนแก้ tech debt','Distributed systems, migration, เขียน RFC','แก้ปัญหาที่ไม่มีทีมไหนเป็นเจ้าของได้สำเร็จ'],
+['Principal Backend Developer','กำหนด architecture และมาตรฐาน engineering ทั้งบริษัท','Technical strategy, influence, long-term design','ปลายทาง: หรือขยับต่อเป็น Distinguished / CTO']]},
+{id:'frontend',code:'FE',name:'Frontend Developer',c:'#e0218a',t:'#fff',sum:'สร้างสิ่งที่ผู้ใช้เห็นและสัมผัส ให้เร็วและใช้ได้ทุกคน',fit:'ใส่ใจรายละเอียด ชอบเห็นผลทันที เข้าใจทั้ง design และ code',cert:'ไม่บังคับ portfolio สำคัญที่สุด',st:[
+['Junior Frontend Developer','ทำหน้าเว็บจาก Figma และต่อ API','HTML, CSS, TypeScript, React, Git','ทำหน้าจอครบทุก state รวม loading และ error'],
+['Frontend Developer','ดูแล feature ทั้งส่วน จัดการ state, form และ test','Next.js, data fetching, testing, responsive','ส่ง feature ที่ใช้ได้ดีบนเครื่องช้าและเน็ตช้า'],
+['Senior Frontend Developer','วางโครง app, คุม performance และ accessibility','Core Web Vitals, SSR / RSC, a11y, design system','ทีมสร้างหน้าใหม่ได้เร็วขึ้นจากโครงที่วางไว้'],
+['Lead Frontend Developer','ดูแล design system และ web platform ให้หลายทีม','Monorepo, build tooling, micro-frontend, RFC','หลาย product ใช้ platform เดียวกันโดยไม่ติดคอขวด'],
+['Principal Frontend Developer','กำหนดทิศทาง web และมาตรฐาน UX engineering ทั้งบริษัท','Web architecture, product strategy, influence','ปลายทาง: เชื่อม product, design และ engineering']]},
+{id:'ba',code:'BA',name:'Business Analyst',c:'#2fb8a0',t:'#15181b',sum:'หาให้เจอว่าธุรกิจต้องการอะไรและเพราะอะไร แล้วแปลงเป็น requirement ที่ทีมนำไปทำต่อได้',fit:'ถามเก่ง ฟังเก่ง คุยได้ทั้งผู้บริหารและ developer',cert:'ECBA',st:[
+['Junior Business Analyst','จด requirement ทำ process flow และช่วยเตรียม UAT','','' ],
+['Business Analyst','วิเคราะห์ process ธุรกิจ จัด workshop และเขียน user story','BPMN, user story, SQL, workshop','คุม scope ของ module หนึ่งจนผ่าน UAT'],
+['Senior Business Analyst','นำ requirement ของโครงการใหญ่ และเจรจาเมื่อความต้องการขัดกัน','Stakeholder management, business case, process design','ปฏิเสธหรือเสนอทางที่ดีกว่าโดยธุรกิจเห็นด้วย'],
+['Lead Business Analyst','วางมาตรฐานการวิเคราะห์และดูแลหลายโครงการพร้อมกัน','Domain expertise, portfolio, coaching','เชื่อมหลายโครงการให้ตอบเป้าหมายธุรกิจเดียวกัน'],
+['Principal Business Analyst','ออกแบบ business capability และ roadmap ของทั้งองค์กร','Business architecture, TOGAF, transformation','ปลายทาง: เชื่อมกลยุทธ์ธุรกิจกับเทคโนโลยี']]}
+,
+{id:'security',code:'BT',name:'Security Engineer (Blue Team)',c:'#5ab4f0',t:'#15181b',sum:'ฝั่งป้องกัน ตรวจจับและรับมือเมื่อระบบถูกโจมตี แตกต่อได้ทั้ง SOC, Incident Response, Threat Hunting, AppSec และ GRC',fit:'ช่างสังเกต ใจเย็นตอนเกิดเหตุ ชอบไล่หลักฐานจาก log',cert:'CompTIA Security+',st:[
+['SOC Analyst (Tier 1)','เฝ้า alert แยกของจริงจาก false positive และส่งต่อ incident','SIEM, network, Linux, log analysis','สืบ alert หนึ่งตัวจนรู้ต้นเหตุได้โดยไม่ต้องส่งต่อ'],
+['Security Engineer','ดูแล EDR, firewall, IAM และปิดช่องโหว่ของระบบ','Vulnerability management, IAM, cloud security, Python','ลดช่องโหว่ร้ายแรงได้โดยทีมอื่นยังทำงานได้ปกติ'],
+['Senior Security Engineer','ทำ threat modeling, นำ incident response, review ระบบใหม่','Threat modeling, DevSecOps, detection engineering, AI security','ทีม dev มาขอความเห็นตั้งแต่ตอนออกแบบ'],
+['Lead Security Engineer','วาง security program และดูแลหลายทีมย่อย','Zero Trust, ISO 27001, PDPA, risk assessment','อธิบายความเสี่ยงเป็นภาษาธุรกิจจนได้งบมาแก้'],
+['Principal Security Engineer','กำหนด security architecture ของทั้งองค์กร','Enterprise security, governance, crisis leadership','ปลายทาง: ขยายต่อไปเป็น CISO']]},
+{id:'data',code:'DE',name:'Data Engineer',c:'#0091ad',t:'#fff',sum:'ทำให้ข้อมูลไหลจากทุกระบบมาถึงคนใช้ ครบ ตรงเวลา และเชื่อถือได้',fit:'ชอบ SQL และความถูกต้อง สนใจว่าข้อมูลมาจากไหน',cert:'AWS Data Engineer Associate',st:[
+['Junior Data Engineer','เขียน SQL ดูแล ETL job และตามแก้เมื่อ job พัง','SQL, Python, PostgreSQL, Git','สร้าง pipeline ที่รันซ้ำแล้วข้อมูลไม่เพี้ยน'],
+['Data Engineer','สร้าง pipeline และ data model ให้ทีมวิเคราะห์ใช้','Airflow, dbt, Spark, data warehouse','ผู้ใช้เชื่อตัวเลขโดยไม่ต้องตรวจเองซ้ำ'],
+['Senior Data Engineer','ออกแบบ lakehouse, streaming และ data quality','Kafka, Apache Iceberg, cost tuning, data contract','ระบบรับข้อมูลโตหลายเท่าได้โดยไม่ต้องรื้อ'],
+['Lead Data Engineer','วาง data platform ให้หลายทีม self-service ได้','Governance, catalog, access control, FinOps','ทีมอื่นสร้าง data product เองได้บน platform'],
+['Principal Data Engineer','กำหนด data strategy และ architecture ทั้งองค์กร','Data mesh, privacy, master data, AI readiness','ปลายทาง: ขยายต่อไปเป็น CDO']]},
+{id:'qa',code:'QA',name:'QA / Tester',c:'#7a9a01',t:'#15181b',sum:'ทำให้ทีมกล้า release เพราะรู้ว่าอะไรพังก่อนผู้ใช้เจอ',fit:'ช่างสังเกต ชอบหาจุดที่คนอื่นมองข้าม อธิบายปัญหาได้ชัด',cert:'ISTQB Foundation Level (CTFL)',st:[
+['Junior QA / Tester','ทดสอบตาม test case และเขียน bug report','Test case, Jira, SQL พื้นฐาน, API testing','เขียน bug ที่ dev ทำซ้ำได้ทันทีโดยไม่ต้องถาม'],
+['QA Automation Engineer','เขียน automated test และต่อเข้ากับ CI','Playwright, TypeScript, Postman, CI/CD','Regression test รันเองและทีมเชื่อผลของมัน'],
+['Senior QA Engineer','ออกแบบ test strategy, performance test และ test framework','k6, contract testing, test architecture','ลด bug บน production ได้โดยไม่ทำให้ release ช้าลง'],
+['QA Lead','วางมาตรฐานคุณภาพและ tooling ให้หลายทีม','Quality metrics, test platform, coaching','Dev เป็นเจ้าของคุณภาพเองโดยมีเครื่องมือรองรับ'],
+['Head of QA','กำหนดกลยุทธ์คุณภาพและความเสี่ยงของทั้งบริษัท','Risk-based quality, release strategy, influence','ปลายทาง: คุณภาพเป็นเรื่องของทุกทีม ไม่ใช่ด่านสุดท้าย']]},
+{id:'mobile',code:'MB',name:'Mobile Developer',c:'#5457d6',t:'#fff',sum:'สร้าง app บน iOS และ Android ที่ลื่น ประหยัดแบต และใช้ได้แม้เน็ตหลุด',fit:'ชอบ UI แต่สนใจข้อจำกัดของเครื่องจริงด้วย',cert:'ไม่บังคับ มี app อยู่บน store ช่วยได้มากที่สุด',st:[
+['Junior Mobile Developer','ทำหน้าจอตาม design และต่อ API','React Native / Flutter หรือ Swift / Kotlin, Git','ส่ง app หรือ feature ขึ้น store ได้จริง'],
+['Mobile Developer','ดูแล feature ทั้งส่วน push notification และ offline','State management, local storage, deep link, testing','Feature ใช้ได้ดีบนเครื่องรุ่นเก่าและเน็ตไม่เสถียร'],
+['Senior Mobile Developer','วางโครง app คุม crash rate, performance และ release','Native module, profiling, mobile CI/CD, security','ทีมออก release ได้สม่ำเสมอโดย crash ไม่เพิ่ม'],
+['Lead Mobile Developer','ดูแล mobile platform ให้หลายทีมทำ app เดียวกันได้','Modularization, design system, feature flag','หลายทีมส่งงานเข้า app เดียวโดยไม่ชนกัน'],
+['Principal Mobile Developer','กำหนดทิศทาง mobile และเลือก native หรือ cross-platform','Mobile architecture, platform strategy, influence','ปลายทาง: ตัดสินทิศทาง mobile ของทุก product']]},
+{id:'product',code:'PO',name:'Product Owner',c:'#b3245a',t:'#fff',sum:'ตัดสินว่าควรสร้างอะไร เพื่อใคร และอะไรที่ยังไม่ควรทำ หลายบริษัทเรียก Product Manager',fit:'ชอบคุยกับผู้ใช้ ตัดสินใจบนข้อมูลไม่ครบได้ รับผิดชอบผลลัพธ์',cert:'PSPO I หรือ CSPO ใบใดใบหนึ่ง',st:[
+['Junior Product Owner','เขียน user story จัด backlog และเก็บ feedback','User interview, Jira, SQL พื้นฐาน, wireframe','บอกได้ว่า feature ที่ปล่อยไปได้ผลหรือไม่ จากตัวเลข'],
+['Product Owner','ดูแล product หนึ่งส่วนตั้งแต่ค้นหาปัญหาจนวัดผล','Discovery, analytics, prioritization, A/B test','กล้าตัด feature ที่ไม่จำเป็นและอธิบายเหตุผลได้'],
+['Senior Product Owner','รับผิดชอบ product ทั้งตัวและ metric หลัก','Product strategy, pricing, stakeholder management','ทีมเข้าใจเป้าหมายจนตัดสินใจเองได้'],
+['Lead Product Owner','ดูแลหลาย product และพัฒนา PO คนอื่น','Portfolio, coaching, go-to-market','หลาย product เดินไปทางเดียวกันและไม่แย่งทรัพยากร'],
+['Head of Product','วาง vision และตัดสินใจว่าจะลงทุนกับอะไร','Vision, business model, executive influence','ปลายทาง: ขยายต่อไปเป็น CPO']]},
+{id:'pentest',code:'RT',name:'Pentester (Red Team)',c:'#d6241f',t:'#fff',sum:'ฝั่งโจมตี เจาะระบบโดยได้รับอนุญาต เพื่อหาช่องโหว่ก่อนคนร้าย',fit:'ชอบแกะระบบ อดทนกับทางตัน เขียนรายงานชัด และทำในขอบเขตที่ได้รับอนุญาตเสมอ',cert:'eJPT',st:[
+['Junior Pentester','สแกนและทดสอบช่องโหว่ตาม checklist และช่วยเขียนรายงาน','Web, network, Linux, Burp Suite, OWASP Top 10','หาช่องโหว่เองและเขียนวิธีแก้ที่ทีม dev ทำตามได้'],
+['Penetration Tester','ทดสอบเจาะ web, mobile, API และ network ทั้งงาน','Burp Suite, Active Directory, Python, privilege escalation','รับผิดชอบงานทดสอบหนึ่งงานตั้งแต่ตกลงขอบเขตจนส่งรายงาน'],
+['Senior Penetration Tester','รับระบบที่ซับซ้อน รีวิวรายงาน และเริ่มทำ red team','Cloud, AD, code review, adversary emulation','ต่อหลายช่องโหว่ให้เห็นผลกระทบต่อธุรกิจได้'],
+['Red Team Lead','วางแผนจำลองการโจมตีทั้งองค์กร และซ้อมร่วมกับ Blue Team','MITRE ATT&CK, purple team, scoping, coaching','ผลทดสอบทำให้การตรวจจับของ Blue Team ดีขึ้นจริง'],
+['Principal Red Team Operator','กำหนดแนวทาง offensive security และงานวิจัยช่องโหว่','Research, adversary strategy, risk communication','ปลายทาง: ขยายต่อเป็น Head of Offensive Security หรือ CISO']]},
+{id:'project',code:'PM',name:'Project Manager',c:'#2f4fa8',t:'#fff',sum:'ทำให้โครงการส่งมอบได้ตามขอบเขต เวลา และงบ',fit:'จัดระเบียบเก่ง ตามงานโดยไม่ทำให้ทีมอึดอัด กล้าแจ้งข่าวร้ายเร็ว',cert:'CAPM',st:[
+['Junior Project Coordinator','ตามงาน นัดประชุม จดสรุป และอัปเดตแผน','Jira, Excel, Gantt chart, การเขียนสรุปประชุม','บอกได้ทุกวันว่างานไหนเสี่ยงช้าและติดที่ใคร'],
+['Project Manager','คุมโครงการหนึ่งตั้งแต่เริ่มจนส่งมอบ','Scope, schedule, budget, risk, Agile / Waterfall','ส่งมอบได้ตามแผน หรือแจ้งความเสี่ยงก่อนสาย'],
+['Senior Project Manager','คุมโครงการใหญ่ที่มีหลายทีมและหลาย vendor','Contract, change control, stakeholder management','พาโครงการที่มีปัญหากลับมาส่งมอบได้'],
+['Program Manager','ดูแลหลายโครงการที่มุ่งเป้าหมายเดียวกัน','Dependency, governance, resource planning, coaching','หลายโครงการเดินพร้อมกันโดยไม่แย่งคนและไม่ขัดกัน'],
+['Head of PMO','เลือกโครงการที่องค์กรควรลงทุนและวางมาตรฐานบริหาร','Portfolio management, budget, executive reporting','ปลายทาง: ขยายต่อไปเป็น COO หรือ CIO']]},
+{id:'presales',code:'PS',name:'Presales Engineer',c:'#f2b600',t:'#15181b',sum:'ออกแบบและสาธิต solution ให้ลูกค้าก่อนขาย เป็นฝ่ายเทคนิคของทีมขาย หลายที่รับคนที่เคยเป็น Network หรือ System Engineer มาก่อน',fit:'ชอบเทคโนโลยีและชอบคุยกับลูกค้า อธิบายเรื่องยากให้ง่ายได้ รับแรงกดดันเรื่องกำหนดยื่นงานได้',cert:'ใบพื้นฐานของสิ่งที่นำเสนอ เช่น CCNA หรือ AWS Solutions Architect Associate (SAA)',st:[
+['Junior Presales Engineer','เตรียม demo ใบเสนอราคา และเอกสารเทคนิคตามแบบ','Network, server, cloud พื้นฐาน, PowerPoint, Excel','สาธิต product หลักและตอบคำถามพื้นฐานของลูกค้าได้เอง'],
+['Presales Engineer','เก็บความต้องการ ออกแบบ solution ทำ BOM และตอบ TOR','Solution design, POC, proposal, BOM, sizing','ออกแบบงานหนึ่งได้ครบจนทีมติดตั้งนำไปทำต่อได้'],
+['Senior Presales Engineer','รับงานใหญ่ที่รวมหลายระบบและหลาย vendor','Hybrid cloud, security, cost model, การเจรจา','ลูกค้าเชื่อคำแนะนำ และแบบที่เสนอส่งมอบได้จริง'],
+['Lead Presales Engineer','ดูแลทีม presales และวางแบบ solution มาตรฐาน','Coaching, solution portfolio, bid strategy','ทีมชนะงานมากขึ้นโดยไม่รับปากเกินที่ทำได้'],
+['Head of Presales','กำหนดว่าบริษัทจะขาย solution อะไรและกับ vendor ไหน','Go-to-market, partner strategy, P&L','ปลายทาง: ขยายต่อเป็น Solution Director หรือ CTO ฝั่งลูกค้า']]},
+{id:'sa',code:'SA',name:'System Analyst',c:'#f58d7c',t:'#15181b',sum:'แปลง requirement เป็นแบบของระบบ: data, API และการเชื่อมต่อ ที่ developer สร้างตามได้',fit:'คิดเป็นระบบ ละเอียด อ่าน code และ database ได้ เขียน spec ชัด',cert:'ไม่บังคับ ถ้าจะสอบเริ่มที่ AWS Cloud Practitioner เพื่อเข้าใจ cloud',st:[
+['Junior System Analyst','วาด data flow เขียน spec หน้าจอ และทำ test case','','' ],
+['System Analyst','ออกแบบ data, API spec และ interface ของ module','ER diagram, API spec, UML, SQL','เขียน spec ที่ dev ทำตามได้โดยไม่ต้องกลับมาถามซ้ำ'],
+['Senior System Analyst','ออกแบบการเชื่อมหลายระบบและย้ายข้อมูล','Integration, data migration, sequence diagram, security','เจอจุดที่ระบบจะขัดกันก่อนเริ่มเขียน code'],
+['Lead System Analyst','วางมาตรฐาน spec และรีวิวแบบของหลายทีม','System design, API governance, coaching','หลายระบบต่อกันได้โดยใช้มาตรฐานเดียวกัน'],
+['Principal System Analyst','ดูภาพรวมระบบทั้งองค์กรและวางแผนเปลี่ยนระบบเก่า','Enterprise architecture, legacy modernization, integration','ปลายทาง: ขยายต่อไปเป็น Solution Architect หรือ Enterprise Architect']]},
+{id:'analyst',code:'DA',name:'Data Analyst',c:'#8fd16a',t:'#15181b',sum:'เปลี่ยนข้อมูลเป็นคำตอบที่ธุรกิจใช้ตัดสินใจได้ ผ่าน dashboard รายงาน และการวิเคราะห์',fit:'ช่างสงสัย ชอบตัวเลข และเล่าเรื่องยากให้คนที่ไม่ใช่สายข้อมูลเข้าใจได้',cert:'Power BI Data Analyst (PL-300)',st:[
+['Junior Data Analyst','ทำรายงานประจำ ดึงข้อมูล และตรวจว่าตัวเลขถูก','Excel, SQL, Power BI / Tableau, สถิติพื้นฐาน','ตอบได้ว่าตัวเลขแต่ละตัวมาจากไหนและเชื่อได้แค่ไหน'],
+['Data Analyst','สร้าง dashboard และวิเคราะห์หาสาเหตุให้ทีมธุรกิจ','DAX, data model, Python, A/B test','ทีมธุรกิจเปลี่ยนการตัดสินใจเพราะผลวิเคราะห์'],
+['Senior Data Analyst','ตั้งโจทย์เอง กำหนด metric และพยากรณ์แนวโน้ม','Statistics, forecasting, experiment design, storytelling','ชี้ปัญหาหรือโอกาสที่ธุรกิจยังไม่ได้ถาม'],
+['Lead Data Analyst','วางนิยาม metric กลางและดูแลงานวิเคราะห์หลายฝ่าย','Semantic layer, governance, self-service BI, coaching','ทุกฝ่ายใช้ตัวเลขชุดเดียวกันและไม่เถียงกันเรื่องนิยาม'],
+['Head of Analytics','กำหนดว่าองค์กรจะใช้ข้อมูลตัดสินใจเรื่องอะไรและอย่างไร','Analytics strategy, budget, executive communication','ปลายทาง: ขยายต่อไปเป็น CDO']]},
+{id:'uxui',code:'UX',name:'UX/UI Designer',c:'#ffa9bd',t:'#15181b',sum:'ออกแบบให้คนใช้งานได้โดยไม่ต้องคิด ตั้งแต่เข้าใจผู้ใช้จนถึงหน้าจอจริง',fit:'เข้าใจคนอื่นเก่ง ใส่ใจรายละเอียด รับ feedback แล้วแก้งานซ้ำได้โดยไม่เสียกำลังใจ',cert:'ไม่บังคับ portfolio ที่เล่าวิธีคิดสำคัญที่สุด',st:[
+['Junior UX/UI Designer','ทำหน้าจอตาม design system และช่วยทดสอบกับผู้ใช้','Figma, wireframe, typography, สีและ layout','อธิบายได้ว่าทำไมวางแบบนี้ ไม่ใช่แค่เพราะสวย'],
+['UX/UI Designer','ออกแบบ feature ตั้งแต่ user flow, prototype จนส่งต่อ dev','User research, prototype, usability test, responsive','แก้ปัญหาของผู้ใช้ได้จริง ยืนยันด้วยผลทดสอบ'],
+['Senior UX/UI Designer','ออกแบบ product ทั้งส่วน และตั้งโจทย์ร่วมกับ PO','Design system, accessibility, interaction, data','PO และ dev มาคุยตั้งแต่ก่อนมี requirement'],
+['Lead Product Designer','คุมทิศทางและคุณภาพ design ของหลาย product','Design ops, critique, coaching, research plan','หลายทีมออกแบบไปทางเดียวกันโดยไม่ต้องตรวจทุกหน้า'],
+['Head of Design','วาง vision ของประสบการณ์ผู้ใช้และสร้างทีม design','Design strategy, hiring, executive influence','ปลายทาง: ขยายต่อไปเป็น CXO หรือ CPO']]},
+{id:'erp',code:'ER',name:'ERP / SAP Consultant',c:'#0b7285',t:'#fff',sum:'นำระบบกลางขององค์กรอย่าง SAP หรือ Oracle มาปรับให้เข้ากับงานบัญชี จัดซื้อ คลัง และการผลิต',fit:'เข้าใจงานธุรกิจหรืออยากเข้าใจ ชอบระบบที่มีกฎชัด คุยกับผู้ใช้หลายฝ่ายได้',cert:'SAP Certified: Implementation Consultant เลือก module ที่จะทำ',st:[
+['Junior ERP Consultant','ช่วยตั้งค่าระบบ ทดสอบ ทำคู่มือ และตอบคำถามผู้ใช้','พื้นฐานบัญชีหรือ supply chain, SAP / Oracle, SQL, Excel','อธิบาย process หนึ่งตั้งแต่ต้นจนลงบัญชีได้เอง'],
+['ERP / SAP Consultant','ดูแลหนึ่ง module ตั้งแต่เก็บ requirement จนขึ้นระบบ','SAP FI / CO / MM / SD, configuration, data migration, UAT','พา module ขึ้นใช้งานจริงและปิดเดือนได้โดยไม่ติด'],
+['Senior ERP Consultant','ออกแบบ process ข้าม module และนำ workshop','S/4HANA, integration, fit-gap, change management','ชวนธุรกิจปรับ process แทนการเขียนเพิ่มได้'],
+['Lead ERP Consultant','คุมงานทั้งโครงการและทีมหลาย module','SAP Activate, cutover plan, vendor, coaching','ขึ้นระบบทั้งบริษัทได้โดยธุรกิจไม่สะดุด'],
+['Principal ERP Architect','วางภาพ ERP ทั้งองค์กรหลายบริษัทและหลายประเทศ','Enterprise architecture, cloud ERP roadmap, governance','ปลายทาง: ขยายต่อไปเป็น Enterprise Architect หรือ CIO']]},
+{id:'embedded',code:'EM',name:'Embedded / IoT Engineer',c:'#2b7d5a',t:'#fff',sum:'เขียน software ลงในอุปกรณ์จริง ตั้งแต่ sensor เครื่องจักร จนถึงรถยนต์ แล้วต่อขึ้น cloud',fit:'ชอบทั้ง code และวงจร อดทนกับบั๊กที่ต้องใช้เครื่องมือวัด สนใจว่าเครื่องทำงานอย่างไร',cert:'ไม่บังคับ ผลงานบนบอร์ดจริงสำคัญกว่า',st:[
+['Junior Embedded Developer','เขียน firmware ส่วนเล็ก อ่านค่า sensor และทดสอบบนบอร์ด','C / C++, Arduino / ESP32 / STM32, UART, I2C, SPI','อ่าน datasheet แล้วทำให้อุปกรณ์ใหม่ทำงานได้เอง'],
+['Embedded / IoT Engineer','ดูแล firmware ทั้งอุปกรณ์และส่งข้อมูลขึ้น cloud','RTOS, MQTT, BLE / LoRa, oscilloscope, OTA update','อุปกรณ์ทำงานหน้างานได้นานโดยไม่ต้องไปกด reset'],
+['Senior Embedded Engineer','ออกแบบระบบร่วมกับทีม hardware คุมพลังงานและความปลอดภัย','Embedded Linux, low power, secure boot, debugging','หาต้นเหตุที่อยู่ระหว่าง hardware กับ software ได้'],
+['Lead Embedded Engineer','วาง firmware platform ให้หลายผลิตภัณฑ์ใช้ร่วมกัน','HAL, CI บนอุปกรณ์จริง, มาตรฐานความปลอดภัย, mass production','ออกอุปกรณ์รุ่นใหม่ได้เร็วขึ้นจาก platform เดิม'],
+['Principal Embedded Engineer','กำหนดทิศทาง device, edge และ IoT ของทั้งบริษัท','System architecture, edge AI, supply chain, cost','ปลายทาง: ตัดสินทิศทางเทคโนโลยีของทุกอุปกรณ์']]},
+{id:'game',code:'GD',name:'Game Developer',c:'#c3a0ff',t:'#15181b',sum:'สร้างเกมที่เล่นสนุกและลื่น ทำงานร่วมกับ game designer, artist และทีมเสียง',fit:'ชอบเกมมากพอที่จะแก้เรื่องเล็กซ้ำหลายรอบ ชอบคณิตศาสตร์และเห็นผลทันที',cert:'ไม่บังคับ เกมที่เล่นได้จริงสำคัญที่สุด',st:[
+['Junior Game Developer','ทำระบบย่อยของเกมตาม design และแก้ bug','Unity + C# หรือ Unreal + C++, vector math, Git','ทำเกมเล็กจบหนึ่งเกมที่คนอื่นเล่นได้'],
+['Game Developer','ดูแลระบบหลัก เช่น การต่อสู้ UI หรือระบบเก็บของ','Game loop, physics, animation, profiling','ปรับ gameplay ตามผลทดสอบได้เร็วโดยระบบไม่พัง'],
+['Senior Game Developer','วางโครงเกม คุม frame rate และระบบ online','Rendering, multiplayer, memory, tools','เกมลื่นบนเครื่องสเปกต่ำสุดที่ตั้งเป้าไว้'],
+['Lead Game Programmer','นำทีม programmer และวาง pipeline ร่วมกับทีม art','Engine architecture, build pipeline, planning, coaching','ทีม art และ design ทำงานต่อได้โดยไม่ต้องรอ programmer'],
+['Technical Director','เลือก engine และทิศทางเทคนิคของทั้งสตูดิโอ','Technology strategy, R&D, budget, platform','ปลายทาง: ขยายต่อไปเป็น CTO หรือ Studio Head']]}
+];
+// ชื่ออื่นที่อยู่ระดับใกล้เคียงกัน เรียงตามสถานี (ช่องแรกของสายที่ใช้ Junior ร่วมปล่อยว่าง)
+const AKA={
+support:['','Desktop Support, IT Officer, MIS Officer','IT Support Engineer, Endpoint Engineer','Service Desk Manager, IT Supervisor','IT Service Manager, IT Manager, MIS Manager'],
+network:['','Network Administrator, Network Specialist','Network Security Engineer, Senior Network Admin','Network Manager, Staff Network Engineer','Network Architect, Head of Network'],
+system:['','System Administrator, Infrastructure Engineer','Senior System Admin, Cloud Engineer','Infrastructure Lead, Infrastructure Manager','Infrastructure Architect, Head of Infrastructure'],
+devops:['Junior Cloud Engineer, Build & Release Engineer','Cloud Engineer, Site Reliability Engineer (SRE)','Senior SRE, Senior Platform Engineer','Platform Lead, Staff SRE, DevOps Manager','Principal Platform Engineer, Cloud Architect, Head of Platform'],
+security:['','SOC Analyst (Tier 2), Cybersecurity Engineer, Incident Responder','Threat Hunter, Detection Engineer, SOC Analyst (Tier 3)','SOC Manager, Security Manager, Staff Security Engineer','Security Architect, Head of Security'],
+pentest:['','Ethical Hacker, Offensive Security Engineer','Red Teamer, Senior Security Consultant','Lead Penetration Tester, Offensive Security Manager','Head of Red Team, Security Researcher'],
+ai:['Junior ML Engineer, Junior Data Scientist','ML Engineer, LLM Engineer, Applied AI Engineer','Senior ML Engineer, MLOps Engineer','AI Tech Lead, Staff ML Engineer, AI Manager','AI Architect, Head of AI'],
+data:['ETL Developer, Junior ETL Engineer','Big Data Engineer, Analytics Engineer','Senior Analytics Engineer, Data Warehouse Engineer','Data Platform Lead, Data Engineering Manager','Data Architect, Head of Data'],
+backend:['','Software Engineer, API Developer, Full-stack Developer','Senior Software Engineer, Senior Backend Engineer','Tech Lead, Team Lead, Staff Engineer','Principal Engineer, Software Architect'],
+frontend:['','Frontend Engineer, Web Developer, UI Developer','Senior Frontend Engineer, Senior Web Developer','Tech Lead, Team Lead, Staff Frontend Engineer','Principal Engineer, Frontend Architect'],
+mobile:['','iOS Developer, Android Developer, Flutter Developer','Senior iOS / Android Developer, Senior Mobile Engineer','Mobile Tech Lead, Staff Mobile Engineer','Mobile Architect, Head of Mobile'],
+product:['Associate Product Manager, Associate Product Owner','Product Manager, Digital Product Owner','Senior Product Manager','Group Product Manager, Lead Product Manager','Principal Product Manager, Product Director'],
+project:['Project Coordinator, Assistant Project Manager','IT Project Manager, Scrum Master, Delivery Manager','Senior Delivery Manager, Technical Project Manager','Senior Program Manager, Project Director','PMO Director, Portfolio Manager'],
+ba:['','IT Business Analyst, Business Systems Analyst','Business Consultant, Senior IT Business Analyst','BA Manager, Business Analysis Lead','Business Architect, Head of BA'],
+sa:['','System Analyst & Design, Technical Analyst','Solution Analyst, Integration Analyst','SA Manager, Lead Solution Analyst','Enterprise Architect, Solution Architect'],
+presales:['Presales Executive, Junior Solution Engineer','Solution Engineer, Solution Consultant, Sales Engineer','Senior Solution Consultant, Solution Architect (ฝั่งขาย)','Presales Manager, Solution Manager','Solution Director, Head of Solution'],
+analyst:['MIS Officer (ทำรายงาน), Reporting Analyst','BI Analyst, BI Developer, Business Data Analyst','Data Scientist, Senior BI Developer, Product Analyst','Analytics Manager, BI Manager, Lead Data Scientist','Director of Analytics, Principal Data Scientist'],
+uxui:['UI Designer, Graphic Designer (ย้ายสาย)','Product Designer, UX Designer, Interaction Designer','Senior Product Designer, UX Researcher','Design Manager, Staff Product Designer','Design Director, Principal Designer'],
+erp:['Junior Functional Consultant, ERP Support','SAP Functional Consultant, ERP Implementer, ABAP Developer','Senior SAP Consultant, SAP Specialist','ERP Project Lead, SAP Solution Lead','SAP Solution Architect, Head of ERP'],
+embedded:['Junior Firmware Engineer, IoT Developer','Firmware Engineer, Embedded Software Engineer, IoT Engineer','Senior Firmware Engineer, Embedded Linux Engineer','Firmware Lead, Embedded Manager','IoT Architect, Embedded Systems Architect'],
+game:['Junior Unity Developer, Gameplay Programmer','Unity Developer, Unreal Developer, Gameplay Programmer','Senior Gameplay Programmer, Engine Programmer, Graphics Programmer','Lead Programmer, Technical Lead','CTO (สตูดิโอ), Principal Game Engineer'],
+qa:['Manual Tester, Software Tester, QA Analyst','Test Automation Engineer, SDET, QA Engineer','Senior SDET, Senior Test Engineer','Test Lead, QA Manager','Principal QA Engineer, QA Director']};
+// สิ่งที่เห็นในห้อง: [คุณกำลังทำอะไร, ของที่ดูแล, บนผนัง]
+// ACT และ WORK เรียงตามลำดับที่เขียนใน LINES
+const ACT=[
+[['รับ ticket จากผู้ใช้','ซ่อม PC และ printer','คิว ticket ที่รอแก้'],['แก้เคสที่ L1 ส่งต่อมา','เตรียม laptop ให้พนักงานใหม่','Script จัดการ account'],['อธิบาย root cause ให้ทีม','Deploy software ทั้ง fleet','ผังมาตรฐานเครื่อง'],['คุมทีม service desk','คลังอุปกรณ์ทั้งองค์กร','SLA และ KPI รายวัน'],['เสนอแผน IT ต่อผู้บริหาร','Digital workplace ทุกสาขา','Roadmap และงบหลายปี']],
+[['เฝ้า monitoring ใน NOC','ต่อ switch และ access point','รายการ alert ที่ต้องตาม'],['ตั้งค่า router และ firewall','เครือข่ายของหนึ่งสาขา','Config OSPF และ BGP'],['อธิบายแผน redundancy','เส้นทางสำรองหลายชั้น','ผัง network ทั้งไซต์'],['ตรวจงานของทีม network','Hybrid cloud หลายไซต์','Bandwidth และ latency'],['ชี้ทิศทาง network องค์กร','Backbone ทั่วทุกภูมิภาค','แผน SASE และ Zero Trust']],
+[['ลง patch และดู log','ดูแล server เครื่องแรก','Checklist backup'],['ติดตั้ง VM และ storage','Server ของหลาย service','Script แทนงานทำมือ'],['ซ้อมแผน disaster recovery','Cluster ที่ล่มแล้วสลับเอง','ผัง HA และ failover'],['นำทีมย้ายระบบขึ้น cloud','Platform กลางของทุกทีม','Capacity และค่าใช้จ่าย'],['ตัดสินใจ data center vs cloud','Infrastructure ทั้งองค์กร','Roadmap ความเสี่ยงและ compliance']],
+[['ดู pipeline และแก้ build','Container ชุดแรก','งาน deploy รอบนี้'],['วาง CI/CD ให้ service','สายพานส่งขึ้น production','Terraform และ YAML'],['นำ postmortem หลัง incident','Kubernetes และ GitOps','ผังระบบกับ SLO'],['ช่วยทีม dev deploy ได้เอง','Internal platform','Uptime และเวลากู้ระบบ'],['วางกลยุทธ์ reliability','Platform ของทั้งบริษัท','Roadmap cloud และ cost']],
+[['เตรียมข้อมูลและทดลอง prompt','Model ตัวแรก','ผลการทดลองแต่ละรอบ'],['ต่อ RAG เข้ากับ product','Model ที่มีผู้ใช้จริง','Code evaluation'],['เลือก model ให้ตรงโจทย์','Pipeline train และ serve','ผังระบบ AI ทั้งเส้น'],['วางมาตรฐาน eval ให้หลายทีม','AI platform กลาง','คุณภาพ, latency, cost'],['ตัดสินใจ build หรือ buy','ความสามารถ AI ขององค์กร','Roadmap และความเสี่ยง AI']],
+[['เขียน API และแก้ bug','Database ตัวแรก','Task ใน sprint'],['ออกแบบ schema และ service','API ต่อกับ database','Code และ test'],['นำ system design review','หลาย service คุยกันผ่าน queue','Architecture diagram'],['ปลดล็อกปัญหาข้ามทีม','ระบบ distributed','Traffic และ error rate'],['กำหนดมาตรฐาน engineering','Architecture ทั้งบริษัท','Technical strategy หลายปี']],
+[['ทำหน้าจอตาม Figma','หน้าเว็บที่รองรับมือถือ','Task ใน sprint'],['ต่อ API และจัดการ state','Feature ที่ส่งขึ้นใช้จริง','Component และ test'],['รีวิวโครง app กับทีม','Design system','ผัง rendering และ data flow'],['ดูแล web platform ให้หลายทีม','หลาย app ใช้ชุดเดียวกัน','Core Web Vitals'],['เชื่อม product กับ engineering','ประสบการณ์ web ทั้งบริษัท','ทิศทาง web หลายปี']],
+[['จด requirement จากผู้ใช้','Flow การทำงานปัจจุบัน','User story รอยืนยัน'],['วิเคราะห์ process กับผู้ใช้','Flow ธุรกิจของ module','Query ตรวจข้อมูลจริง'],['พา workshop หาข้อตกลง','Flow ใหม่ของทั้งโครงการ','Process diagram'],['ดูแลหลายโครงการพร้อมกัน','Process หลายฝ่ายที่ต้องเชื่อม','สถานะโครงการและ UAT'],['เสนอ roadmap ต่อผู้บริหาร','Business capability ทั้งองค์กร','แผน transformation']],
+[['แยก alert จริงจาก false positive','กำแพงด่านแรกของระบบ','คิว alert จาก SIEM'],['ปิดช่องโหว่และตั้ง IAM','Firewall และ EDR','Rule ตรวจจับการโจมตี'],['นำ threat modeling กับทีม','แนวป้องกันหลายชั้น','เส้นทางที่ถูกโจมตีได้'],['คุม incident response','Security platform กลาง','ช่องโหว่และเวลาตอบสนอง'],['อธิบายความเสี่ยงต่อผู้บริหาร','Security ของทั้งองค์กร','Roadmap Zero Trust และ compliance']],
+[['เขียน SQL และแก้ job ที่พัง','ท่อข้อมูลเส้นแรก','Job ที่ต้องรันวันนี้'],['สร้าง pipeline เข้า warehouse','ถังข้อมูลจากหลายระบบ','dbt model และ DAG'],['ออกแบบ lakehouse กับทีม','Batch และ streaming','ผังการไหลของข้อมูล'],['ช่วยทีมอื่นใช้ข้อมูลได้เอง','Data platform กลาง','Data quality และ cost'],['วาง data strategy','ข้อมูลของทั้งองค์กร','Roadmap governance และ AI']],
+[['ทดสอบตาม test case','เครื่องที่ใช้ทดสอบ','Bug ที่รอ retest'],['เขียน automated test','แขนกลที่กดทดสอบแทนคน','Script Playwright'],['วาง test strategy กับทีม','Test framework','ผังความเสี่ยงและ coverage'],['โค้ชทีมเรื่องคุณภาพ','Test platform ของหลายทีม','Defect และ flaky rate'],['กำหนดกลยุทธ์คุณภาพ','คุณภาพของทุก product','แผน release หลายปี']],
+[['ทำหน้าจอตาม design','App ตัวแรก','Task ใน sprint'],['ทำ push และ offline mode','App บน iOS และ Android','Component และ test'],['วางโครง app กับทีม','หลายหน้าจอหลายขนาด','ผัง module ของ app'],['ดูแล release ของหลายทีม','Mobile platform','Crash rate และ rating'],['เลือก native หรือ cross-platform','App ทั้งหมดของบริษัท','ทิศทาง mobile หลายปี']],
+[['เก็บ feedback จากผู้ใช้','Feature ขั้นแรก','Backlog ที่จัดลำดับแล้ว'],['ค้นหาปัญหาที่ควรแก้','Product ที่โตทีละขั้น','ผล A/B test และ query'],['อธิบาย strategy ให้ทีม','Product ทั้งตัว','User journey และเป้าหมาย'],['โค้ช PO หลายคน','หลาย product พร้อมกัน','Metric หลักของแต่ละตัว'],['ตัดสินใจว่าจะลงทุนกับอะไร','Portfolio ทั้งบริษัท','Vision และ roadmap']],
+[['สแกนหาช่องโหว่ตาม checklist','ระบบทดสอบ','ช่องโหว่ที่เจอ'],['ทดสอบเจาะระบบที่ได้รับอนุญาต','ประตูที่ต้องลองเปิด','Script และ payload'],['อธิบายเส้นทางโจมตีให้ทีม','ระบบหลายชั้นที่ต้องผ่าน','Attack path'],['วางแผนจำลองการโจมตี','เป้าหมายทั้งองค์กร','ผลการตรวจจับของ Blue Team'],['เสนอความเสี่ยงต่อผู้บริหาร','แนวรับทั้งองค์กรที่ต้องทดสอบ','แผน red team หลายปี']],
+[['อัปเดตแผนและตามงาน','แผนงานชุดแรก','งานที่ต้องตามวันนี้'],['ไล่ความเสี่ยงของโครงการ','Gantt chart ทั้งโครงการ','รายการงานและความคืบหน้า'],['เคลียร์ปัญหาระหว่างหลายทีม','แผนหลายทีมที่ต้องต่อกัน','ผัง dependency'],['ดูแลหลายโครงการพร้อมกัน','แผนรวมของ program','งบ เวลา และความเสี่ยง'],['เลือกโครงการที่ควรลงทุน','Portfolio ทั้งองค์กร','Roadmap โครงการหลายปี']],
+[['เตรียม demo ให้ลูกค้า','ชุดสาธิตเครื่องแรก','งานที่ต้องยื่นสัปดาห์นี้'],['ออกแบบ solution ตาม TOR','ชุด POC ให้ลูกค้าลอง','BOM และ spec'],['นำเสนอแบบให้ลูกค้า','Solution ที่รวมหลายระบบ','Solution diagram'],['โค้ชทีมก่อนยื่นงาน','ศูนย์สาธิตของบริษัท','โอกาสขายและ win rate'],['เลือก solution ที่จะขาย','Solution ทั้งบริษัท','แผน partner หลายปี']],
+[['วาด data flow','ตารางข้อมูลชุดแรก','Spec ที่รอรีวิว'],['ออกแบบ data และ API','ER diagram ของ module','SQL และ API spec'],['อธิบายแบบให้ทีม dev','หลายระบบที่ต้องเชื่อมกัน','Sequence และ data flow'],['รีวิว spec ของหลายทีม','มาตรฐานการเชื่อมต่อ','สถานะ integration'],['วางแผนเปลี่ยนระบบเก่า','ผังระบบทั้งองค์กร','Roadmap ระบบหลายปี']],
+[['ตรวจตัวเลขก่อนส่งรายงาน','กราฟชุดแรก','รายงานที่ต้องส่งวันนี้'],['หาสาเหตุที่ยอดเปลี่ยน','Dashboard ของทีมธุรกิจ','SQL และ DAX'],['เล่าผลวิเคราะห์ให้ทีมฟัง','แนวโน้มและการพยากรณ์','ผัง metric ที่เชื่อมกัน'],['วางนิยาม metric กลาง','Dashboard ของหลายฝ่าย','KPI ทั้งองค์กร'],['เสนอทางเลือกต่อผู้บริหาร','ภาพรวมข้อมูลทั้งบริษัท','Roadmap ด้าน analytics']],
+[['ทำหน้าจอตาม design system','Wireframe ชุดแรก','งานที่รอ feedback'],['ทดสอบ prototype กับผู้ใช้','User flow ของ feature','ผลทดสอบและ spec'],['พาทีมดูเส้นทางผู้ใช้','Design system','ผังหน้าจอทั้ง product'],['รีวิวงานออกแบบของหลายทีม','แบบของหลาย product','ผลทดสอบและความพึงพอใจ'],['วาง vision ของประสบการณ์','แบบทั้งบริษัท','Roadmap ด้าน design']],
+[['ช่วยผู้ใช้ทดสอบระบบ','Module แรกที่ได้ดูแล','รายการที่ต้องทดสอบ'],['เก็บ requirement ของ module','ระบบกลางต่อกับแต่ละฝ่าย','ค่าที่ตั้งในระบบ'],['นำ workshop ข้ามฝ่าย','Process ที่วิ่งข้าม module','ผัง process ใหม่'],['คุมแผนขึ้นระบบ','ERP ทั้งบริษัท','ความพร้อมก่อนขึ้นระบบ'],['วางภาพ ERP ทั้งกลุ่มบริษัท','หลายบริษัทบนระบบเดียว','Roadmap cloud ERP']],
+[['อ่านค่า sensor บนบอร์ด','บอร์ดตัวแรก','งาน firmware รอบนี้'],['ไล่บั๊กด้วยเครื่องมือวัด','อุปกรณ์ที่ส่งข้อมูลขึ้น cloud','Code firmware'],['คุยแบบร่วมกับทีม hardware','อุปกรณ์หลายตัวในระบบ','ผังวงจรและ data flow'],['ดูแล firmware หลายรุ่น','Platform กลางของอุปกรณ์','สถานะอุปกรณ์หน้างาน'],['เลือกเทคโนโลยีของอุปกรณ์','เครือข่ายอุปกรณ์ทั้งบริษัท','Roadmap edge และ IoT']],
+[['แก้ bug แล้วลองเล่นซ้ำ','ด่านแรกของเกม','รายการ bug รอบนี้'],['ปรับ gameplay ตามผลทดสอบ','ตู้เกมที่เล่นได้จริง','Script ของระบบหลัก'],['วางโครงระบบกับทีม','ด่านหลายชั้นที่โหลดลื่น','ผังระบบของเกม'],['ปลดล็อกงานให้ทีม art','เครื่องมือสร้างด่าน','Frame rate และ crash'],['เลือก engine ให้สตูดิโอ','เกมทั้งหมดของสตูดิโอ','แผนเกมหลายปี']]];
+// ลำดับรอบเมือง จัดเป็น 6 กลุ่ม สายที่ย้ายหากันง่ายอยู่ติดกัน
+const GROUPS=[['Infrastructure',['support','network','system','devops']],['Cybersecurity',['security','pentest']],['Data & AI',['ai','analyst','data']],['Software',['backend','frontend','mobile','game','embedded']],['Design & Product',['uxui','product','project']],['Business & QA',['presales','erp','ba','sa','qa']]];
+LINES.forEach((l,i)=>{l.aka=AKA[l.id];l.act=ACT[i];l.w=i;l.g=GROUPS.find(g=>g[1].includes(l.id))[0]});
+{const o=GROUPS.flatMap(g=>g[1]);LINES.sort((a,b)=>o.indexOf(a.id)-o.indexOf(b.id))}
+// สถานี Junior ร่วม: lines เรียงตามลำดับรอบเมืองและต้องอยู่ติดกัน ห้องอยู่บนแนวกึ่งกลางของกลุ่ม (2 หรือ 3 สาย)
+// st[0] ของสายในกลุ่มนี้ใช้เป็นรายการทางแยกในการ์ด ส่วน ACT ช่องแรกของสายเหล่านี้ไม่ถูกใช้
+const TRUNK=[
+{code:'SW',lines:['backend','frontend','mobile'],c:'#4b4691',st:['Junior Developer','เขียน feature เล็กและแก้ bug ได้ทั้งหน้าจอและ API ภายใต้ code review','TypeScript / C#, HTML / CSS, SQL, REST, Git, AI coding tools','ส่งงานเล็กได้เองครบทั้งเส้น และรู้ว่าอยากลงลึกฝั่งไหน'],act:['เขียน code โดยมีพี่ช่วยรีวิว','ลองทั้ง database, เว็บ และ app','Task ใน sprint']},
+{code:'IN',mix:'service',lines:['support','network','system'],c:'#4b4691',st:['Junior IT Support','รับ ticket และช่วยดู network กับ server','Windows, Linux, TCP/IP, Active Directory','ปิด ticket ส่วนใหญ่ได้เอง และรู้ว่าอยากลงลึกด้านไหน'],act:['รับ ticket โดยมีพี่ช่วยสอน','ลองทั้ง PC, switch และ server','คิว ticket ที่รอแก้']},
+{code:'CS',lines:['security','pentest'],c:'#4b4691',st:['Junior Security Analyst','เฝ้า alert ตรวจช่องโหว่ และเขียนรายงานเบื้องต้น','Network, Linux, web, OWASP Top 10, log','สืบเหตุหรือยืนยันช่องโหว่ได้เอง และรู้ว่าชอบฝั่งรับหรือฝั่งรุก'],act:['ไล่ alert โดยมีพี่ช่วยสอน','ลองทั้งฝั่งป้องกันและฝั่งเจาะ','Alert และช่องโหว่ที่รอตรวจ']},
+{code:'AN',mix:'ba',lines:['ba','sa'],c:'#4b4691',st:['Junior BA / SA','จด requirement วาด flow และเขียน test case หลายบริษัทให้คนเดียวทำทั้งสองงาน','BPMN, user story, SQL, wireframe','เขียน requirement ที่ dev ไม่ต้องกลับมาถามซ้ำ และรู้ว่าชอบฝั่งธุรกิจหรือฝั่งระบบ'],act:['จด requirement โดยมีพี่ช่วยสอน','ลองทั้ง flow ธุรกิจและแบบข้อมูล','User story รอยืนยัน']}];
+LINES.forEach(l=>{l.tr=TRUNK.find(t=>t.lines.includes(l.id));if(l.tr){l.j=l.st[0];l.st[0]=l.tr.st;l.act[0]=l.tr.act}});
+const NAME={security:'Blue Team',pentest:'Pentest',product:'Product Owner',project:'Project Manager',presales:'Presales',qa:'QA',data:'Data Engineer',uxui:'UX/UI',erp:'ERP / SAP',embedded:'Embedded / IoT'},short=l=>NAME[l.id]||l.name.replace(/ (Engineer|Developer)/,'');
+
+// แบบทดสอบ: ตัวเลือก = [ข้อความ, เหตุผลที่แสดงในผล, คะแนนต่อสาย]
+const QUIZ=[
+['อยากใช้เวลาส่วนใหญ่ของวันกับอะไร',[
+['เขียน code สร้างของใหม่','อยากเขียน code เป็นหลัก',{game:3,embedded:2,backend:3,frontend:3,mobile:3,ai:2,data:2,devops:1}],
+['ดูแลระบบให้ทำงานได้ไม่ล่ม','อยากดูแลระบบให้เสถียร',{system:3,network:3,devops:3,support:2,security:2}],
+['คุยกับคนและหาข้อตกลง','ชอบคุยกับคนและหาข้อตกลง',{erp:2,uxui:1,product:3,project:3,ba:3,presales:3,support:1,sa:1}],
+['หาจุดผิดหรือช่องโหว่','ชอบหาจุดที่คนอื่นมองข้าม',{analyst:2,qa:3,pentest:3,security:3,sa:1}]]],
+['ผลงานแบบไหนทำให้ภูมิใจที่สุด',[
+['หน้าจอที่สวยและใช้ง่าย','ภูมิใจกับสิ่งที่ผู้ใช้เห็นและใช้ง่าย',{uxui:4,frontend:3,mobile:3,product:2,qa:1}],
+['ระบบหลังบ้านที่เร็วและเสถียร','ภูมิใจกับระบบที่เร็วและเสถียร',{backend:3,devops:3,system:2,network:2}],
+['ตัวเลขหรือ model ที่ช่วยตัดสินใจ','สนใจข้อมูลและ model',{analyst:3,data:3,ai:3,product:1,ba:1}],
+['โครงการสำเร็จและลูกค้าพอใจ','วัดผลที่ความสำเร็จของลูกค้า',{erp:2,project:3,presales:3,ba:2,support:2}],
+['อุปกรณ์จริงที่ทำงานตามที่สั่ง','อยากเห็น code ทำงานกับอุปกรณ์จริง',{embedded:4,network:2,support:2,system:1}],
+['เกมที่คนเล่นแล้วติดใจ','อยากสร้างเกม',{game:4,mobile:1,uxui:1}]]],
+['เจอปัญหายาก คุณมักเริ่มจากอะไร',[
+['ไล่ดู log หรือตรวจทีละชั้น','ไล่ปัญหาเป็นขั้นตอน',{embedded:2,network:3,security:3,system:2,devops:2,support:1}],
+['ลองหลายวิธีจนเจอทางที่คนไม่คิด','ชอบทดลองทางใหม่ ๆ',{game:3,uxui:2,pentest:3,ai:3,frontend:1,mobile:2}],
+['วาดภาพรวมก่อนลงมือ','คิดเป็นภาพรวมก่อนลงมือ',{erp:2,uxui:1,sa:3,backend:2,data:2,ba:1,presales:1}],
+['ถามคนที่เกี่ยวข้องให้ครบ','ถามให้เข้าใจก่อนแก้',{uxui:2,analyst:2,erp:2,ba:3,product:2,project:2,support:2,qa:1}]]],
+['อยากเขียน code แค่ไหน',[
+['ทุกวัน','พร้อมเขียน code ทุกวัน',{game:3,embedded:2,backend:3,frontend:3,mobile:3,ai:2,data:2}],
+['เขียน script ช่วยงานได้','เขียน script ช่วยงานได้',{analyst:2,embedded:1,devops:3,system:2,network:2,security:2,qa:2,pentest:2,data:1}],
+['อ่านเข้าใจพอ ไม่ต้องเขียนเอง','อ่าน code เข้าใจแต่ไม่ต้องเขียนเอง',{erp:2,uxui:1,sa:3,ba:2,support:2,presales:2,product:1}],
+['ไม่อยากเขียนเลย','ไม่ต้องเขียน code',{uxui:2,erp:1,project:3,ba:2,product:2,support:2,presales:2}]]],
+['รับแรงกดดันแบบไหนได้ดีที่สุด',[
+['ระบบล่ม ต้องแก้ด่วน','รับมือเหตุด่วนได้',{system:3,devops:3,security:3,network:2,support:2}],
+['กำหนดส่งหรือ demo ต่อหน้าลูกค้า','รับแรงกดดันเรื่องกำหนดส่งได้',{erp:1,uxui:1,game:1,presales:3,project:3,frontend:1,mobile:1,product:1}],
+['โจทย์ไม่ชัด ผลไม่แน่นอน','อยู่กับความไม่แน่นอนได้',{game:2,uxui:2,analyst:1,ai:3,product:3,pentest:2,data:1}],
+['งานละเอียดที่ห้ามพลาด','ละเอียดและแม่นยำ',{analyst:2,embedded:2,erp:2,qa:3,data:3,sa:2,backend:1}]]],
+['ตอนนี้เริ่มจากตรงไหน',[
+['ยังไม่มีพื้นฐาน IT','เริ่มได้โดยยังไม่มีพื้นฐานมาก',{uxui:1,analyst:1,support:3,qa:2,ba:1,project:1,frontend:1}],
+['เคยเขียน code มาบ้าง','ต่อยอดจากที่เขียน code มาแล้ว',{game:2,embedded:2,backend:2,frontend:2,mobile:3,ai:1,data:1,devops:1,qa:1,pentest:1}],
+['เคยดูแลเครื่อง, server หรือ network','ต่อยอดจากงานดูแลระบบที่เคยทำ',{network:2,system:3,devops:2,security:2,support:1,presales:1,pentest:1}],
+['มาจากสายธุรกิจหรือบริการลูกค้า','ใช้ประสบการณ์ด้านธุรกิจและลูกค้าได้',{erp:2,analyst:2,uxui:1,ba:3,product:2,project:2,presales:2,sa:1,support:1}]]]];
+const suit=a=>LINES.map((l,i)=>({i,n:a.reduce((n,o,q)=>n+(QUIZ[q][1][o][2][l.id]||0),0),why:a.map((o,q)=>[QUIZ[q][1][o][2][l.id]||0,QUIZ[q][1][o][1]]).filter(x=>x[0]>1).sort((x,y)=>y[0]-x[0]).slice(0,3).map(x=>x[1])})).sort((x,y)=>y.n-x.n||x.i-y.i);
+const ICON={"analyst": "M4 4v16h16M8.5 16v-4M13 16V8M17.5 16v-6", "uxui": "M4 20l1-5L16 4l4 4L9 19zM13 7l4 4", "erp": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", "embedded": "M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4", "game": "M7 7h10a5 5 0 0 1 5 5v2a3.5 3.5 0 0 1-6.5 2h-7A3.5 3.5 0 0 1 2 14v-2a5 5 0 0 1 5-5zM8 9.8v4M6 11.8h4M16 11.8h.01", "support": "M4 14v-2a8 8 0 0 1 16 0v2M4 13h3v6H5a1 1 0 0 1-1-1zM20 13h-3v6h2a1 1 0 0 0 1-1z", "network": "M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4", "system": "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01M13 7h3M13 17h3", "devops": "M8 8c-6 0-6 8 0 8 3 0 5-8 8-8 6 0 6 8 0 8-3 0-5-8-8-8z", "security": "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4", "pentest": "M12 2v5M12 17v5M2 12h5M17 12h5M12 6a6 6 0 1 0 0 12a6 6 0 1 0 0-12z", "ai": "M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z", "data": "M5 6c0-4 14-4 14 0s-14 4-14 0v12c0 4 14 4 14 0V6M5 12c0 4 14 4 14 0", "backend": "M9 4C6 4 7 8 7 10s-1 2-3 2c2 0 3 0 3 2s-1 6 2 6M15 4c3 0 2 4 2 6s1 2 3 2c-2 0-3 0-3 2s1 6-2 6", "frontend": "M3 5h18v14H3zM3 9.5h18M6.5 7.3h.01M9.5 7.3h.01", "mobile": "M7 2h10v20H7zM11 18.5h2", "product": "M6 21V4h12l-3 4 3 4H6", "project": "M4 5h9M8 10h9M6 15h8M12 20h8", "presales": "M4 4h16v11H4zM12 15v3M8 21l4-3 4 3M8 11l3-3 2 2 3-3", "ba": "M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5", "sa": "M4 4h7v5H4zM13 15h7v5h-7zM7.5 9v8.5H13", "qa": "M6 5h12v16H6zM9 3h6v4H9zM9 13.5l2 2 4-4"};
+const at=id=>LINES.findIndex(l=>l.id===id),NL=LINES.length;
+// ---------- เงินเดือน: [ต่ำ, สูง] หน่วยพันบาทต่อเดือน, แหล่ง, ตำแหน่งในแหล่ง, 1 = ใช้ตำแหน่งใกล้เคียงแทน, 1 ตัวที่สอง = แหล่งเขียนเพดานเป็น + ----------
+// A = Adecco 2026, E = Evantis 2026, C = chercode 2026, S = Siam2R 2026, J = Jobsdb, X = ประเมินเองระหว่างสองระดับ, T B D SD SM SG GE GP = ดูชื่อใน SRC
+const SRC={A:['Adecco Thailand Salary Guide 2026','https://prd.adecco.co.th/salary-guide/search'],E:['Evantis Thailand Salary Guide 2026','https://evantis.co.th/wp-content/uploads/2026/09/Evantis-Thailand-Salary-Guide-2026.pdf'],C:['chercode 2026','https://chercode.com/en/blog/developer-salary-thailand-2026'],S:['Siam2R 2026','https://siam2r.com/2026/02/21/it-career-salary-thailand-0004/'],J:['Jobsdb','https://th.jobsdb.com/th/career-advice/article/tech-starting-salary-guide'],X:['ประเมินเอง',''],
+T:['True Blue Cloud & DevOps 2026','https://trueblue.co.th/insights/thailand-cloud-devops-salary-guide-2026'],B:['True Blue IT Salary (ปรับปรุง ธ.ค. 2026)','https://trueblue.co.th/blog/it-salary-trends-thailand-2025'],D:['บทความ UX/UI 2026 บน DEV','https://dev.to/nireadaddy/ux-ui-designer-salary-in-thailand-2026-a-complete-career-guide-by-experience-level-2dn5'],
+SD:['Second Talent Data 2026','https://www.secondtalent.com/developer-rate-card/data-engineer-thailand/'],SM:['Second Talent Mobile 2026','https://www.secondtalent.com/developer-rate-card/thailand-mobile-app-developer/'],SG:['Second Talent Game 2026','https://www.secondtalent.com/developer-rate-card/game-developer-thailand/'],
+GE:['GetLinks Embedded 2025','https://getlinks.com/en/salary/embedded-systems-engineer/thailand'],GP:['GetLinks Pentest 2025','https://getlinks.com/en/salary/penetration-tester/thailand']};
+const PAY0={IN:[15,40,'A','IT Support'],CS:[25,40,'A','IT Security Analyst'],SW:[25,45,'J','Front-end และ Back-end Developer'],AN:[25,60,'A','Business Analyst']};
+const ARC=[180,330,'E','Solution Architect',1],INF=[170,310,'E','Data / Infrastructure Architect',1],HIT=[200,400,'E','Head of IT',1],HDA=[220,420,'E','Head of Data / AI',1];
+const PAY={
+support:[0,[30,60,'A','IT Support'],[40,70,'A','IT Support'],[70,100,'A','IT Support'],[120,250,'A','Head of Information Technology',1]],
+network:[0,[30,60,'A','Network Engineer'],[40,75,'A','Network Engineer'],[70,80,'A','Network Engineer'],[70,150,'S','Network Engineer ระดับ CCIE',1]],
+system:[0,[45,100,'A','System Engineer'],[50,100,'A','System Engineer'],[80,150,'A','System Engineer'],INF],
+devops:[[30,50,'C','DevOps / SRE'],[50,90,'C','DevOps / SRE'],[100,190,'E','DevOps / Site Reliability Engineer'],[230,320,'T','Lead / Principal'],[230,320,'T','Lead / Principal']],
+security:[0,[30,100,'A','IT Security Engineer'],[50,150,'A','IT Security Engineer'],[100,250,'A','IT Security Manager',1],INF],
+pentest:[0,[50,120,'S','Penetration Tester'],[120,180,'GP','Penetration Tester (Senior)'],[100,250,'A','IT Security Manager',1],[150,260,'E','Cybersecurity Manager',1]],
+ai:[[35,60,'C','AI / ML Engineer'],[60,120,'C','AI / ML Engineer'],[70,150,'A','AI Engineer'],[100,170,'A','AI Engineer'],HDA],
+analyst:[[25,40,'A','Data Analyst'],[40,80,'A','Data Analyst'],[80,120,'A','Data Analyst'],[80,150,'A','Data Analyst'],HDA],
+data:[[40,80,'A','Data Scientist / Data Engineer'],[50,120,'A','Data Scientist / Data Engineer'],[80,150,'A','Data Scientist / Data Engineer'],[100,150,'A','Data Scientist / Data Engineer'],[200,280,'SD','Lead/Principal Data Engineer',0,1]],
+backend:[0,[40,70,'A','Back End Developer'],[70,120,'A','Back End Developer'],[100,250,'A','Back End Developer'],ARC],
+frontend:[0,[40,100,'A','Front End Developer'],[60,120,'A','Front End Developer'],[100,150,'A','Front End Developer'],[150,200,'A','Software Engineer',1]],
+mobile:[0,[50,100,'A','Software Developer (Mobile)'],[60,120,'A','Software Developer (Mobile)'],[120,240,'A','Software Developer (Mobile)'],[140,180,'SM','Lead/Principal Mobile Engineer',0,1]],
+game:[[30,50,'SG','Junior Game Dev / QA'],[50,85,'SG','Mid-Level Game Dev / Artist'],[85,130,'SG','Senior Game Developer'],[130,170,'SG','Lead/Principal Developer',0,1],ARC],
+embedded:[[28,45,'GE','Embedded Systems Engineer (Junior)'],[45,85,'GE','Embedded Systems Engineer (Mid-Level)'],[85,130,'GE','Embedded Systems Engineer (Senior)'],[80,150,'A','System Engineer',1],INF],
+uxui:[[25,45,'J','UX/UI Designer'],[35,60,'C','UX/UI Designer'],[60,100,'C','UX/UI Designer'],[90,150,'D','Lead / Principal Designer'],[150,200,'A','Head of Designer']],
+product:[[25,60,'A','Business Analyst',1],[50,100,'A','Product Manager'],[60,120,'A','Product Manager'],[100,185,'E','Product Manager'],[250,400,'B','Head of Product / Director',0,1]],
+project:[[20,35,'A','Project Coordinator'],[50,100,'A','Project Manager'],[60,150,'A','Project Manager'],[120,230,'E','Project / Program Manager'],HIT],
+presales:[[25,50,'A','Pre-Sales Consultant'],[50,80,'A','Pre-Sales Consultant'],[60,100,'A','Pre-Sales Consultant'],[100,120,'A','Pre-Sales Consultant'],[100,300,'A','Technical Consultant',1]],
+erp:[[20,70,'A','ERP Consultant'],[40,80,'A','ERP Consultant'],[80,120,'A','ERP Consultant'],[100,200,'A','ERP Consultant'],ARC],
+ba:[0,[50,80,'A','Business Analyst'],[80,130,'A','Business Analyst'],[100,200,'A','Business Analyst'],[100,200,'A','Business Analyst']],
+sa:[0,[40,100,'A','System Analyst'],[50,100,'A','System Analyst'],[70,120,'A','System Analyst'],ARC],
+qa:[[20,40,'A','QA Engineer / Software Tester'],[40,60,'A','QA Engineer / Software Tester'],[60,80,'A','QA Engineer / Software Tester'],[80,100,'A','QA Engineer / Software Tester'],[100,200,'A','IT Manager',1]]};
+// ---------- หน้าที่: สามงานหลัก แล้วปิดด้วยผลลัพธ์ที่ตำแหน่งนี้ต้องรับผิดชอบ คั่นด้วย | ----------
+const DUTY0={
+IN:'รับแจ้งปัญหา บันทึก ticket และจัดลำดับความด่วน|แก้ปัญหาเครื่อง account และการเชื่อมต่อเบื้องต้น|ส่งต่อเคสที่เกินมือพร้อมข้อมูลที่ตรวจแล้ว|ผู้ใช้กลับมาทำงานได้ภายในเวลาที่ตกลง',
+CS:'ตรวจ alert แยกเหตุจริงออกจากเหตุหลอก|สแกนช่องโหว่และตรวจซ้ำหลังแก้|บันทึกหลักฐานและเขียนรายงานเบื้องต้น|เหตุน่าสงสัยถูกส่งต่อถึงคนที่ถูกต้องทันเวลา',
+SW:'เขียน feature เล็กและแก้ bug ตาม task|เขียน test และส่ง code ให้รีวิวทุกครั้ง|อัปเดตความคืบหน้าและถามทันทีเมื่อติด|งานที่รับมาเสร็จตรงตามที่ตกลงและผ่านรีวิว',
+AN:'จด requirement และสรุปประชุมให้ทุกฝ่ายยืนยัน|วาด flow และ wireframe ของส่วนที่รับผิดชอบ|เขียน test case และช่วยผู้ใช้ทดสอบ|เอกสารครบและตรงกับที่ผู้ใช้ต้องการจริง'};
+const DUTY={
+support:['','แก้เคสที่ L1 ส่งต่อมาจนจบ|ดูแลบัญชีผู้ใช้ สิทธิ์ และ laptop ทั้งองค์กร|เขียนคู่มือแก้ปัญหาให้ L1 ใช้|เคส L2 ปิดตาม SLA และสิทธิ์ผู้ใช้ถูกต้อง','หาต้นเหตุของปัญหาที่เกิดซ้ำและแก้ถาวร|กำหนดมาตรฐานเครื่องและการลงโปรแกรม|ประสาน vendor ในงาน rollout|จำนวนเคสซ้ำลดลงและทุกเครื่องได้มาตรฐานเดียวกัน','จัดเวร มอบหมายงาน และสอนทีม service desk|กำหนด SLA และขั้นตอน incident กับ change|รายงาน KPI และคุมงบอุปกรณ์|ทีมทำได้ตาม SLA และผู้ใช้พอใจ','วางแผนและงบบริการ IT รายปี|คัดเลือกและต่อรองสัญญากับ vendor|กำหนดนโยบายการใช้อุปกรณ์และข้อมูล|บริการ IT ทั้งองค์กรคุ้มงบและไม่สะดุด'],
+network:['','ตั้งค่าและดูแล switch, router, VPN และ firewall|ติดตั้ง network ให้ไซต์ใหม่และทดสอบก่อนส่งมอบ|เฝ้าระวังและแก้เหตุเครือข่ายขัดข้อง|เครือข่ายของสาขาที่ดูแลใช้งานได้ต่อเนื่อง','ออกแบบเส้นทางสำรองและทดสอบการสลับ|เป็นหัวหน้าทีมแก้เหตุใหญ่ด้าน network|เขียน script ตั้งค่าอุปกรณ์แทนการทำมือ|ไม่มีจุดเดียวที่พังแล้วล่มทั้งไซต์','กำหนดมาตรฐาน network ของทุกไซต์|รีวิวแบบและการเปลี่ยนแปลงก่อนขึ้นจริง|วางแผน bandwidth และเชื่อมกับ cloud|ทุกไซต์เชื่อมถึงกันตามมาตรฐานและงบที่วางไว้','กำหนด network architecture และแผนหลายปี|ประเมินและเลือกเทคโนโลยีกับผู้ให้บริการ|เป็นที่ปรึกษาสุดท้ายของปัญหาที่ซับซ้อนที่สุด|โครงข่ายรองรับธุรกิจในอนาคตและปลอดภัย'],
+system:['','ติดตั้ง ดูแล และ patch server กับ VM|ตั้งค่า backup และทดสอบกู้คืนสม่ำเสมอ|เขียน script แทนงานที่ทำซ้ำ|Server พร้อมใช้และข้อมูลกู้คืนได้จริง','ออกแบบระบบให้เครื่องเสียแล้วยังทำงานต่อ|วางแผนและซ้อม disaster recovery|ทำ hardening และปิดความเสี่ยงของ server|ระบบสำคัญกู้กลับได้ภายในเวลาที่กำหนด','วาง platform กลางให้ทุกทีมใช้|นำแผนย้ายระบบขึ้น cloud|ดูแล capacity ค่าใช้จ่าย และงานของทีม|การย้ายระบบสำเร็จโดยธุรกิจไม่หยุด','กำหนดทิศทาง data center และ cloud|ประเมินความเสี่ยงและ compliance ของระบบ|เสนอแผนลงทุนโครงสร้างพื้นฐาน|โครงสร้างพื้นฐานทั้งองค์กรมั่นคงและคุ้มทุน'],
+devops:['ดูแล pipeline และแก้ build ที่พัง|Deploy ตามขั้นตอนและตรวจผลหลังขึ้น|เฝ้า dashboard และแจ้งเหตุผิดปกติ|รอบ deploy ที่ดูแลขึ้นได้ครบตามขั้นตอน','สร้าง CI/CD ให้ service ใหม่|ดูแล Kubernetes และ infrastructure as code|ตั้ง monitoring และ alert ที่ใช้ได้จริง|ทีม dev ส่งงานขึ้น production ได้บ่อยและปลอดภัย','กำหนด SLO ร่วมกับทีม product|นำการแก้ incident และเขียน postmortem|ออกแบบการขยายและกู้ระบบ|ระบบได้ตาม SLO และเหตุเดิมไม่เกิดซ้ำ','สร้าง platform ที่ dev ใช้เองได้|วางมาตรฐาน deploy และ security ของ pipeline|จัดลำดับงานและโค้ชทีม DevOps|ทุกทีม deploy เองได้โดยไม่ต้องรอคิว','กำหนดกลยุทธ์ reliability และ cloud|คุมต้นทุน cloud ในภาพรวม|ตัดสินใจเลือกเครื่องมือและ vendor หลัก|ความเสถียรและต้นทุน cloud ของทั้งบริษัท'],
+security:['','ดูแล EDR, firewall และสิทธิ์เข้าถึงระบบ|ปิดช่องโหว่ร่วมกับเจ้าของระบบ|เขียน rule ตรวจจับการโจมตี|ช่องโหว่ร้ายแรงถูกปิดภายในเวลาที่กำหนด','ทำ threat modeling ให้ระบบใหม่|นำทีมรับมือเหตุโจมตีจนจบ|รีวิวความปลอดภัยก่อนระบบขึ้นใช้งาน|ระบบใหม่ผ่านเกณฑ์และเหตุถูกควบคุมได้เร็ว','วาง security program และแผนรายปี|จัดทีมและขั้นตอนรับมือเหตุ|รายงานความเสี่ยงและความคืบหน้าให้ผู้บริหาร|องค์กรตรวจพบและตอบสนองได้ตามเป้า','กำหนด security architecture กลาง|วางแผน Zero Trust และ compliance|ให้คำปรึกษาความเสี่ยงระดับผู้บริหาร|ความเสี่ยงไซเบอร์ของทั้งองค์กรอยู่ในระดับที่รับได้'],
+pentest:['','ตกลงขอบเขตและขออนุญาตก่อนทดสอบ|เจาะ web, mobile, API และ network|เขียนรายงานพร้อมวิธีแก้ที่ทำตามได้|พบช่องโหว่สำคัญโดยไม่ทำระบบลูกค้าเสียหาย','รับงานระบบซับซ้อนที่ต้องต่อหลายช่องโหว่|รีวิวรายงานและสอนผู้ทดสอบรุ่นน้อง|เขียนเครื่องมือและเทคนิคทดสอบเพิ่ม|คุณภาพและความถูกต้องของรายงานทุกฉบับ','วางแผนจำลองการโจมตีทั้งองค์กร|คุมความเสี่ยงและกติกาการทดสอบ|ซ้อมร่วมกับ Blue Team และติดตามการแก้|องค์กรรู้จุดอ่อนจริงและตรวจจับได้ดีขึ้น','กำหนดแนวทาง offensive security|นำงานวิจัยช่องโหว่และเปิดเผยอย่างรับผิดชอบ|เสนอความเสี่ยงและแผนต่อผู้บริหาร|การทดสอบครอบคลุมความเสี่ยงสำคัญของธุรกิจ'],
+ai:['เตรียมและตรวจคุณภาพข้อมูล|ต่อ LLM API และทดลอง prompt หรือ model|บันทึกผลทดลองให้คนอื่นทำซ้ำได้|ผลทดลองเชื่อถือได้และตอบโจทย์ที่ให้มา','สร้าง RAG, agent หรือ model serving|ทำชุดทดสอบวัดคุณภาพคำตอบ|เฝ้าดูผลหลังเปิดใช้และแก้เมื่อคุณภาพตก|Feature AI ใช้ได้จริงและคุณภาพผ่านเกณฑ์','ออกแบบระบบ AI ตั้งแต่ข้อมูลจนถึงผู้ใช้|เลือก model โดยชั่งคุณภาพ ความเร็ว และราคา|วางการป้องกันคำตอบผิดและข้อมูลรั่ว|ระบบ AI เสถียรในต้นทุนที่ตกลงไว้','วาง AI platform และเครื่องมือกลาง|กำหนดมาตรฐาน evaluation และความปลอดภัย|จัดลำดับโครงการและโค้ชทีม|หลายทีมส่งงาน AI ได้เร็วบนมาตรฐานเดียวกัน','กำหนดทิศทางเทคโนโลยี AI|ตัดสินใจว่าจะสร้างเองหรือซื้อ|วางหลักการใช้ AI อย่างรับผิดชอบ|การลงทุน AI สร้างผลให้ธุรกิจและคุมความเสี่ยงได้'],
+analyst:['ดึงข้อมูลด้วย SQL และทำรายงานประจำ|ตรวจตัวเลขเทียบกับต้นทาง|ตอบคำถามข้อมูลง่าย ๆ ของทีม|รายงานถูกต้องและส่งตรงเวลา','สร้างและดูแล dashboard ของฝ่ายธุรกิจ|วิเคราะห์สาเหตุเมื่อตัวเลขเปลี่ยน|สรุปผลพร้อมข้อเสนอที่ทำได้|ทีมธุรกิจตัดสินใจได้จากข้อมูลที่ถูกต้อง','ตั้งโจทย์วิเคราะห์ร่วมกับหัวหน้าฝ่าย|ออกแบบ metric การทดลอง และการพยากรณ์|สอนและรีวิวงานวิเคราะห์ของทีม|ข้อเสนอจากข้อมูลถูกนำไปใช้และวัดผลได้','กำหนดนิยาม metric กลางของบริษัท|จัดลำดับงานวิเคราะห์ของหลายฝ่าย|ดูแลคุณภาพงานและการเติบโตของทีม|ทุกฝ่ายใช้ตัวเลขชุดเดียวกัน','วางกลยุทธ์การใช้ข้อมูลของบริษัท|สร้างทีมและงบด้าน analytics|เสนอทางเลือกต่อผู้บริหารด้วยข้อมูล|การตัดสินใจสำคัญของบริษัทมีข้อมูลรองรับ'],
+data:['เขียน SQL และดูแล ETL job|ตามแก้ job ที่พังและแจ้งผู้ใช้ข้อมูล|ตรวจความครบถ้วนของข้อมูลรายวัน|ข้อมูลประจำวันมาครบและตรงเวลา','สร้าง pipeline จากระบบต้นทางเข้า warehouse|ออกแบบ data model ให้ทีมวิเคราะห์|เขียน test และเอกสารของข้อมูล|ตารางข้อมูลเชื่อถือได้และใช้งานง่าย','ออกแบบ lakehouse และ streaming|วางการตรวจ data quality อัตโนมัติ|ปรับความเร็วและต้นทุนของ query|ระบบข้อมูลรองรับการโตและตรวจเจอข้อผิดพลาดก่อนผู้ใช้','วาง data platform ให้ทีมอื่นใช้เองได้|กำหนดมาตรฐาน pipeline และสิทธิ์เข้าถึง|จัดลำดับงานและโค้ชทีม|ทีมอื่นใช้ข้อมูลได้เองอย่างปลอดภัยในงบที่กำหนด','กำหนด data architecture ทั้งองค์กร|วาง governance และการคุ้มครองข้อมูลส่วนบุคคล|เลือกเทคโนโลยีข้อมูลหลัก|ข้อมูลทั้งองค์กรพร้อมใช้ ปลอดภัย และต่อยอด AI ได้'],
+backend:['','พัฒนา API และ business logic ของ service|ออกแบบ database schema และการเชื่อมต่อ|เขียน test และดูแล service หลังขึ้นใช้งาน|Service ที่ดูแลถูกต้อง เร็ว และไม่ล่ม','ออกแบบระบบและนำ design review|แก้ปัญหา performance และเหตุซับซ้อน|รีวิว code และ mentor ทีม|ระบบรับโหลดได้และทีมดูแลต่อได้','กำหนดขอบเขต service และแนวทางเทคนิค|วางแผนแก้ tech debt ร่วมกับ product|ปลดล็อกปัญหาข้ามทีม|งานเทคนิคของหลายทีมส่งได้ตามแผนและคุณภาพ','กำหนด architecture และมาตรฐาน engineering|ตัดสินใจเทคนิคที่กระทบทั้งบริษัท|พัฒนา senior และ lead ขององค์กร|ระบบทั้งบริษัทขยายต่อได้โดยไม่ต้องรื้อใหม่'],
+frontend:['','พัฒนาหน้าจอและต่อ API|จัดการ state, form และกรณีผิดพลาด|เขียน test และตรวจหลายขนาดจอ|Feature ใช้งานได้ถูกต้องบนทุกอุปกรณ์หลัก','วางโครง app และเลือกวิธี render|คุมความเร็วและ accessibility|รีวิว code และช่วยแก้ปัญหายาก|เว็บเร็ว เข้าถึงได้ และแก้ต่อง่าย','ดูแล design system และ web platform กลาง|วางมาตรฐาน code และการ release|ประสานงานกับ design และ backend|หลายทีมสร้างหน้าจอได้เร็วและหน้าตาตรงกัน','กำหนดทิศทางเทคโนโลยี web|วางมาตรฐาน UX engineering ทั้งบริษัท|ให้คำปรึกษางานเสี่ยงสูงของทุกทีม|ประสบการณ์ web ของทุก product ได้มาตรฐานเดียวกัน'],
+mobile:['','พัฒนา feature บน iOS และ Android|ทำ push notification และโหมด offline|ทดสอบบนหลายรุ่นและแก้ crash|Feature ทำงานลื่นบนเครื่องที่รองรับ','วางโครงและ module ของ app|คุม crash rate แบต และความเร็วเปิด|ดูแลการส่งขึ้น App Store และ Google Play|App เสถียรและ release ได้ตรงรอบ','ดูแล mobile platform ที่หลายทีมใช้ร่วมกัน|จัดรอบ release และเกณฑ์คุณภาพ|โค้ชทีมและแก้ปัญหาข้ามทีม|หลายทีมทำ app เดียวกันได้โดยไม่ชนกัน','กำหนดทิศทาง mobile ของบริษัท|เลือก native หรือ cross-platform|ติดตามนโยบาย store และระบบใหม่|App ทั้งหมดของบริษัทคุ้มค่าในระยะยาว'],
+game:['ทำระบบย่อยตามเอกสาร design|แก้ bug และทดสอบด้วยการเล่นซ้ำ|นำ art และเสียงเข้าเกม|ระบบย่อยทำงานตรงตามที่ designer ต้องการ','พัฒนาระบบหลัก เช่น ต่อสู้ UI หรือเก็บของ|ปรับความรู้สึกการเล่นตามผลทดสอบ|ทำเครื่องมือช่วย designer ปรับค่า|ระบบหลักเล่นสนุกและไม่มี bug ร้ายแรง','วางโครงระบบของเกม|คุม frame rate และ memory|พัฒนาระบบ online และรีวิว code|เกมลื่นบนเครื่องเป้าหมายทุกแบบ','แบ่งงานและดูแลทีม programmer|วาง pipeline ร่วมกับทีม art และ design|ประเมินเวลาและความเสี่ยงทางเทคนิค|งานเทคนิคเสร็จตาม milestone ของเกม','เลือก engine และเทคโนโลยีของสตูดิโอ|วางแผนคนและงบด้านเทคนิค|ตัดสินใจเรื่องที่กระทบหลายเกม|ทุกเกมของสตูดิโอผลิตได้จริงทางเทคนิค'],
+embedded:['เขียน firmware ส่วนเล็กและ driver ของ sensor|ทดสอบบนบอร์ดจริงและบันทึกผล|อ่าน datasheet และวงจรเบื้องต้น|ส่วนที่เขียนทำงานถูกต้องบนอุปกรณ์จริง','ดูแล firmware ทั้งอุปกรณ์|ส่งข้อมูลขึ้น cloud และอัปเดตระยะไกล|ไล่ปัญหาด้วย oscilloscope และ logic analyzer|อุปกรณ์ทำงานต่อเนื่องและอัปเดตได้ไม่พัง','ออกแบบระบบร่วมกับทีม hardware|คุมพลังงาน หน่วยความจำ และความปลอดภัย|วางการทดสอบก่อนผลิต|อุปกรณ์ผ่านเกณฑ์และพร้อมผลิตจำนวนมาก','วาง firmware platform ที่ใช้ร่วมหลายรุ่น|ดูแลรอบ release และปัญหาจากหน้างาน|โค้ชทีมและประสานโรงงาน|ทุกผลิตภัณฑ์ใช้ฐานเดียวกันและดูแลได้นาน','กำหนดทิศทาง device, edge และ IoT|เลือก chip, protocol และคู่ค้าหลัก|วางมาตรฐานความปลอดภัยของอุปกรณ์|สายผลิตภัณฑ์แข่งขันได้และรองรับหลายปี'],
+uxui:['ทำหน้าจอตาม design system|เตรียมไฟล์และ spec ส่งต่อ dev|ช่วยทดสอบกับผู้ใช้และจดผล|หน้าจอครบทุกสถานะและตรงมาตรฐาน','ออกแบบ user flow และ prototype|ทดสอบกับผู้ใช้แล้วปรับแบบ|ทำงานกับ dev จน feature ขึ้นจริง|ผู้ใช้ทำงานใน feature นั้นได้สำเร็จ','ตั้งโจทย์ร่วมกับ PO จากงานวิจัย|ออกแบบประสบการณ์ทั้ง product|ดูแล design system และรีวิวงาน|Product ใช้ง่ายสม่ำเสมอและวัดผลได้','กำหนดทิศทาง design ของหลาย product|รีวิวคุณภาพและโค้ชทีม|วางวิธีทำงานร่วมกับ product และ dev|งานออกแบบทุก product ได้คุณภาพเดียวกัน','วาง vision ด้านประสบการณ์ผู้ใช้|สร้างทีม งบ และเส้นทางอาชีพ designer|ผลักดันมุมมองผู้ใช้ในระดับบริหาร|ประสบการณ์ผู้ใช้เป็นจุดแข็งของบริษัท'],
+product:['เขียน user story พร้อมเกณฑ์รับงาน|จัด backlog และตอบคำถามทีม|รวบรวม feedback จากผู้ใช้|ทีมเข้าใจงานถัดไปตรงกันเสมอ','ค้นหาปัญหาผู้ใช้และเลือกสิ่งที่จะทำ|จัดลำดับ backlog และตัดสินใจขอบเขต|วัดผลหลังปล่อย feature|Feature ที่ปล่อยแก้ปัญหาจริงและวัดผลได้','วางกลยุทธ์และ roadmap ของ product|ตั้ง metric หลักและตัดสินใจจากข้อมูล|จัดความต้องการที่ขัดกันของหลายฝ่าย|Metric หลักของ product ทั้งตัว','ดูแลทิศทางหลาย product ให้ไปทางเดียวกัน|โค้ช PO และวางวิธีทำงาน|จัดสรรทีมตามลำดับความสำคัญ|ผลรวมของทุก product ในกลุ่ม','วาง vision และกลยุทธ์ product|ตัดสินใจลงทุนหรือหยุด product|สร้างทีมและรายงานผลต่อผู้บริหาร|Product ทั้งหมดเติบโตตามเป้าธุรกิจ'],
+project:['นัดประชุม จดสรุป และตามงานค้าง|อัปเดตแผนและสถานะ|ดูแลเอกสารของโครงการ|ทุกคนรู้ว่าใครต้องทำอะไรภายในวันไหน','วางแผน ขอบเขต เวลา และงบ|คุมความเสี่ยงและการเปลี่ยนแปลง|รายงานสถานะให้ลูกค้าและผู้บริหาร|โครงการส่งมอบตามขอบเขต เวลา และงบ','คุมโครงการใหญ่หลายทีมหลาย vendor|บริหารสัญญาและข้อพิพาท|แก้จุดติดระหว่างทีม|โครงการสำคัญส่งมอบได้แม้มีความซับซ้อนสูง','ดูแลหลายโครงการที่มีเป้าหมายเดียวกัน|จัดสรรคนและงบข้ามโครงการ|ติดตามประโยชน์ที่ธุรกิจได้รับ|ผลรวมของ program ตรงตามเป้าหมายธุรกิจ','คัดเลือกโครงการที่ควรลงทุน|วางมาตรฐานและเครื่องมือบริหารโครงการ|พัฒนา PM ทั้งองค์กร|Portfolio โครงการคุ้มค่าและโปร่งใส'],
+presales:['เตรียม demo และอุปกรณ์สาธิต|ทำใบเสนอราคาและเอกสารเทคนิคตามแบบ|หาข้อมูลสินค้าให้ทีมขาย|เอกสารและ demo พร้อมก่อนวันนัดลูกค้า','เก็บความต้องการและออกแบบ solution|ทำ BOM, POC และตอบ TOR|นำเสนอและตอบคำถามทางเทคนิค|แบบที่เสนอทำได้จริงและตรงงบลูกค้า','ออกแบบงานใหญ่ที่รวมหลาย vendor|นำเสนอผู้บริหารฝั่งลูกค้า|ส่งต่องานให้ทีมติดตั้งครบถ้วน|ชนะงานสำคัญโดยไม่สัญญาเกินจริง','มอบหมายงานและโค้ชทีม presales|วางแบบ solution มาตรฐาน|ประเมินโอกาสร่วมกับหัวหน้าฝ่ายขาย|Win rate และคุณภาพข้อเสนอของทีม','กำหนด solution ที่บริษัทจะขาย|สร้างความร่วมมือกับ vendor หลัก|วางเป้าและทีมร่วมกับฝ่ายขาย|Solution แข่งขันได้และสร้างรายได้ตามเป้า'],
+erp:['ช่วยตั้งค่าระบบและทดสอบ|ทำคู่มือและอบรมผู้ใช้|ตอบคำถามและบันทึกปัญหา|ผู้ใช้ทำงานพื้นฐานในระบบได้','เก็บ requirement และตั้งค่าหนึ่ง module|เขียน functional spec ให้ทีมเทคนิค|ดูแล UAT และช่วงขึ้นระบบ|Module ที่ดูแลขึ้นใช้งานได้ตรง process','ออกแบบ process ข้าม module|นำ workshop กับหัวหน้าฝ่าย|รีวิวการตั้งค่าและการย้ายข้อมูล|ข้อมูลไหลถูกต้องตั้งแต่ต้นจนถึงบัญชี','คุมแผนและทีมทุก module|จัดการความเสี่ยงก่อนขึ้นระบบ|เป็นตัวแทนโครงการกับลูกค้า|ERP ขึ้นระบบได้โดยธุรกิจไม่สะดุด','วาง ERP architecture ทั้งกลุ่มบริษัท|กำหนดแม่แบบกลางสำหรับหลายประเทศ|วางแผนย้ายสู่ cloud ERP|ทุกบริษัทในกลุ่มทำงานบนมาตรฐานเดียวกัน'],
+ba:['','วิเคราะห์ process ปัจจุบันและหาจุดติด|จัด workshop และเขียน user story|ดูแล UAT กับผู้ใช้|Requirement ชัด ครบ และธุรกิจยืนยันแล้ว','นำ requirement ของโครงการใหญ่|เจรจาเมื่อความต้องการขัดกัน|ประเมินผลกระทบและความคุ้มค่า|โครงการแก้ปัญหาธุรกิจได้ตรงจุด','วางมาตรฐานการวิเคราะห์|จัดคนและดูแลหลายโครงการ|รีวิวงานและโค้ช BA|คุณภาพ requirement ของทุกโครงการ','ออกแบบ business capability ขององค์กร|วาง roadmap การเปลี่ยนแปลงกับผู้บริหาร|เชื่อมกลยุทธ์ธุรกิจกับแผน IT|การลงทุน IT ตอบกลยุทธ์ของธุรกิจ'],
+sa:['','แปลง requirement เป็นแบบข้อมูลและ API|เขียน spec ให้ dev และ QA ใช้ต่อ|ตอบคำถามและปรับแบบระหว่างพัฒนา|Dev สร้างได้ตรงโดยไม่ต้องเดา','ออกแบบการเชื่อมต่อหลายระบบ|วางแผนย้ายข้อมูลและทดสอบ|วิเคราะห์ผลกระทบเมื่อระบบเปลี่ยน|ระบบเชื่อมกันครบและข้อมูลไม่ตกหล่น','กำหนดมาตรฐาน spec และ integration|รีวิวแบบของหลายทีม|โค้ช SA และแก้ปัญหาข้ามระบบ|แบบของทุกทีมเข้ากันได้และดูแลต่อได้','ดูแลผังระบบทั้งองค์กร|วางแผนเปลี่ยนระบบเก่าทีละขั้น|ให้คำปรึกษาการเลือกระบบใหม่|ระบบทั้งองค์กรทันสมัยและไม่ซ้ำซ้อน'],
+qa:['ทดสอบตาม test case|เขียน bug report ที่ทำซ้ำได้|ทดสอบซ้ำหลังแก้และก่อน release|Bug ถูกบันทึกครบและตรวจซ้ำทุกตัว','เขียนและดูแล automated test|ต่อ test เข้ากับ CI|วิเคราะห์ test ที่ล้มและแจ้งทีม|Test หลักรันเองทุกครั้งและเชื่อถือได้','วาง test strategy ตามความเสี่ยง|ทำ performance test และ test framework|รีวิว test และสอนทีม|ความเสี่ยงสำคัญถูกทดสอบก่อนถึงผู้ใช้','วางมาตรฐานและ tooling ของหลายทีม|จัดคนและโค้ชทีม QA|ติดตาม defect และความพร้อมก่อน release|ทุกทีม release ได้ตามเกณฑ์คุณภาพ','กำหนดกลยุทธ์คุณภาพของบริษัท|วางงบ ทีม และเครื่องมือ|รายงานความเสี่ยงต่อผู้บริหาร|คุณภาพของทุก product และความเชื่อมั่นของลูกค้า']};
+const payOf=(l,k)=>!k&&l.tr?PAY0[l.tr.code]:PAY[l.id][k],dutyOf=(l,k)=>(!k&&l.tr?DUTY0[l.tr.code]:DUTY[l.id][k]).split('|');
+const baht=n=>(n*1000).toLocaleString('en-US'),payTxt=p=>`${baht(p[0])}–${baht(p[1])}${p[5]?'+':''}`,payK=p=>`${p[0]}–${p[1]}K${p[5]?'+':''}`;
+// สัดส่วนเวลาโดยประมาณตามลักษณะงาน: n = ชื่อสามส่วน, v = ตัวเลข 5 ระดับ
+const MIX={
+tech:{n:['ลงมือทำ','ออกแบบ','คนและสื่อสาร'],v:[[80,10,10],[65,25,10],[45,35,20],[25,40,35],[10,50,40]]},
+service:{n:['แก้ปัญหาและลงมือทำ','วางระบบและมาตรฐาน','คนและสื่อสาร'],v:[[65,5,30],[60,15,25],[45,25,30],[20,30,50],[5,40,55]]},
+pentest:{n:['ทดสอบเจาะ','วางแผนและวิเคราะห์','รายงานและสื่อสาร'],v:[[65,10,25],[60,15,25],[45,25,30],[25,35,40],[15,40,45]]},
+qa:{n:['ทดสอบและเขียน test','วางแผนการทดสอบ','คนและสื่อสาร'],v:[[75,10,15],[65,20,15],[45,30,25],[25,35,40],[10,45,45]]},
+product:{n:['ดูข้อมูลและเขียน backlog','ค้นหาและตัดสินใจ','คนและสื่อสาร'],v:[[50,15,35],[35,30,35],[25,35,40],[15,35,50],[5,45,50]]},
+project:{n:['เอกสารและติดตามงาน','วางแผนและคุมความเสี่ยง','คนและสื่อสาร'],v:[[50,10,40],[30,25,45],[20,30,50],[10,35,55],[5,45,50]]},
+presales:{n:['เตรียม demo และเอกสาร','ออกแบบ solution','คนและสื่อสาร'],v:[[50,20,30],[35,30,35],[25,35,40],[15,35,50],[5,40,55]]},
+ba:{n:['เขียน requirement','วิเคราะห์และวางแผน','คนและสื่อสาร'],v:[[50,15,35],[35,25,40],[20,35,45],[10,35,55],[5,40,55]]},
+sa:{n:['เขียน spec และเอกสาร','ออกแบบระบบ','คนและสื่อสาร'],v:[[55,20,25],[45,35,20],[30,45,25],[20,45,35],[10,50,40]]}};
+Object.assign(MIX,{support:MIX.service,
+analyst:{n:['ดึงและวิเคราะห์ข้อมูล','ตั้งโจทย์และออกแบบ metric','คนและสื่อสาร'],v:[[70,10,20],[55,20,25],[40,30,30],[20,35,45],[5,45,50]]},
+uxui:{n:['ออกแบบหน้าจอ','วิจัยและวางโครง','คนและสื่อสาร'],v:[[70,10,20],[50,25,25],[35,35,30],[20,35,45],[5,45,50]]},
+erp:{n:['ตั้งค่าและทดสอบระบบ','ออกแบบ process','คนและสื่อสาร'],v:[[60,10,30],[45,20,35],[30,30,40],[15,35,50],[5,45,50]]}});
+const mixOf=(l,k)=>(l.tr&&!k?MIX[l.tr.mix]:MIX[l.id])||MIX.tech;
+// ชื่อระดับที่ไม่ตรงกับ LV ของสายเทคนิค
+const LVX={project:['เริ่มต้น','ดูแลหนึ่งโครงการ','ดูแลโครงการใหญ่','ดูแลหลายโครงการ','ดูแลทั้งองค์กร'],product:['Junior','Mid','Senior','Lead','Head'],support:['Junior','Mid','Senior','Lead','Head'],presales:['Junior','Mid','Senior','Lead','Head'],qa:['Junior','Mid','Senior','Lead','Head'],analyst:['Junior','Mid','Senior','Lead','Head'],uxui:['Junior','Mid','Senior','Lead','Head']};
+const lvOf=(l,k)=>(LVX[l.id]||LV)[k];
+// จุดเชื่อมระหว่างสาย: [จาก, ไป, station index, หัวข้อ, เหตุผล] คู่ที่อยู่ติดกันจะมีทางเดินในฉากด้วย
+const LINKS=[
+['support','network',0,'IT Support ไป Network','เริ่มจาก Junior ห้องเดียวกัน จับ CCNA แล้วขอรับงาน switch และ Wi-Fi'],
+['network','security',1,'Network ไป Blue Team','รู้ว่า traffic ปกติเป็นอย่างไร จึงเห็นสิ่งผิดปกติได้เร็ว'],
+['system','security',1,'System ไป Blue Team','ทำ hardening และ patch อยู่แล้ว เพิ่ม SIEM และ IAM'],
+['devops','security',2,'DevOps ไป Blue Team','ทาง DevSecOps: scan image, จัดการ secret, คุม IAM ใน pipeline'],
+['security','pentest',1,'Blue Team กับ Red Team','รู้วิธีโจมตีช่วยให้ป้องกันดีขึ้น งานที่ทำร่วมกันเรียก Purple Team'],
+['backend','pentest',1,'Backend ไป Pentest','อ่าน code และเข้าใจ API อยู่แล้ว เพิ่ม OWASP และ Burp Suite'],
+['product','project',1,'Product Owner กับ Project Manager','PO ตัดสินว่าทำอะไร PM ดูว่าส่งมอบอย่างไรและเมื่อไร ย้ายหากันได้แต่วัดผลคนละแบบ'],
+['ba','project',1,'BA ไป Project Manager','รู้ scope และคุยกับทุกฝ่ายอยู่แล้ว เพิ่มการคุมแผน งบ และความเสี่ยง'],
+['network','presales',1,'Network ไป Presales','รู้อุปกรณ์และการออกแบบอยู่แล้ว เพิ่มการนำเสนอ ทำ BOM และตอบ TOR'],
+['system','presales',1,'System ไป Presales','เข้าใจ server, storage และ cloud อยู่แล้ว เพิ่มการเก็บความต้องการและทำ proposal'],
+['security','presales',2,'Blue Team ไป Presales','อธิบายความเสี่ยงและออกแบบแนวป้องกันให้ลูกค้าได้จากประสบการณ์จริง'],
+['presales','project',2,'Presales กับ Project Manager','รู้ขอบเขตงานตั้งแต่ก่อนขาย ต่อไปคุมส่งมอบได้ ส่วน PM ที่รู้เทคนิคก็ย้ายมาออกแบบงานได้'],
+['system','devops',1,'System ไป DevOps','พื้นฐาน Linux ใช้ได้เลย เพิ่ม Git, Terraform, Docker และ CI/CD'],
+['backend','devops',1,'Software Engineer (Backend) ไป DevOps','เขียน code และเข้าใจ app อยู่แล้ว เริ่มจากดูแล CI/CD ของทีม แล้วเพิ่ม Linux, Docker, Terraform และ Kubernetes'],
+['devops','ai',2,'DevOps กับ AI','เจอกันที่ MLOps: model serving, GPU และ pipeline ข้อมูล'],
+['ai','data',1,'AI กับ Data Engineer','Model ดีได้เท่าข้อมูล ใช้ Python และ pipeline ร่วมกัน'],
+['backend','data',1,'Backend ไป Data Engineer','แข็ง SQL และ database อยู่แล้ว เพิ่ม Airflow, dbt, warehouse'],
+['backend','ai',1,'Backend ไป AI','งาน LLM ส่วนใหญ่คือ backend ที่เรียก model เพิ่ม evaluation และ RAG'],
+['backend','frontend',1,'Backend กับ Frontend','จุดของ Full-stack Developer ใช้ TypeScript ร่วมกันได้ทั้งสองฝั่ง'],
+['frontend','mobile',1,'Frontend ไป Mobile','ใช้ React อยู่แล้วต่อ React Native ได้เร็วที่สุด'],
+['mobile','product',2,'Mobile ไป Product Owner','ใกล้ผู้ใช้และตัวเลขการใช้งานมาก ขยับไปทาง PO ได้'],
+['ba','sa',1,'BA กับ SA','ใช้ requirement ชุดเดียวกัน BA เพิ่ม data และ API จะไป SA ได้ SA เพิ่ม process ธุรกิจจะไป BA ได้'],
+['backend','sa',1,'Backend ไป System Analyst','ออกแบบ schema และ API อยู่แล้ว เพิ่มการเขียน spec และคุยกับผู้ใช้'],
+['ba','product',1,'BA ไป Product Owner','เปลี่ยนจากเก็บความต้องการ เป็นตัดสินใจว่าอะไรควรทำ'],
+['sa','qa',1,'SA กับ QA','อ่าน requirement และคิด edge case เหมือนกัน'],
+['backend','qa',1,'Backend ไป QA Automation','เขียน code ได้อยู่แล้ว เพิ่ม test design และ framework'],
+['support','qa',0,'IT Support ไป QA','รู้ว่าผู้ใช้ทำอะไรพังบ่อย เริ่มจาก manual test ได้'],
+['analyst','data',1,'Data Analyst กับ Data Engineer','ใช้ SQL และ data model ร่วมกัน ฝั่งหนึ่งสร้างท่อข้อมูล อีกฝั่งหาคำตอบจากข้อมูล'],
+['analyst','ai',1,'Data Analyst ไป AI','มีพื้นสถิติและรู้จักข้อมูลดี เพิ่ม Python, machine learning และการนำ model ขึ้นใช้จริง'],
+['ba','analyst',1,'BA กับ Data Analyst','ตั้งโจทย์ธุรกิจเป็นอยู่แล้ว BA เพิ่ม SQL กับ Power BI ส่วน DA เพิ่มการเขียน requirement'],
+['uxui','frontend',1,'UX/UI กับ Frontend','ทำงานคู่กันทุกวัน designer ที่เขียน code ได้ หรือ dev ที่ตาดี ย้ายหากันได้'],
+['uxui','product',2,'UX/UI ไป Product Owner','รู้จักผู้ใช้ลึกอยู่แล้ว เพิ่มการจัดลำดับและรับผิดชอบตัวเลขธุรกิจ'],
+['erp','ba',1,'ERP กับ BA','เก็บ requirement และรู้ process ธุรกิจเหมือนกัน ต่างที่ ERP ลึกในระบบเดียว'],
+['presales','erp',1,'Presales กับ ERP','ERP ที่ชอบคุยกับลูกค้าย้ายไปขาย solution ได้ Presales สาย ERP ก็ย้ายมาทำโครงการได้'],
+['erp','project',2,'ERP ไป Project Manager','ผ่านการขึ้นระบบทั้งบริษัทมาแล้ว เพิ่มการคุมงบและสัญญา'],
+['backend','embedded',1,'Backend ไป Embedded / IoT','เริ่มจากฝั่ง cloud ของ IoT ก่อน แล้วเพิ่ม C, RTOS และการอ่านวงจร'],
+['network','embedded',1,'Network ไป Embedded / IoT','เข้าใจ protocol และการต่ออุปกรณ์หน้างาน เพิ่ม C และ microcontroller'],
+['mobile','game',1,'Mobile ไป Game','รู้ข้อจำกัดของมือถืออยู่แล้ว เพิ่ม Unity และ vector math'],
+['game','embedded',1,'Game กับ Embedded','เจอกันที่ C++ และการรีดความเร็วจากเครื่องที่ทรัพยากรจำกัด'],
+['support','ba',0,'IT Support ไป BA / SA','เริ่มจาก application support แล้วฝึกเขียน requirement']];
+</script>
+<script>
+{
+const ico=l=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[l.id]}"/></svg>`,rd=l=>`<span class="r" style="--c:${l.c};--t:${l.t}">${ico(l)}</span>`;
+const $=i=>document.getElementById(i),arrow='<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg>',left=arrow.replace('<svg','<svg style="rotate:180deg"'),down='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>';
+// ชื่อสั้นบนแถบระดับ
+const STEPS={project:['Junior','PM','Senior','Program','PMO']},stepOf=(l,k)=>(STEPS[l.id]||(LVX[l.id]?LVX[l.id]:['Junior','Mid','Senior','Lead','Principal']))[k];
+const vars=l=>`style="--c:${l.c};--t:${l.t}"`,group=(f,full)=>GROUPS.map(([g,ids])=>`<section><h2>${g}</h2><div class="${f}">${ids.map(q=>{const l=LINES[at(q)];return`<a href="#${q}" data-l="${at(q)}" ${vars(l)}>${rd(l,l.code)}<span>${full?l.name:short(l)}</span></a>`}).join('')}</div></section>`).join('');
+const TINT=['#ffb067','#7cc9ff','#b9a2ff','#7fdc9a','#ff9fc4','#ffd84d'];
+// ตัวการ์ตูนรถไฟ ใช้ในแบบทดสอบ สมุดตรา และตอนจบสาย
+const bot=(c='#ff7a59')=>`<svg class="bot" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 56l-5 6M50 56l5 6" stroke="#2a2760" stroke-width="4" stroke-linecap="round"/><path d="M32 9V3" stroke="#2a2760" stroke-width="3"/><circle cx="32" cy="3" r="3" fill="#ffd23f"/><rect x="7" y="8" width="50" height="49" rx="18" fill="${c}"/><rect x="13" y="16" width="38" height="25" rx="11" fill="#fff"/><g class="eye" fill="#2a2760"><circle cx="24" cy="27" r="4.300"/><circle cx="40" cy="27" r="4.300"/><circle cx="25.500" cy="25.500" r="1.400" fill="#fff"/><circle cx="41.500" cy="25.500" r="1.400" fill="#fff"/></g><path d="M28.500 32.500q3.500 4 7 0" fill="none" stroke="#2a2760" stroke-width="2.400" stroke-linecap="round"/><g fill="#ffb3c7"><circle cx="18" cy="33.500" r="2.600"/><circle cx="46" cy="33.500" r="2.600"/></g><g fill="#ffd23f"><circle cx="17" cy="49" r="3.400"/><circle cx="47" cy="49" r="3.400"/></g></svg>`;
+$('hero').innerHTML=`<div class="tiles">${GROUPS.map(([g,ids],n)=>`<button type="button" class="tile" style="--g:${TINT[n]}" data-g="${n}" aria-expanded="false" aria-controls="fold"><span>${g}</span><span class="stack" aria-hidden="true">${ids.map(q=>rd(LINES[at(q)])).join('')}</span></button>`).join('')}</div><div class="fold" id="fold"><div><div class="lines"></div></div></div>`;
+$('hero').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;const on=b.getAttribute('aria-expanded')!=='true',n=+b.dataset.g;$('hero').querySelectorAll('.tile').forEach(x=>x.setAttribute('aria-expanded',on&&x===b));
+ if(on)$('hero').querySelector('.lines').innerHTML=GROUPS[n][1].map(q=>{const l=LINES[at(q)];return`<a href="#${q}" data-l="${at(q)}" ${vars(l)}>${rd(l)}<span>${short(l)}</span></a>`}).join('');
+ $('fold').classList.toggle('on',on);window.city?.focus(on?n:-1);setTimeout(()=>window.city?.sync(),320)});
+$('all').innerHTML='<div class="menutop"><button type="button" class="btn go askme">ยังไม่แน่ใจ? ฉันเหมาะกับสายไหน</button><button type="button" class="btn" id="menuvs">เทียบ 2 สาย</button></div><div>'+group('',1)+'</div>';
+const payBox=(l,k)=>{const p=payOf(l,k),top=430;return`<div class="pay"><h3>เงินเดือนโดยประมาณ</h3><p class="amt">${payTxt(p)} <small>บาทต่อเดือน</small></p><div class="prange" aria-hidden="true"><i style="left:${p[0]/top*100}%;width:${(p[1]-p[0])/top*100}%"></i></div><p class="psrc">${p[4]?'<b>ใช้ตำแหน่งใกล้เคียง</b> ':''}${p[2]==='X'?p[3]:`${p[3]} จาก <a href="${SRC[p[2]][1]}" target="_blank" rel="noopener">${SRC[p[2]][0]}</a>`}</p></div>`},duties=(l,k)=>{const d=dutyOf(l,k);return`<div class="duty"><h3>หน้าที่หลัก</h3><ul>${d.slice(0,3).map(x=>`<li>${x}</li>`).join('')}</ul><p class="own"><b>ต้องรับผิดชอบให้</b> ${d[3]}</p></div>`};
+const STAMP='<svg class="stamp" viewBox="0 0 80 80" role="img" aria-label="ประทับตราแล้ว"><g fill="none" stroke="currentColor"><circle cx="40" cy="40" r="36" stroke-width="3.500" stroke-dasharray="7 3"/><circle cx="40" cy="40" r="28" stroke-width="2"/></g><text x="40" y="47" text-anchor="middle" fill="currentColor" font-family="Mitr" font-weight="600" font-size="17">ถึงแล้ว</text></svg>';
+const chips=t=>`<ul class="chips">${t.split(', ').map(x=>`<li>${x}</li>`).join('')}</ul>`;
+$('main').insertAdjacentHTML('beforeend',LINES.map((l,i)=>`<section class="line" data-l="${i}" id="${l.id}" ${vars(l)}><div class="card"><div class="top"><h2>${l.name}</h2><p>${l.sum}</p></div><div class="in"><ol class="ladder">${l.st.map((s,k)=>`<li><a href="#${l.id}-${k+1}"><i></i>${s[0]}<small><b>${payK(payOf(l,k))}</b> ${YR[k].replace('ขึ้นไป','+')}</small></a></li>`).join('')}</ol><div><h3>เหมาะกับคนที่</h3><p>${l.fit}</p></div><div><h3>Cert ใบแรกที่ควรมี</h3><p>${l.cert}</p></div><a class="btn go" href="#${l.id}-1">เริ่มจาก Junior ${arrow}</a></div></div></section>`+l.st.map((s,k)=>{const tr=l.tr&&!k,x=mixOf(l,k);return`<section data-l="${i}" data-k="${k}" id="${l.id}-${k+1}" ${vars(l)}><article class="card"><div class="head"><span class="r">${ico(l)}</span><div><h2>${s[0]}</h2><small>${lvOf(l,k)} (ราว ${YR[k]})${tr?` ห้องร่วม ${l.tr.lines.length} สาย`:''}</small></div>${STAMP}</div><div class="body"><p class="lead">${s[1]}</p>${payBox(l,k)}${duties(l,k)}<ul class="acts">${l.act[k].map((t,n)=>`<li><b>${n+1}</b>${t}</li>`).join('')}</ul><div><h3>ทักษะที่ใช้</h3>${chips(s[2])}</div>${tr?`<div><h3>แยกไปทางไหนได้ต่อ</h3><ul class="fork">${l.tr.lines.map(q=>{const o=LINES[at(q)];return`<li><a href="#${q}-2"${o===l?' aria-current="true"':''}>${rd(o,o.code)}<span><b>${o.j[0]}</b>${o.j[1]}</span></a></li>`}).join('')}</ul></div>`:''}<div class="goal"><h3>${k<4?'พร้อมขึ้นขั้นต่อไปเมื่อ':'จุดหมาย'}</h3><p>${s[3].replace('ปลายทาง: ','')}</p></div><details class="more"><summary>แบ่งเวลาอย่างไร${tr?'':' และชื่ออื่นที่อาจเจอ'}</summary><div class="mix" aria-hidden="true">${x.v[k].map(n=>`<i style="width:${n}%"></i>`).join('')}</div><p class="key">${x.v[k].map((n,j)=>`<span><i></i>${x.n[j]} ${n}%</span>`).join('')}</p>${tr?'':`<p class="aka">ชื่ออื่น: ${l.aka[k]}</p>`}</details><div class="foot"><a class="btn back" href="#${l.id}${k?'-'+k:''}" aria-label="ย้อนกลับ">${left}</a><a class="btn go" href="#${k<4?l.id+'-'+(k+2):'map'}">${k<4?'ถัดไป: '+l.st[k+1][0]:'จบสายนี้'} ${arrow}</a></div></div></article></section>`}).join('')).join('')+'<section class="done" id="map"><div class="card" id="fin"></div></section>');
+let show;
+{ // หัวข้อที่มีคำว่า กับ ย้ายได้สองทาง ที่มีคำว่า ไป ย้ายได้ทางเดียว
+const pick=document.getElementById('pick');show=id=>{
+ const L=LINKS.filter(([p,q,,h])=>!id||p===id||q===id&&h.includes(' กับ '));
+ pick.value=id;
+ document.getElementById('cnt').textContent=id?`จาก ${short(LINES[at(id)])} ไปต่อได้ ${L.length} ทาง${['backend','devops','system','network','security','data','presales','sa'].includes(id)?' และไป Solution Architect ได้ตอน Senior':''}`:`ทั้งหมด ${L.length} ทาง`;
+ document.getElementById('links').innerHTML=L.map(([p,q,k,h,d])=>{const w=id&&q===id,a=LINES[at(w?q:p)],b=LINES[at(w?p:q)];return`<li><a href="#${b.id}-${k+1}"><span class="pr2">${rd(a,a.code)}${rd(b,b.code)}</span><b>${id?'ไป '+short(b):h}</b><span class="d">${d}</span><small>ย้ายช่วง ${LV[k]} ${arrow}</small></a></li>`}).join('')};
+pick.innerHTML=GROUPS.map(([g,ids])=>`<optgroup label="${g}">${ids.map(q=>`<option value="${q}">${short(LINES[at(q)])}</option>`).join('')}</optgroup>`).join('')+'<option value="">ดูทุกสาย</option>';
+pick.addEventListener('change',()=>show(pick.value))}
+// ---------- การนำทาง: แสดงทีละสาย ช่องอื่นซ่อนไว้ ----------
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,secs=[...document.querySelectorAll('#main>section')];
+let act=-1,seen='';
+function choose(i){if(i===act)return;act=i;const l=LINES[i],n=LINES[(i+1)%LINES.length];
+ secs.forEach(s=>{if(s.dataset.l)s.hidden=+s.dataset.l!==i});show(l.id);
+ $('steps').style.setProperty('--c',l.c);$('steps').innerHTML=l.st.map((s,k)=>`<li><a href="#${l.id}-${k+1}" title="${s[0]}"><i></i>${stepOf(l,k)}</a></li>`).join('');
+ $('fin').innerHTML=`${bot(l.c)}<h2>จบสาย ${short(l)} แล้ว</h2><p>ดูต่อได้ว่าจากสายนี้ย้ายไปไหนได้ หรือลองเทียบกับสายอื่น</p><a class="btn go" href="#end">ย้ายจาก ${short(l)} ไปไหนได้ ${arrow}</a><a class="btn" href="#${n.id}">สายถัดไป: ${short(n)}</a><a class="btn" href="#start">กลับไปแผนที่ทั้งหมด</a>`;
+ seen='';spot();window.city?.sync()}
+// ---------- สมุดตราประทับ: แวะสถานีเกินหนึ่งวินาทีจะได้ตรา เก็บไว้ในเครื่องของผู้ใช้ ----------
+const keyOf=(l,k)=>!k&&l.tr?l.tr.code+'-1':l.id+'-'+(k+1),ALL=new Set(LINES.flatMap(l=>l.st.map((_,k)=>keyOf(l,k))));
+let got=new Set(),wait=0;try{got=new Set(JSON.parse(localStorage.getItem('itmap-stamps')||'[]').filter(x=>ALL.has(x)))}catch(_){}
+function inked(){LINES.forEach(l=>l.st.forEach((_,k)=>{const on=got.has(keyOf(l,k));$(l.id+'-'+(k+1)).classList.toggle('been',on);$(l.id).querySelectorAll('.ladder li')[k].classList.toggle('been',on)}));$('cntst').textContent=got.size;$('book').setAttribute('aria-label',`สมุดตราประทับ มีแล้ว ${got.size} จาก ${ALL.size}`)}
+const party=new Set();
+function arrive(s){clearTimeout(wait);if(s.id==='map'){if(!party.has(act)){party.add(act);wait=setTimeout(()=>confetti(LINES[act].c),500)}return}
+ if(s.dataset?.k==null)return;const key=keyOf(LINES[+s.dataset.l],+s.dataset.k);if(got.has(key))return;
+ wait=setTimeout(()=>{got.add(key);try{localStorage.setItem('itmap-stamps',JSON.stringify([...got]))}catch(_){}s.classList.add('fresh');inked()},1000)}
+function confetti(c){if(calm)return;const f=$('fx');try{f.hidePopover();f.showPopover()}catch(_){return}f.innerHTML='';const C=[c,'#ffd23f','#ff7eb0','#5cc8ff','#7fdc9a'];let left=70;
+ for(let i=0;i<70;i++){const e=document.createElement('i'),a=Math.random()*Math.PI*2,p=180+Math.random()*Math.min(innerWidth,900)*.5,x=innerWidth/2,y=innerHeight*.42;e.style.cssText=`left:${x}px;top:${y}px;background:${C[i%5]}`;f.append(e);
+  e.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${Math.cos(a)*p}px,${Math.sin(a)*p*.6-160}px) rotate(${p}deg)`,offset:.35,easing:'ease-in'},{transform:`translate(${Math.cos(a)*p*1.2}px,${innerHeight*.7}px) rotate(${p*3}deg)`,opacity:.9}],{duration:1900+Math.random()*900,easing:'cubic-bezier(.1,.8,.3,1)',fill:'forwards'}).onfinish=()=>{e.remove();if(!--left)f.hidePopover()}}}
+function passport(){$('pass').innerHTML=head('สมุดตราประทับ')+`<div class="db"><div class="sumup">${bot()}<p><b>${got.size?`เก็บแล้ว ${got.size} จาก ${ALL.size} ตรา`:'ยังไม่มีตราในเล่ม'}</b>แวะสถานีไหน ตราของสถานีนั้นจะประทับลงสมุดเอง</p></div>${GROUPS.map(([g,ids])=>`<section class="pg"><h3>${g}</h3><ul>${ids.map(q=>{const l=LINES[at(q)],n=l.st.filter((_,k)=>got.has(keyOf(l,k))).length;return`<li><a class="${n===5?'has full':n?'has':''}" href="#${q}" style="--c:${l.c};--t:${l.t};--n:${n}"><span class="ring"><span>${ico(l)}</span></span>${short(l)}<small>${n} จาก 5</small></a></li>`}).join('')}</ul></section>`).join('')}</div>`;open($('pass'))}
+function here(){const y=scrollY+innerHeight/2;return secs.find(s=>!s.hidden&&y<s.offsetTop+s.offsetHeight)||$('end')}
+function spot(){const s=here();if(s.id===seen)return;seen=s.id;$('bar').classList.toggle('solid',s.id==='end');const home=s.id==='start',l=LINES[act],k=s.id==='map'?4:s.dataset?.k;
+ $('now').className=home?'none':'';$('now').innerHTML=home?'เลือกสาย'+down:rd(l,l.code)+`<span>${short(l)}</span>`+down;$('now').setAttribute('aria-label',home?'เลือกสาย':'สาย '+l.name+' กดเพื่อเปลี่ยนสาย');
+ $('steps').hidden=home||s.id==='end';[...$('steps').children].forEach((e,j)=>{e.classList.toggle('on',k!=null&&j<=+k);const a=e.firstChild;s.id!=='map'&&k!=null&&j===+k?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current')});
+ arrive(s);
+ document.querySelectorAll('#all a').forEach(a=>!home&&+a.dataset.l===act?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+function rest(e){const c=e.firstElementChild,h=innerHeight; // มือถือ: เห็นทั้งห้องและหัวการ์ดเสมอ
+ if(innerWidth>640&&c.offsetHeight>h-76)return c.getBoundingClientRect().top+scrollY-64; // การ์ดสูงกว่าจอ: ให้เห็นหัวการ์ดก่อน
+ return innerWidth>640?e.offsetTop+e.offsetHeight/2-h/2:c.getBoundingClientRect().top+scrollY-Math.max(250,h*.36,h-c.offsetHeight-16)}
+function visit(id,soft){const e=$(id);if(!e)return;const low=id!=='end'&&$('end').contains(e);if(!low&&!secs.includes(e)&&id!=='end')return;if(e.dataset.l)choose(+e.dataset.l);
+ const far=Math.abs(e.offsetTop-scrollY)>innerHeight*3,o={behavior:soft&&!calm&&!far?'smooth':'instant'};
+ id==='start'?scrollTo({top:0,...o}):id==='end'||low?scrollTo({top:e.getBoundingClientRect().top+scrollY-(low?80:56),...o}):scrollTo({top:rest(e),...o});
+ try{history.replaceState(null,'','#'+id)}catch(_){}}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();
+ let id=a.getAttribute('href').slice(1);const inMenu=a.closest('#all'),same=here().dataset.k; // เปลี่ยนสายจากเมนูแล้วคงระดับเดิมไว้ เพื่อเทียบกันได้
+ if(inMenu){$('all').hidePopover?.();if(same!=null)id+='-'+(+same+1)}visit(id,true)});
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||!/^Arrow(Left|Right)$/.test(e.key)||$('all').matches(':popover-open')||document.querySelector('dialog[open]'))return;const v=secs.filter(s=>!s.hidden),n=v.indexOf(here())+(e.key==='ArrowRight'?1:-1);if(v[n]){e.preventDefault();visit(v[n].id,true)}});
+addEventListener('scroll',spot,{passive:true});addEventListener('resize',spot);addEventListener('hashchange',()=>visit(location.hash.slice(1)));
+['pointerover','focusin'].forEach(t=>$('hero').addEventListener(t,e=>{const a=e.target.closest('a');window.city?.hover(a?+a.dataset.l:-1)}));$('hero').addEventListener('pointerleave',()=>window.city?.hover(-1));
+// ---------- แบบทดสอบ ----------
+const head=(t,id)=>`<div class="dh"><h2 tabindex="-1"${id?` id="${id}"`:''}>${t}</h2><button type="button" class="x0" data-x aria-label="ปิด">×</button></div>`,open=d=>{if(!d.open)d.showModal();d.scrollTop=0};
+let ans=[];
+function ask(q){const d=$('quiz');
+ if(q<QUIZ.length)d.innerHTML=head(QUIZ[q][0],'qh')+`<div class="db"><div class="prog" aria-hidden="true"><i style="width:${(q+1)/QUIZ.length*100}%">${bot()}</i></div><p>ข้อ ${q+1} จาก ${QUIZ.length}${q?'':' เลือกข้อที่ใกล้ตัวที่สุด ตอบครบแล้วจะแนะนำ 3 สายที่น่าจะเหมาะ'}</p><div class="opts">${QUIZ[q][1].map((o,j)=>`<button type="button" data-o="${j}" aria-pressed="${ans[q]===j}">${o[0]}</button>`).join('')}</div>${q?`<button type="button" class="btn" data-q="${q-1}">ย้อนกลับ</button>`:''}</div>`;
+ else{const R=suit(ans).slice(0,3),l=LINES[R[0].i],code=ans[0]===0&&ans[3]>1||ans[0]===2&&ans[3]===0;keepAns();
+  d.innerHTML=head('สายที่เหมาะกับคุณ','qh')+`<div class="db"><article class="best" ${vars(l)}><header>${rd(l)}<div><small>ตรงที่สุด</small><h3>${l.name}</h3></div></header><div class="t"><p>${l.sum}</p><ul>${R[0].why.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn go" href="#${l.id}">ดูเส้นทางสายนี้ ${arrow}</a></div></article>
+  <div class="near"><h3>ใกล้เคียง</h3>${R.slice(1).map(x=>{const o=LINES[x.i];return`<a href="#${o.id}" ${vars(o)}>${rd(o)}<span><b>${o.name}</b><small>${x.why.slice(0,2).join(', ')}</small></span>${arrow}</a>`}).join('')}</div>
+  ${code?'<p class="split">คำตอบเรื่องการเขียน code ของคุณไปคนละทาง ผลจึงมีทั้งสายที่เขียนทุกวันและสายที่ไม่ต้องเขียน ลองดูทั้งสองแบบ หรือกลับไปแก้คำตอบ</p>':''}
+  <div class="acts3"><button type="button" class="btn" data-cmp="${R[0].i},${R[1].i}">เทียบ 2 อันดับแรก</button><button type="button" class="btn" data-q="0">แก้คำตอบ</button><button type="button" class="btn" data-redo>ทำใหม่</button></div><p class="aka">เป็นแนวทางให้เริ่มสำรวจ คิดคะแนนจากคำตอบ 6 ข้อ ไม่ใช่แบบทดสอบมาตรฐาน</p></div>`}
+ d.dataset.n=q;open(d);d.querySelector('h2').focus({preventScroll:true})}
+// จำคำตอบล่าสุดไว้ในเครื่องของผู้ใช้
+function keepAns(){try{localStorage.setItem('itmap-quiz',JSON.stringify(ans))}catch(_){}}
+function lastAns(){try{const a=JSON.parse(localStorage.getItem('itmap-quiz'));if(Array.isArray(a)&&a.length===QUIZ.length&&a.every((o,q)=>QUIZ[q][1][o]))return a}catch(_){}return null}
+const start=()=>{const a=lastAns();ans=a||[];ask(a?QUIZ.length:0)};
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o){const q=+$('quiz').dataset.n;ans[q]=+b.dataset.o;ask(q+1);if(q===QUIZ.length-1)confetti('#ff7a59')}else if('redo' in b.dataset){ans=[];ask(0)}else if(b.dataset.q){ask(+b.dataset.q)}else if(b.dataset.cmp){$('quiz').close();vs(...b.dataset.cmp.split(',').map(Number),0)}});
+document.querySelectorAll('#ask6,.askme').forEach(b=>b.addEventListener('click',()=>{$('all').hidePopover?.();start()}));
+// ---------- เทียบ 2 สาย ----------
+let pair=[0,1,0];
+function vs(a,b,k,keep){pair=[a,b,k];const L=[LINES[a],LINES[b]],S=L.map(l=>l.st[k][2].split(', ')),row=(t,f)=>L.map((l,j)=>`<div class="cell" ${vars(l)}><h3>${t}</h3>${f(l,j)}</div>`).join('');
+ const low=x=>x.toLowerCase();
+ $('cmp').innerHTML=head('เทียบ 2 สาย')+`<div class="db"><div class="lv5" role="group" aria-label="ระดับ">${['Junior','Mid','Senior','Lead','Principal'].map((n,j)=>`<button type="button" class="btn" data-k="${j}" aria-pressed="${j===k}">${n}</button>`).join('')}</div><div class="two2">${L.map((l,j)=>`<div ${vars(l)} style="--c:${l.c};--t:${l.t};padding-bottom:12px"><select id="vs${j}" aria-label="สายที่ ${j+1}">${GROUPS.map(([g,ids])=>`<optgroup label="${g}">${ids.map(q=>`<option value="${at(q)}"${LINES[at(q)]===l?' selected':''}>${short(LINES[at(q)])}</option>`).join('')}</optgroup>`).join('')}</select></div>`).join('')}
+ ${row('ตำแหน่ง',l=>`<h4>${l.st[k][0]}</h4><span class="aka">ราว ${YR[k]}</span>`)}${row('เงินเดือนโดยประมาณ',l=>{const p=payOf(l,k);return`<b class="amt2">${payTxt(p)}</b> บาทต่อเดือน${p[4]?'<br><span class="aka">ใช้ตำแหน่งใกล้เคียง: '+p[3]+'</span>':''}`})}${row('หน้าที่หลัก',l=>{const d=dutyOf(l,k);return`<ul class="dl">${d.slice(0,3).map(x=>`<li>${x}</li>`).join('')}</ul><b>ต้องรับผิดชอบให้</b> ${d[3]}`})}${row('ทักษะที่ใช้',(l,j)=>`<ul class="chips">${S[j].map(x=>`<li${S[1-j].some(y=>low(y)===low(x))?' class="same" title="ใช้ทั้งสองสาย"':''}>${x}</li>`).join('')}</ul>`)}${row('เวลาส่วนใหญ่',l=>{const x=mixOf(l,k);return`<div class="mix" aria-hidden="true">${x.v[k].map(n=>`<i style="width:${n}%"></i>`).join('')}</div><p class="key">${x.v[k].map((n,z)=>`<span><i></i>${x.n[z]} ${n}%</span>`).join('')}</p>`})}${row(k<4?'พร้อมขึ้นขั้นต่อไปเมื่อ':'จุดหมาย',l=>l.st[k][3].replace('ปลายทาง: ',''))}${row('ดูต่อ',l=>`<a class="btn" href="#${l.id}-${k+1}">เปิดสถานีนี้</a>`)}</div>${a!==b&&L[0].st[k]===L[1].st[k]?'<p>ระดับ Junior ของสองสายนี้ใช้ห้องเดียวกัน ลองกด Mid เพื่อดูความต่าง</p>':''}</div>`;
+ keep?$('cmp').open||open($('cmp')):open($('cmp'))}
+$('cmp').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){vs(pair[0],pair[1],+b.dataset.k,1);$('cmp').querySelector(`[data-k="${pair[2]}"]`).focus()}});
+$('cmp').addEventListener('change',e=>{const j=+e.target.id.slice(2),v=+e.target.value,p=[...pair];p[j]=v;if(p[0]===p[1])p[1-j]=pair[j];vs(...p,1);$('vs'+j).focus()});
+['vs','menuvs'].forEach(b=>$(b).addEventListener('click',()=>{$('all').hidePopover?.();const k=here().dataset.k;vs(act,(act+1)%LINES.length,k==null?1:+k)}));
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-x]')||e.target.closest('a[href^="#"]'))d.close()}));
+$('book').addEventListener('click',passport);
+$('dice').addEventListener('click',()=>{let i;do i=Math.floor(Math.random()*NL);while(i===act);visit(LINES[i].id,true)});
+{const root=document.documentElement,draw=()=>{const d=root.dataset.theme==='dark';$('sky').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(d?'<circle cx="12" cy="12" r="4.500"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/>':'<path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/>')+'</svg>';$('sky').setAttribute('aria-label',d?'เปลี่ยนเป็นกลางวัน':'เปลี่ยนเป็นกลางคืน')};draw();
+$('sky').addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('itmap-theme',root.dataset.theme)}catch(_){}draw()})}
+$('paytab').innerHTML=`<thead><tr><th scope="col">พันบาทต่อเดือน</th>${['Junior','Mid','Senior','Lead','Principal / Head'].map((n,k)=>`<th scope="col">${n}<small>${YR[k]}</small></th>`).join('')}</tr></thead>`+GROUPS.map(([g,ids])=>`<tbody><tr><th scope="rowgroup" colspan="6">${g}</th></tr>${ids.map(q=>{const l=LINES[at(q)];return`<tr ${vars(l)}><th scope="row"><a href="#${q}">${rd(l)}${short(l)}</a></th>${l.st.map((_,k)=>{const p=payOf(l,k);return`<td><a href="#${q}-${k+1}" style="--w:${Math.round(8+Math.min(1,(p[0]+p[1])/640)*50)}%">${p[0]}–${p[1]}${p[5]?'+':''}${p[4]?'<sup>*</sup>':''}</a></td>`}).join('')}</tr>`}).join('')}</tbody>`).join('');
+$('paynote').innerHTML=`<p>* ไม่มีตัวเลขของตำแหน่งนี้โดยตรง ใช้ตำแหน่งใกล้เคียงแทน กดดูในแต่ละสถานีได้ว่าเทียบจากอะไร</p><p>เป็นเงินเดือนพื้นฐานก่อนหักภาษี ไม่รวมโบนัส ใช้เป็นจุดเริ่มเทียบเท่านั้น ข้อมูลจากบริษัทจัดหางานมักเอนไปทางบริษัทขนาดกลางถึงใหญ่ในกรุงเทพฯ เงินเดือนจริงต่างกันตามบริษัท ทักษะ ภาษา และจังหวัด</p><p>แต่ละแหล่งแบ่งช่วงอายุงานไม่เหมือนกัน จึงจับคู่กับ 5 ระดับแบบใกล้ที่สุด เช่น Adecco แบ่งเป็น 0–3, 3–5, 5–7 และ 7 ปีขึ้นไป</p><p>บางสายตัวเลขระดับถัดไปดูลดลง คือ Mobile (Lead ไป Principal), Embedded และ Pentester (Senior ไป Lead) เพราะสองระดับนั้นมาจากคนละแหล่ง ไม่ได้แปลว่าเลื่อนขั้นแล้วเงินเดือนลด ส่วน Embedded ระดับ Junior กับ Senior และ Pentester ระดับ Senior คำนวณขอบช่วงหนึ่งด้านจากค่ากลางของแหล่ง</p><p>แหล่งข้อมูล (ดูเมื่อ 28 ธันวาคม 2026): ${Object.values(SRC).filter(x=>x[1]).map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(', ')}</p>`;
+inked();window.nav={choose,visit};choose(0);if(location.hash.length>1)visit(location.hash.slice(1));
+
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,V=(x,y,z)=>new THREE.Vector3(x,y,z),cv=document.getElementById('gl');
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cv.style.display='none';document.documentElement.classList.remove('d3')}
+if(R)(async()=>{
+gsap.registerPlugin(ScrollTrigger);
+await Promise.race([document.fonts.load('500 40px "Mitr"','Aก'),new Promise(r=>setTimeout(r,1800))]).catch(()=>{});
+R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;R.shadowMap.type=THREE.PCFSoftShadowMap;R.setClearColor(0,0);
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,1,1,900);S.fog=new THREE.Fog(0xffffff,90,260);
+const hemi=new THREE.HemisphereLight(0xffffff,0xb9a999,1.5),sun=new THREE.DirectionalLight(0xfff1dc,2.6);
+sun.castShadow=true;sun.shadow.mapSize.set(innerWidth>900?4096:2048,innerWidth>900?4096:2048);sun.shadow.bias=-.0005;sun.shadow.normalBias=.04;S.add(hemi,sun,sun.target);
+
+// ---------- ชุดประกอบโมเดล: รวมทุกชิ้นเป็น mesh เดียวต่อห้อง ----------
+const UB=new THREE.BoxGeometry(1,1,1),UC=new THREE.CylinderGeometry(1,1,1,28),US=new THREE.SphereGeometry(1,24,16),UL=new THREE.SphereGeometry(1,14,10),cache={},col=new THREE.Color();
+function rb(w,h,d,r){ // กล่องขอบมน
+ const key=[w,h,d,r].join();if(cache[key])return cache[key];const m=r>=.15?4:1,N=2*m+1,g=new THREE.BoxGeometry(1,1,1,N,N,N),p=g.attributes.position,n=g.attributes.normal,H=[w/2,h/2,d/2];
+ for(let i=0;i<p.count;i++){const a=[p.getX(i),p.getY(i),p.getZ(i)].map((v,j)=>{const e=Math.round((Math.abs(v)*2*N-1)/2);return Math.sign(v)*(H[j]-r+(e?r*Math.tan(Math.PI/4*e/m):0))}),q=a.map((v,j)=>Math.max(r-H[j],Math.min(H[j]-r,v))),e=V(a[0]-q[0],a[1]-q[1],a[2]-q[2]).normalize();
+  p.setXYZ(i,q[0]+e.x*r,q[1]+e.y*r,q[2]+e.z*r);n.setXYZ(i,e.x,e.y,e.z)}
+ return cache[key]=g}
+const mix=(a,b,t)=>'#'+new THREE.Color(a).lerp(new THREE.Color(b),t).getHexString();
+function kit(){
+ const B=[0,1,2].map(()=>({p:[],n:[],c:[],i:[]})),st=[];let M=new THREE.Matrix4();const L=new THREE.Matrix4(),N=new THREE.Matrix3(),q=new THREE.Quaternion(),v=V(0,0,0);
+ const K={
+  put(g,c,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0,glow=0){L.compose(V(x,y,z),q.setFromEuler(new THREE.Euler(rx,ry,rz)),V(sx,sy,sz)).premultiply(M);N.getNormalMatrix(L);
+   const b=B[glow],o=b.p.length/3,P=g.attributes.position,Q=g.attributes.normal;g.boundingBox||g.computeBoundingBox();const y0=g.boundingBox.min.y,yh=g.boundingBox.max.y-y0||1;col.set(c);
+   for(let i=0;i<P.count;i++){const f=glow?1:.76+.24*(P.getY(i)-y0)/yh;v.fromBufferAttribute(P,i).applyMatrix4(L);b.p.push(v.x,v.y,v.z);v.fromBufferAttribute(Q,i).applyMatrix3(N).normalize();b.n.push(v.x,v.y,v.z);b.c.push(col.r*f,col.g*f,col.b*f)}
+   for(const i of g.index.array)b.i.push(i+o);return K},
+  bx:(w,h,d,c,x,y,z,ry=0,glow=0)=>K.put(UB,c,x,y,z,w,h,d,0,ry,0,glow),
+  rb:(w,h,d,c,x,y,z,ry=0,r=.06)=>K.put(rb(w,h,d,Math.min(r,w/2.1,h/2.1,d/2.1)),c,x,y,z,1,1,1,0,ry,0),
+  cy:(r,h,c,x,y,z)=>K.put(UC,c,x,y,z,r,h,r),
+  sp:(r,c,x,y,z,glow=0,g=US)=>K.put(g,c,x,y,z,r,r,r,0,0,0,glow),
+  rod(a,b,r,c,glow=0){const d=V(...b).sub(V(...a)),l=d.length(),e=new THREE.Euler().setFromQuaternion(q.setFromUnitVectors(V(0,1,0),d.normalize()));return K.put(UC,c,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,r,l,r,e.x,e.y,e.z,glow)},
+  in(x,y,z,ry,s,f){st.push(M.clone());M.multiply(new THREE.Matrix4().compose(V(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,ry,0)),V(s,s,s)));f();M=st.pop();return K},
+  done(mats,parent){B.forEach((b,i)=>{if(!b.i.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(b.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(b.c,3));g.setIndex(b.i);const m=new THREE.Mesh(g,mats[i]);m.castShadow=!i;m.receiveShadow=!i;parent.add(m)})}};
+ return K}
+const solid=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.62,metalness:.02}),glowM=new THREE.MeshBasicMaterial({vertexColors:true});
+const winM=new THREE.MeshBasicMaterial({vertexColors:true}),MAT=[solid,glowM,winM];
+{const e=new THREE.Scene();e.background=new THREE.Color('#aebccb');const p=(c,x,y,z,s)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(...s),new THREE.MeshBasicMaterial({color:c}));m.position.set(x,y,z);e.add(m)};p('#ffffff',0,9,0,[16,.2,16]);p('#fff3de',-9,3,4,[.2,8,10]);p('#8d7f72',0,-6,0,[30,.2,30]);
+ const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(e,.05).texture;solid.envMapIntensity=.55}
+
+const INK='#38356b',WHT='#fbfaf7',GRY='#c9ced3',WOOD='#d9ae7c',DWOOD='#a8764a',LEAF='#4fb865',SKIN=['#f0c39c','#d99e73','#a86f48','#f5d3b3'],HAIR=['#2a1d18','#4b2e20','#151515','#6d4a2f'],SH=['#e9e4da','#7f93a8','#d8b45a','#8fb59a','#b98a92','#5f6f82'];
+let pn=0;
+function man(K,x,z,ry,shirt,sit,point){const n=pn++;K.in(x,sit?.02:0,z,ry,1,()=>{const y=sit?.4:.52,s=SKIN[n%4],h=HAIR[(n*3)%4],t=n%2?'#39455a':'#4a4f57';
+ if(sit){[-.1,.1].forEach(a=>{K.rb(.14,.14,.42,t,a,.44,.16);K.rb(.13,.42,.13,t,a,.22,.34)});K.rb(.42,.07,.42,INK,0,.34,0);K.cy(.03,.3,GRY,0,.17,0);K.cy(.2,.04,INK,0,.03,0);K.rb(.4,.46,.06,INK,0,.66,-.24)}
+ else [-.09,.09].forEach(a=>{K.rb(.14,.54,.15,t,a,.29,0);K.rb(.14,.08,.24,INK,a,.04,.04)});
+ K.rb(.4,.5,.25,shirt,0,y+.27,0,0,.1);K.cy(.055,.1,s,0,y+.56,0);K.sp(.155,s,0,y+.71,0);K.put(US,h,0,y+.76,-.03,.168,.14,.165);
+ const arm=(a,b,c)=>{K.rod(a,b,.055,shirt);K.rod(b,c,.045,s);K.sp(.055,s,...c)};
+ if(point){arm([.21,y+.44,0],[.42,y+.58,.12],[.62,y+.8,.2]);arm([-.21,y+.44,0],[-.27,y+.2,.03],[-.2,y+.05,.14])}
+ else{const f=sit?.36:.26,d=sit?.22:.14;arm([.21,y+.44,0],[.26,y+.2,.06],[.16,y+d,f]);arm([-.21,y+.44,0],[-.26,y+.2,.06],[-.16,y+d,f])}})}
+const scr=(K,c,x,y,z,w,h,k=0)=>{K.rb(w,h,.06,INK,x,y,z,0,.03);K.bx(w-.08,h-.08,.02,'#14304a',x,y,z+.032,0,1);for(let i=0;i<4;i++){const l=(w-.24)*[.8,.5,.65,.35][(i+k)%4];K.bx(l,h*.07,.01,[c,'#8fd3ff','#ffffff','#ffd166'][i],x-(w-.24)/2+l/2,y+h*.27-i*h*.18,z+.046,0,1)}};
+function desk(K,x,z,c,n,shirt,who=1){K.in(x,0,z,0,1,()=>{K.rb(1.4,.07,.72,WOOD,0,.62,0);[[-.62,-.28],[.62,-.28],[-.62,.28],[.62,.28]].forEach(p=>K.cy(.03,.6,INK,p[0],.3,p[1]));K.cy(.03,.2,INK,0,.74,-.16);scr(K,c,0,1.02,-.16,.78,.48,n);K.rb(.46,.025,.16,WHT,0,.67,.16);K.cy(.05,.1,c,.52,.7,.12);K.rb(.24,.05,.18,'#e7dccb',-.5,.68,.1,.3,.02);if(who)man(K,0,.72,Math.PI,shirt,1)})}
+const plant=(K,x,z,s=1)=>K.in(x,0,z,0,s,()=>{K.cy(.17,.3,WHT,0,.15,0);for(let i=0;i<6;i++){const a=i*1.05;K.put(US,i%2?LEAF:'#6db36a',Math.cos(a)*.17,.58+(i%3)*.14,Math.sin(a)*.17,.1,.27,.06,.35*Math.sin(a),a,-.45*Math.cos(a))}});
+
+// ---------- ผนังงานตามระดับ ----------
+const WALL=[
+ (K,c,w)=>{K.rb(w,1.5,.08,WHT,0,0,0);for(let i=0;i<3;i++){const x=(i-1)*w/3.2;K.bx(w/3.7,.1,.02,i==2?LEAF:i?'#ffc845':c,x,.6,.05);for(let j=0;j<4-i;j++)K.rb(w/4.1,.2,.03,['#ffe28a','#bfe3ff','#ffc9c2'][(i+j)%3],x,.38-j*.27,.06,0,.01)}},
+ (K,c,w)=>{K.rb(w,1.5,.08,INK,0,0,0);for(let j=0;j<8;j++){let x=-w/2+.2+[0,1,2,2,1,1,2,0][j]*.2;[[.5,c],[.35,'#8fd3ff'],[.6,'#e9eef2']].slice(0,1+(j*2)%3).forEach(([l,q])=>{K.bx(l,.07,.02,q,x+l/2,.58-j*.165,.05,0,1);x+=l+.1})}},
+ (K,c,w)=>{K.rb(w,1.6,.08,WHT,0,0,0);const n=[[0,.5],[-w/3.2,0],[0,0],[w/3.2,0],[-w/5,-.5],[w/5,-.5]];[[0,1],[0,2],[0,3],[1,4],[2,4],[2,5],[3,5]].forEach(([a,b])=>K.rod([...n[a],.05],[...n[b],.05],.012,INK));n.forEach((p,i)=>K.rb(.5,.24,.04,i?i%2?mix(c,'#ffffff',.45):'#ffe28a':c,p[0],p[1],.07,0,.02))},
+ (K,c,w)=>{K.rb(w,1.8,.08,INK,0,0,0);[.35,.55,.42,.7,.62,.85,.98].forEach((h,i)=>K.bx(.17,h,.02,i==6?'#ffd166':c,-w/2+.35+i*.27,-.7+h/2,.05,0,1));const y=[0,.12,.05,.25,.2,.42,.5];for(let i=0;i<6;i++)K.rod([w*.1+i*w/16,y[i]-.25,.06],[w*.1+(i+1)*w/16,y[i+1]-.25,.06],.02,'#8fd3ff',1);[0,1,2].forEach(i=>K.bx(w/4.2,.3,.02,[LEAF,'#2f6f9f','#ffd166'][i],(i-1)*w/3.4,.62,.05,0,1))},
+ (K,c,w)=>{K.rb(w,2,.08,'#14304a',0,0,0);for(let j=0;j<5;j++)[[.02,.3],[.28+.06*j,.34],[.72,.22]].slice(0,3-(j%2)).forEach(([a,l],i)=>K.bx(w*l*.92,.2,.02,[c,'#ffd166','#8fd3ff','#ffffff',LEAF][(i+j)%5],-w/2+.2+w*.92*(a+l/2),.7-j*.33,.05,0,1));K.bx(.03,1.8,.03,'#ff5a4e',w*.12,0,.07,0,1)}
+];
+// ---------- สิ่งที่แต่ละสายทำ ขนาดโตตามระดับ ----------
+const table=(K,w,d=.9)=>{K.rb(w,.08,d,WOOD,0,.62,0);[-1,1].forEach(a=>[-1,1].forEach(b=>K.cy(.035,.6,INK,a*(w/2-.1),.3,b*(d/2-.1))))};
+const laptop=(K,c,x,y,z)=>{K.rb(.44,.03,.3,GRY,x,y,z,0,.01);K.put(UB,INK,x,y+.16,z-.17,.44,.3,.025,-.2);K.put(UB,c,x,y+.163,z-.152,.38,.24,.01,-.2,0,0,1)};
+const WORK=[
+ (K,k,c)=>{ // support: ซ่อมเครื่อง → ชั้นติดตั้งเครื่องจำนวนมาก
+  if(k<2){table(K,2);if(!k){K.rb(.4,.62,.55,INK,-.55,.97,0);K.bx(.02,.48,.42,'#4bbf87',-.34,.97,0);K.cy(.1,.05,GRY,-.32,1.05,.08);K.rb(.62,.34,.5,WHT,.45,.83,0);K.bx(.4,.02,.3,'#ffffff',.45,1.02,.05);K.bx(.12,.04,.02,c,.62,.9,.26,0,1)}else[-.65,0,.65].forEach(x=>laptop(K,c,x,.68,.1))}
+  else{const n=k-1;for(let s=0;s<n;s++){const z=-s*.75;[-1.1,1.1].forEach(x=>K.rb(.07,2.1,.5,INK,x,1.05,z));for(let j=0;j<4;j++){K.rb(2.2,.05,.5,GRY,0,.12+j*.52,z);if(j<4)for(let i=0;i<4;i++)laptop(K,(i+j)%3?c:'#7ee0a1',-.78+i*.52,.17+j*.52,z+.08)}}K.rb(.6,.45,.5,'#caa06d',1.5,.23,.5,.3);K.rb(.5,.4,.45,'#caa06d',1.5,.66,.5,.1)}},
+ (K,k,c)=>{ // network: router กับโหนดรอบ ๆ
+  K.rb(1.3,.2,.9,INK,0,.1,0);K.rb(1.05,.5,.7,INK,0,.45,0);for(let i=0;i<8;i++)K.bx(.08,.08,.02,i%3?'#7ee0a1':'#ffd166',-.42+i*.12,.42,.36,0,1);[-.4,.4].forEach(x=>K.rod([x,.7,-.2],[x*1.3,1.2,-.25],.02,INK));
+  const n=3+k*2,h=[0,1.45+k*.12,0];K.rod([0,.7,0],h,.05,GRY);K.sp(.24,c,...h);for(let i=0;i<n;i++){const a=i/n*6.283+.3,r=1+(i%2)*.35,p=[Math.cos(a)*r,1.05+((i*7)%5)*.27,Math.sin(a)*r*.75];K.rod(h,p,.022,mix(c,'#ffffff',.3));K.sp(.11+(i%2)*.04,i%2?WHT:c,...p)}},
+ (K,k,c)=>{ // system: ตู้ server
+  const n=k+1;for(let i=0;i<n;i++){const x=(i%3-(Math.min(n,3)-1)/2)*.98,z=i>2?-1.1:0;K.rb(.86,2,.85,INK,x,1,z);for(let j=0;j<7;j++){K.bx(.7,.17,.02,'#3b4552',x,.32+j*.24,z+.43);K.bx(.05,.05,.02,(i+j)%4?'#7ee0a1':'#ffd166',x-.27,.32+j*.24,z+.445,0,1);K.bx(.26,.035,.02,c=='#5b6770'?'#8fd3ff':c,x+.14,.32+j*.24,z+.445,0,1)}}if(k){K.rod([-1.3,2.2,0],[1.3,2.2,0],.06,'#ffd166')}},
+ (K,k,c)=>{ // devops: สายพานส่ง container
+  K.rb(3,.16,.9,INK,0,.5,0);for(let i=0;i<9;i++)K.put(UC,GRY,-1.36+i*.34,.6,0,.06,.84,.06,Math.PI/2);[-1.2,0,1.2].forEach(x=>K.rb(.1,.45,.7,GRY,x,.22,0));
+  const bx=(x,y,q)=>{K.rb(.72,.46,.62,q,x,y,0,0,.02);for(let j=0;j<5;j++)K.bx(.03,.36,.02,mix(q,'#000000',.25),x-.26+j*.13,y,.315)};
+  for(let i=0;i<Math.min(3,k+1);i++)bx(-1+i,.9,i%2?'#8fd3ff':c);if(k>1){K.rb(.12,1.9,.12,INK,.5,.95,-.6);K.rb(.12,1.9,.12,INK,.5,.95,.6);K.rb(.2,.16,1.4,'#ffd166',.5,1.9,0);K.cy(.02,.5,INK,.5,1.6,0)}
+  if(k>2)for(let i=0;i<k*2-2;i++)bx(-1.1+(i%4)*.76,.9+.48*(1+(i>>2)),[c,'#7ee0a1',WHT][i%3]);},
+ (K,k,c)=>{ // ai: neural network บนแท่น
+  K.rb(2.4,.22,1,INK,0,.11,0);const L=[[2,1],[2,3,1],[3,4,2],[3,5,4,2],[3,5,6,4,2]][k],P=L.map((n,a)=>[...Array(n)].map((_,i)=>[(a-(L.length-1)/2)*.68,1.25+(i-(n-1)/2)*.32,((i*5+a)%3-1)*.2]));
+  P.forEach((q,a)=>q.forEach((p,i)=>{K.sp(.11,(i+a)%3?c:'#ffd166',...p,(i+a)%3?0:1);(P[a+1]||[]).forEach(b=>K.rod(p,b,.009,'#c9b3dd'))}));[-1.05,1.05].forEach(x=>K.cy(.03,.4,GRY,x,.4,0))},
+ (K,k,c)=>{ // backend: ฐานข้อมูลกับ service เชื่อมกัน
+  const db=(x,z,n)=>{for(let j=0;j<n;j++){K.cy(.46,.34,j%2?WHT:c,x,.24+j*.42,z);K.cy(.48,.05,INK,x,.43+j*.42,z);K.bx(.06,.06,.02,'#7ee0a1',x-.1,.24+j*.42,z+.46,0,1)}};
+  db(-.6,0,2+(k>0)+(k>2));if(k>0){K.rb(.7,.7,.6,INK,.75,.35,0);K.bx(.5,.1,.02,'#8fd3ff',.75,.5,.31,0,1);K.bx(.35,.08,.02,c,.68,.32,.31,0,1);K.rod([-.2,.4,.2],[.4,.4,.2],.05,'#ffd166')}if(k>1){K.rb(.6,.5,.5,c,.75,.98,0);K.rod([-.2,.9,0],[.45,.95,0],.05,'#ffd166')}if(k>2){db(.1,-1,3);K.rb(.6,.6,.5,'#8fd3ff',1.3,.3,-1)}if(k>3){db(-1.3,-1,4);K.rb(.5,.4,.5,WHT,.75,1.45,0)}},
+ (K,k,c)=>{ // frontend: หน้าจอหลายขนาด
+  const win=(x,y,z,w,h)=>{K.rb(w,h,.07,WHT,x,y,z,0,.03);K.bx(w,.15,.02,c,x,y+h/2-.08,z+.04,0,1);[0,1,2].forEach(i=>K.sp(.03,'#ffffff',x-w/2+.1+i*.09,y+h/2-.08,z+.06,1));K.bx(w*.42,h*.42,.02,mix(c,'#ffffff',.5),x-w*.22,y-.05,z+.045);[0,1,2].forEach(i=>K.bx(w*.32,.06,.02,i?GRY:INK,x+w*.23,y+h*.14-i*.15,z+.045));K.rb(w*.3,.12,.03,c,x+w*.23,y-h*.27,z+.05,0,.02)};
+  K.rb(2.5,.18,.9,INK,0,.09,0);win(-.3,1.05,0,1.6,1.15);K.cy(.04,.4,INK,-.3,.35,0);K.rb(.4,.8,.06,INK,.95,.62,.25,-.2);K.bx(.34,.68,.01,mix(c,'#ffffff',.25),.955,.62,.285,-.2,1);if(k>1)win(.7,1.75,-.35,1.2,.85);if(k>2)win(-1,2.05,-.55,1.1,.8);if(k>3)win(.1,2.55,-.8,1.3,.8)},
+ (K,k,c)=>{ // ba/sa: flow ธุรกิจตั้งโต๊ะ
+  table(K,2.4,1.1);const n=[2,3,4,6,8][k],P=[...Array(n)].map((_,i)=>[-.9+(i%4)*.6,.82+(i>3?.5:0),i%2?-.22:.2]);P.forEach((p,i)=>{i%3==1?K.put(UB,'#ffd166',p[0],p[1],p[2],.26,.26,.26,0,.78,0):K.rb(.36,.28,.3,i%3?WHT:c,...p,0,.04);if(i)K.rod(P[i-1],p,.022,INK)});K.rb(.3,.02,.4,'#ffffff',.95,.67,.3,.3,.005);if(k>2){K.cy(.03,1.5,INK,1.35,.75,-.3);K.rb(.9,.6,.05,c,.95,1.7,-.3)}},
+ (K,k,c)=>{ // security: กำแพงกับโล่
+  const n=k+3;K.rb(2.7,.16,.9,INK,0,.08,0);for(let y=0;y<n;y++)for(let x=0;x<4;x++)K.rb(.58,.25,.34,(x+y)%3?'#59636f':'#7c8794',-.93+x*.6+(y%2?.06:-.06),.3+y*.28,-.1,0,.03);
+  const y=.55+n*.13,q=.75+k*.07;K.rb(q,q*.62,.14,c,0,y+q*.2,.24,0,.06);K.put(UB,c,0,y-q*.11,.24,q*.7,q*.7,.13,0,0,.785);K.rb(q*.4,q*.32,.08,INK,0,y+q*.03,.33,0,.03);[-1,1].forEach(a=>K.rod([a*q*.12,y+q*.17,.33],[a*q*.12,y+q*.34,.33],.03,INK));K.rod([-q*.13,y+q*.35,.33],[q*.13,y+q*.35,.33],.03,INK);K.sp(.05,'#7ee0a1',0,y+q*.03,.39,1);
+  for(let i=0;i<k;i++){K.cy(.04,.9,INK,-1.25+i*.8,.5,.75);K.sp(.1,i%2?'#ff5a4e':'#7ee0a1',-1.25+i*.8,1,.75,1)}},
+ (K,k,c)=>{ // data: ถังข้อมูลไหลรวมเข้า warehouse
+  const n=Math.min(4,k+1);for(let i=0;i<n;i++){const x=-1.2+i*.62;K.cy(.25,.6+i%2*.2,[c,'#ffd166',WHT,'#8fd3ff'][i],x,1.3,-.55);K.rod([x,1,-.55],[x,.75,-.1],.05,GRY);K.rod([x,.75,-.1],[.7,.75,-.1],.06,GRY);K.cy(.04,1,INK,x,.5,-.55)}
+  K.rb(1,.9,.9,INK,.95,.45,-.1);for(let j=0;j<3;j++)K.bx(.8,.12,.02,[c,'#8fd3ff','#ffd166'][j],.95,.25+j*.22,.36,0,1);
+  for(let i=0;i<k*3+2;i++)K.rb(.2,.2,.2,i%3?c:WHT,-1.1+(i%5)*.26,.12+Math.floor(i/5)*.22,.55,0,.03);if(k>2){K.rb(.85,.7,.75,c,.95,1.26,-.1);K.bx(.6,.1,.02,'#ffffff',.95,1.3,.29,0,1)}},
+ (K,k,c)=>{ // qa: แขนกลทดสอบกับผลผ่าน/ไม่ผ่าน
+  table(K,2.5,1);const m=Math.min(5,k+2);for(let i=0;i<m;i++){const x=-.95+i*.45;K.rb(.3,.04,.5,INK,x,.69,.15,0,.02);K.bx(.25,.01,.42,i==1?'#ff8a7e':'#7ee0a1',x,.715,.15,0,1)}
+  if(k){K.cy(.16,.14,INK,.2,.73,-.3);K.rod([.2,.75,-.3],[-.1,1.45,-.3],.07,c);K.sp(.1,INK,-.1,1.45,-.3);K.rod([-.1,1.45,-.3],[-.5,1.1,.12],.055,c);K.rod([-.5,1.1,.12],[-.5,.78,.15],.03,INK)}
+  if(k>1){K.rb(1.3,.95,.07,INK,.95,1.6,-.45);for(let y=0;y<3;y++)for(let x=0;x<4;x++)K.bx(.22,.2,.02,(x+y*3)%7==5?'#ff8a7e':'#7ee0a1',.53+x*.28,1.88-y*.27,-.4,0,1);K.cy(.04,.6,INK,.95,.9,-.45)}if(k>2)K.in(-.9,0,-1,0,1,()=>{K.rb(.9,1.7,.5,WHT,0,.85,0);K.bx(.6,.4,.02,c,0,1.2,.26,0,1)})},
+ (K,k,c)=>{ // mobile: โทรศัพท์หลายเครื่อง
+  K.rb(2.7,.18,1.1,INK,0,.09,0);const ph=(x,z,h,ry)=>K.in(x,.18,z,ry,h,()=>{K.rb(.56,1.1,.07,INK,0,.56,0,0,.06);K.bx(.48,.98,.01,mix(c,'#ffffff',.72),0,.56,.04,0,1);K.bx(.48,.16,.012,c,0,.96,.042,0,1);for(let i=0;i<6;i++)K.bx(.1,.1,.012,[c,'#ffd166','#7ee0a1','#ff8a7e','#8fd3ff',INK][i],-.14+(i%3)*.14,.74-(i>>1>1?1:i>2?1:0)*.16,.044,0,1);K.bx(.4,.14,.012,'#ffffff',0,.32,.044,0,1)});
+  [[0,.1,1.35,0],[.85,.15,1.1,-.25],[-.85,.15,1.1,.25],[.5,-.45,1.75,-.1],[-.5,-.45,1.75,.1]].slice(0,k+1).forEach(p=>ph(...p))},
+ (K,k,c)=>{ // product: บันได roadmap ถึงธง
+  const n=k+2;for(let i=0;i<n;i++){const w=2.5/n,h=.28+i*.3;K.rb(w*.94,h,.95,i==n-1?c:i%2?WHT:mix(c,'#ffffff',.5),-1.25+w*(i+.5),h/2,0,0,.04);if(i<n-1)K.rb(.2,.2,.2,['#ffd166','#7ee0a1','#8fd3ff'][i%3],-1.25+w*(i+.5),h+.1,.1,.4,.03)}
+  const h=.28+(n-1)*.3,x=1.25-1.25/n;K.cy(.035,1.1,INK,x-.1,h+.55,0);K.rb(.55,.34,.04,'#ffd166',x+.19,h+.9,0,0,.02)},
+ (K,k,c)=>{ // pentest: ประตูนิรภัยซ้อนชั้นกับแม่กุญแจที่ถูกเปิด
+  K.rb(2.7,.16,1.2,INK,0,.08,0);const n=1+(k>1)+(k>3);for(let i=0;i<n;i++){const z=-i*.5,h=1.7+i*.45,w=1.5+i*.35;[-1,1].forEach(a=>K.rb(.2,h,.24,'#59636f',a*w/2,h/2+.1,z));K.rb(w+.2,.2,.24,'#59636f',0,h+.1,z);K.in(-w/2+.1,0,z,-.75-i*.12,1,()=>{K.rb(w-.25,h-.1,.1,i%2?'#8fd3ff':c,(w-.25)/2,h/2+.1,0);K.sp(.07,'#ffd166',w-.45,h/2,.08)})}
+  K.rb(.44,.36,.18,'#ffd166',.95,.36,.42,-.2);K.rod([.8,.5,.45],[.8,.8,.45],.035,GRY);K.rod([.8,.8,.45],[1.06,.86,.4],.035,GRY);K.rod([1.06,.86,.4],[1.08,.68,.4],.035,GRY);
+  for(let i=0;i<k;i++){K.cy(.03,.5,INK,-1.2+i*.26,.4,.5);K.sp(.08,i%2?'#7ee0a1':'#ff5a4e',-1.2+i*.26,.7,.5,1)}},
+ (K,k,c)=>{ // project: Gantt chart ตั้งพื้น
+  const n=3+k,h=.5+n*.24,w=2.1+k*.12;[-1,1].forEach(a=>{K.rb(.1,h+.6,.1,INK,a*w/2,(h+.6)/2,0);K.rb(.12,.08,.8,INK,a*w/2,.04,0)});K.rb(w,h,.08,WHT,0,.55+h/2,0);K.bx(w,.16,.02,c,0,.47+h,.05);for(let i=1;i<6;i++)K.bx(.015,h-.2,.01,GRY,-w/2+i*w/6,.47+h/2,.045);
+  for(let i=0;i<n;i++){const l=w*[.3,.38,.26,.34][i%4],x=-w/2+.1+(w-l-.25)*i/(n-1);K.rb(l,.15,.05,[c,'#ffd166','#7ee0a1','#8fd3ff'][i%4],x+l/2,.3+h-i*.24,.07,0,.02);if(i%3==2)K.put(UB,'#ff5a4e',x+l+.1,.3+h-i*.24,.08,.12,.12,.04,0,0,.785)}
+  K.bx(.03,h-.18,.02,'#ff5a4e',w*.08,.47+h/2,.11,0,1);if(k>1)for(let i=0;i<k;i++)K.rb(.4,.3,.35,i%2?WHT:c,-.7+i*.48,.15,.75,.1*i,.04)},
+ (K,k,c)=>{ // presales: บูธสาธิต จอใหญ่กับชุดอุปกรณ์
+  K.rb(2.7,.14,1.3,INK,0,.07,0);K.rb(1.5+k*.1,.95+k*.05,.08,INK,-.35,1.6,-.4);K.bx(1.38+k*.1,.83+k*.05,.02,'#14304a',-.35,1.6,-.35,0,1);[-.9,.2].forEach(x=>K.cy(.04,1.1,INK,x,.65,-.42));
+  [[-.75,1.75],[-.35,1.45],[.05,1.75]].slice(0,2+(k>0)).forEach((p,i,A)=>{K.bx(.26,.17,.02,[c,'#8fd3ff','#7ee0a1'][i],p[0],p[1],-.33,0,1);if(i)K.rod([A[i-1][0],A[i-1][1],-.33],[p[0],p[1],-.33],.012,'#ffffff',1)});
+  K.rb(.9,.75,.45,WHT,-.5,.5,.25,0,.05);K.bx(.7,.16,.02,c,-.5,.6,.49,0,1);laptop(K,c,-.5,.89,.25);
+  const n=Math.min(3,1+(k>>1));for(let i=0;i<n;i++){K.rb(.62,.34,.5,INK,.85,.32+i*.38,.1,0,.03);for(let j=0;j<4;j++)K.bx(.07,.07,.02,j%2?'#7ee0a1':c,.68+j*.12,.32+i*.38,.36,0,1)}
+  if(k>2){K.cy(.03,2.2,INK,1.25,1.1,-.45);K.rb(.5,1.3,.04,c,1.5,1.5,-.45,0,.02)}},
+ (K,k,c)=>{ // sa: ตาราง ER ตั้งบนแท่นเชื่อมกัน
+  K.rb(2.6,.16,1.2,INK,0,.08,0);const P=[[-.75,.75,.25],[.6,.75,.25],[-.1,1.55,-.2],[1.05,1.6,-.3],[-1.05,1.65,-.3],[.45,2.35,-.45],[-.6,2.4,-.45]].slice(0,k+3);
+  [[0,1],[0,2],[1,2],[1,3],[0,4],[2,5],[2,6],[3,5],[4,6]].forEach(([a,b])=>{if(P[a]&&P[b])K.rod(P[a],P[b],.025,'#ffd166')});
+  P.forEach((p,n)=>{K.rb(.62,.56,.1,WHT,...p,0,.03);K.bx(.62,.14,.02,n%2?INK:c,p[0],p[1]+.2,p[2]+.05,0,0);for(let j=0;j<3;j++){K.bx(.08,.05,.02,j?GRY:c,p[0]-.21,p[1]+.05-j*.12,p[2]+.055);K.bx(.32-j*.05,.05,.02,GRY,p[0]+.03,p[1]+.05-j*.12,p[2]+.055)}if(n<2)K.cy(.03,.4,INK,p[0],.32,p[2])});K.cy(.035,1.2,INK,-.1,.7,-.25)},
+ (K,k,c)=>{ // analyst: กราฟแท่งสามมิติบนแท่นกับจอสรุป
+  K.rb(2.7,.18,1.2,INK,0,.09,0);const n=4+(k>1),m=1+(k>0)+(k>2);for(let z=0;z<m;z++)for(let i=0;i<n;i++){const h=.35+((i*3+z*2)%5)*.13+i*.09*(1+k*.2);K.rb(.3,h,.26,z?z>1?'#8fd3ff':WHT:i===n-1?'#ffd166':c,-1+i*.46,.18+h/2,.35-z*.36,0,.03)}
+  if(k){const p=[...Array(n)].map((_,i)=>[-1+i*.46,1.35+k*.12+[0,.16,.08,.3,.42][i],-.5]);p.forEach((q,i)=>{K.sp(.07,'#ff8a7e',...q);if(i)K.rod(p[i-1],q,.025,INK)})}
+  if(k>2){K.cy(.04,2,INK,1.25,1,-.5);K.put(UC,c,1.25,2.2,-.45,.42,.1,.42,Math.PI/2);K.put(UC,WHT,1.25,2.2,-.4,.2,.1,.2,Math.PI/2)}},
+ (K,k,c)=>{ // uxui: แบบหน้าจอบนขาตั้ง เชื่อมเป็น flow
+  K.rb(2.7,.16,1.1,INK,0,.08,0);const P=[[-.75,.95,.2],[.55,.95,.2],[-.1,1.75,-.25],[1.05,1.85,-.35],[-1.1,2,-.35]].slice(0,k+1);
+  P.forEach((p,n)=>{const w=n%2?.5:.9,h=n%2?.86:.66;K.cy(.03,p[1],INK,p[0],p[1]/2,p[2]-.06);K.rb(w,h,.07,WHT,...p,0,.04);K.bx(w*.86,h*.3,.02,n%2?mix(c,'#ffffff',.3):c,p[0],p[1]+h*.25,p[2]+.045);[0,1].forEach(j=>K.bx(w*(.8-j*.25),.05,.02,GRY,p[0]-w*j*.12,p[1]-.03-j*.1,p[2]+.045));K.rb(w*.4,.09,.03,INK,p[0],p[1]-h*.37,p[2]+.05,0,.02);if(n)K.rod([P[n-1][0],P[n-1][1],P[n-1][2]-.03],[p[0],p[1],p[2]-.03],.02,'#ffd166')});
+  [c,'#ffd166','#8fd3ff','#7ee0a1'].forEach((q,i)=>K.cy(.11,.05,q,-.42+i*.28,.19,.42));K.rod([.95,.2,.5],[1.2,.75,.42],.045,'#ffd166');K.sp(.05,INK,.95,.2,.5)},
+ (K,k,c)=>{ // erp: ระบบกลางต่อกับ module รอบ ๆ
+  K.rb(2.7,.16,1.4,INK,0,.08,0);const H=.8+k*.16;K.rb(.8,H,.7,c,0,.16+H/2,0,0,.06);[0,1,2].forEach(j=>K.bx(.56,.08,.02,['#ffd166','#8fd3ff','#7ee0a1'][j],0,.16+H*.8-j*.18,.36,0,1));
+  [[-1,.4],[1,.4],[-1,-.45],[1,-.45],[0,-1.05]].slice(0,Math.min(5,k+2)).forEach(([x,z],i)=>{const q=['#ffd166',WHT,'#8fd3ff','#7ee0a1','#ff8a7e'][i];K.rb(.48,.44,.46,q,x,.38,z,0,.04);K.bx(.3,.05,.02,INK,x,.45,z+.24);K.rod([x*.72,.38,z],[x*.3,.38,z*.4],.05,GRY)});if(k>2){K.rb(.6,.4,.5,WHT,0,.36+H,0,0,.05);K.cy(.03,.5,INK,0,.8+H,0);K.sp(.09,'#ffd166',0,1.1+H,0,1)}},
+ (K,k,c)=>{ // embedded: แผงวงจรกับเสาอากาศและ sensor
+  table(K,2.6,1.2);const y=.72;K.rb(1.7,.06,1,c,-.25,y,0,0,.02);K.rb(.46,.1,.46,INK,-.3,y+.07,0,0,.02);[-1,1].forEach(a=>{for(let i=0;i<5;i++)K.bx(.04,.02,.09,'#ffd166',-.48+i*.09,y+.05,a*.27)});[[-.85,.3],[.3,-.3],[-.85,-.28]].forEach(([x,z],i)=>K.rb(.22,.12,.18,[GRY,'#8fd3ff',WHT][i],x,y+.09,z,0,.02));for(let i=0;i<3;i++)K.sp(.045,['#7ee0a1','#ffd166','#ff5a4e'][i],.42,y+.08,.1+i*.13,1);
+  if(k){K.cy(.025,.9,INK,.5,y+.48,-.4);K.sp(.07,'#ffd166',.5,y+.95,-.4,1)}for(let i=0;i<k;i++){const x=-1+i*.62,z=-.95;K.cy(.035,1.5+i%2*.3,GRY,x,.75+i%2*.15,z);K.rb(.34,.28,.26,i%2?c:WHT,x,1.6+i%2*.3,z,0,.04);K.sp(.05,'#7ee0a1',x,1.6+i%2*.3,z+.15,1);K.rod([x,1.4,z],[.5,y+.95,-.4],.01,'#8fd3ff',1)}K.rb(.4,.3,.35,'#ffd166',1,.81,.1,.2,.03);K.bx(.26,.16,.02,'#14304a',1.03,.84,.29,.2,1)},
+ (K,k,c)=>{ // game: ตู้เกมกับด่านที่ลอยเป็นขั้น
+  const cab=(x,z,q)=>K.in(x,0,z,0,1,()=>{K.rb(.72,1.1,.66,q,0,.55,0,0,.04);K.rb(.72,.75,.3,q,0,1.45,-.18,0,.04);K.bx(.56,.46,.02,'#14304a',0,1.4,-.02,0,1);K.bx(.14,.14,.02,'#ffd166',-.12,1.32,0,0,1);K.bx(.3,.05,.02,'#7ee0a1',.05,1.23,0,0,1);K.rb(.72,.08,.3,INK,0,1.08,.22);K.rod([-.15,1.12,.25],[-.15,1.28,.25],.02,GRY);K.sp(.05,'#ff5a4e',-.15,1.3,.25);[0,1].forEach(i=>K.cy(.04,.03,i?'#8fd3ff':'#ffd166',.08+i*.13,1.135,.25));K.rb(.72,.2,.4,'#ffd166',0,1.9,-.12,0,.03)});
+  cab(-.85,.1,c);if(k>2)cab(-1.55,-.75,'#8fd3ff');const n=k+2;for(let i=0;i<n;i++){const x=-.05+(i%3)*.52,y=.35+i*.36,z=i>2?-.6:.05;K.rb(.46,.16,.5,i%2?'#7ee0a1':'#6db36a',x,y,z,0,.03);K.rb(.42,.16,.46,'#caa06d',x,y-.14,z,0,.03);if(i<n-1)K.put(UC,'#ffd166',x,y+.26,z,.1,.04,.1,Math.PI/2);else{K.cy(.025,.55,INK,x,y+.34,z);K.rb(.3,.2,.03,c,x+.15,y+.5,z,0,.01)}}}
+];
+// โมเดลของห้อง Junior ร่วม ลำดับเดียวกับ TRUNK
+const TWORK=[
+ (K,k,c)=>{table(K,2.7,1);[0,1].forEach(j=>{K.cy(.24,.2,j?WHT:LINES[at('backend')].c,-.95,.78+j*.25,0);K.cy(.25,.03,INK,-.95,.89+j*.25,0)});laptop(K,LINES[at('frontend')].c,-.1,.68,.1);K.rb(.34,.62,.05,INK,.85,1,0,-.15);K.bx(.28,.54,.01,LINES[at('mobile')].c,.855,1,.03,-.15,1);K.rb(.4,.05,.24,GRY,.85,.68,0)},
+ (K,k,c)=>{table(K,1.7);K.rb(.34,.56,.5,INK,-.5,.94,0);K.bx(.02,.42,.36,'#4bbf87',-.32,.94,0);K.rb(.8,.16,.4,LINES[at('network')].c,.35,.74,0);for(let i=0;i<6;i++)K.bx(.07,.07,.02,i%3?'#7ee0a1':'#ffd166',.05+i*.12,.74,.21,0,1);K.rb(.7,1.7,.7,INK,1.35,.85,-.2);for(let j=0;j<6;j++){K.bx(.56,.15,.02,'#3b4552',1.35,.25+j*.24,.16);K.bx(.05,.05,.02,j%3?'#7ee0a1':'#ffd166',1.15,.25+j*.24,.175,0,1)}},
+ (K,k,c)=>{table(K,2.6,1);const b=LINES[at('security')].c,q=LINES[at('pentest')].c;K.rb(.56,.36,.12,b,-.8,1.18,0,0,.05);K.put(UB,b,-.8,1,0,.4,.4,.11,0,0,.785);K.cy(.16,.06,INK,-.8,.69,0);laptop(K,q,.1,.68,.1);K.rb(.4,.32,.16,'#ffd166',.9,.84,0);K.rod([.77,1,0],[.77,1.2,0],.03,GRY);K.rod([.77,1.2,0],[1.03,1.2,0],.03,GRY);K.rod([1.03,1.2,0],[1.03,1.1,0],.03,GRY)},
+ (K,k,c)=>{table(K,2.6,1);const b=LINES[at('ba')].c,q=LINES[at('sa')].c;[[-1,b],[-.6,WHT],[-.2,b]].forEach(([x,y],i)=>{i==1?K.put(UB,'#ffd166',x,.86,0,.22,.22,.22,0,.78,0):K.rb(.3,.24,.26,y,x,.8,0,0,.03);if(i)K.rod([x-.4,.84,0],[x,.84,0],.02,INK)});[[.45,.95],[1,1.15]].forEach(([x,y],i)=>{K.rb(.46,.44,.08,WHT,x,y,0,0,.02);K.bx(.46,.11,.02,q,x,y+.16,.04);[0,1].forEach(j=>K.bx(.3,.04,.02,GRY,x,y-.02-j*.1,.045));K.cy(.02,y-.66,INK,x,(y+.66)/2-.05,-.05)});K.rod([.68,.95,0],[.78,1.1,0],.02,'#ffd166')}
+];
+const STEP=Math.PI*2/NL,A0=Math.PI/4-STEP/2;
+
+// ---------- เมือง ----------
+const RS=[24.9,33,44,56,69.5],HS=[2.2,5,9.5,15,22],WD=[6.6,7.2,8.2,9.4,11],DP=[4.7,5.2,5.8,6.6,7.6],RB=[0,28.3,38.5,50,62.8,79.5],zones=[];
+for(let k=0;k<5;k++){const m=new THREE.Mesh(new THREE.RingGeometry(RB[k],RB[k+1],120),new THREE.MeshStandardMaterial({roughness:1}));m.rotation.x=-Math.PI/2;m.receiveShadow=true;S.add(m);zones.push(m.material)}
+const land=new THREE.Mesh(new THREE.RingGeometry(79.5,760,120),new THREE.MeshStandardMaterial({roughness:1}));land.rotation.x=-Math.PI/2;land.receiveShadow=true;S.add(land);
+const road=new THREE.MeshStandardMaterial({roughness:1}),dash=new THREE.MeshBasicMaterial({color:'#ffffff'});
+for(let k=1;k<6;k++){const m=new THREE.Mesh(new THREE.RingGeometry(RB[k]-.9,RB[k]+.9,160),road);m.rotation.x=-Math.PI/2;m.position.y=.02;m.receiveShadow=true;S.add(m);const K=kit(),n=Math.round(RB[k]*1.6);for(let j=0;j<n;j++){const a=j/n*Math.PI*2;K.bx(.12,.01,1.1,'#ffffff',Math.cos(a)*RB[k],.035,Math.sin(a)*RB[k],-a)}K.done([dash,dash],S)}
+const zlab=[];LV.forEach((n,k)=>{const c=document.createElement('canvas');c.width=640;c.height=130;const x=c.getContext('2d');x.font='600 84px "Mitr",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.fillText(n,320,68);
+ const t=new THREE.CanvasTexture(c);t.anisotropy=8;const m=new THREE.Mesh(new THREE.PlaneGeometry([5,8,11,13,15][k],[5,8,11,13,15][k]*.203),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));m.rotation.set(-Math.PI/2,0,Math.PI/4);const r=k?(RB[k]+RB[k+1])/2:23.5,q=Math.PI/4-3.2/r;m.position.set(r*Math.cos(q),.05,r*Math.sin(q));S.add(m);zlab.push(m.material)});
+function sweep(cu,N,w,h,y){ // รางหน้าตัดสี่เหลี่ยม ไม่บิด
+ const p=[],pr=[[-w/2,y+h],[w/2,y+h],[w/2,y],[-w/2,y]],F=[...Array(N+1)].map((_,i)=>{const o=cu.getPointAt(i/N),t=cu.getTangentAt(i/N),s=V(0,1,0).cross(t).normalize(),u=t.clone().cross(s);return pr.map(a=>o.clone().addScaledVector(s,a[0]).addScaledVector(u,a[1]))});
+ for(let i=0;i<N;i++)for(let j=0;j<4;j++){const a=F[i][j],b=F[i][(j+1)%4],c=F[i+1][j],d=F[i+1][(j+1)%4];[a,c,b,b,c,d].forEach(v=>p.push(v.x,v.y,v.z))}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();return g}
+function sign(txt,code,l){const c=document.createElement('canvas'),x=c.getContext('2d'),f='500 52px "Mitr",sans-serif';x.font=f;const w=txt?Math.ceil(x.measureText(txt).width)+150:112;c.width=w;c.height=112;
+ x.fillStyle='#ffffff';x.beginPath();x.roundRect(0,0,w,112,56);x.fill();x.fillStyle=l.c;x.beginPath();x.arc(56,56,46,0,7);x.fill();
+ if(ICON[l.id]){x.save();x.translate(27,27);x.scale(2.42,2.42);x.strokeStyle=l.t;x.lineWidth=2.1;x.lineCap=x.lineJoin='round';x.stroke(new Path2D(ICON[l.id]));x.restore()}else{x.fillStyle=l.t;x.font='700 38px "IBM Plex Sans Thai",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(code,56,59)}
+ x.textBaseline='middle';x.fillStyle='#2a2760';x.font=f;x.textAlign='left';x.fillText(txt,114,60);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,fog:false,depthTest:false,sizeAttenuation:false}));s.renderOrder=5;s.userData.w=w/112;s.center.set(.5,0);return s}
+
+const env=kit();env.cy(6.4,.5,WHT,0,.25,0);env.cy(5,1,INK,0,.6,0);env.cy(4.6,.12,WHT,0,1.15,0);for(let i=0;i<8;i++){const a=i*Math.PI/4;env.cy(.12,2.6,GRY,Math.cos(a)*2.4,2.4,Math.sin(a)*2.4)}env.cy(3.4,.3,WHT,0,3.8,0);env.cy(2.2,.5,'#ffd166',0,4.15,0);env.cy(.06,2,INK,0,5.3,0);env.sp(.28,'#ffd166',0,6.4,0,1);
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+for(let n=0;n<420;n++){const r=20+rnd()*85,a=rnd()*Math.PI*2,j=Math.round((a-A0)/STEP),g0=((a-A0)/STEP%1+1)%1,off=r*Math.sin(g0*STEP),of2=r*Math.sin((g0-1)*STEP);if(RB.some(q=>Math.abs(r-q)<1.8))continue;if(r<78&&(off<2.6||of2>-10.5||(j<2&&a<A0+STEP&&a>A0)))continue;if(r<33.5&&TRUNK.some(t=>{const h=(t.lines.length-1)/2,m=A0+(at(t.lines[0])+h)*STEP;return Math.abs(Math.atan2(Math.sin(a-m),Math.cos(a-m)))<STEP*(h+.12)}))continue;const s=.8+rnd()*.9;env.in(Math.cos(a)*r,0,Math.sin(a)*r,rnd()*6,s,()=>{env.cy(.1,.9,DWOOD,0,.45,0);if(n%3)[[0,1.5,.75],[.35,1.15,.5],[-.35,1.2,.52]].forEach(([x,y,q],j)=>env.sp(q,n%11===0?['#ff9ec4','#ffc2d9'][j&1]:n%7===0?['#ffc94d','#ffdc80'][j&1]:j?'#86d67c':LEAF,x,y,j*.15-.1,0,UL));else[[1.2,.75],[1.75,.58],[2.25,.4]].forEach(([y,q])=>env.put(UL,'#3f8a5c',0,y,0,q,.5,q))})}
+env.done(MAT,S);
+const cloudM=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,transparent:true,opacity:.92}),ck=kit();
+for(let i=1;i<NL;i++){const r=112+(i%3)*9,a=A0+(i+.42)*STEP;if(Math.cos(a-Math.PI/4)>.1||Math.cos(a)-Math.sin(a)<.1)continue;ck.in(Math.cos(a)*r,24+(i%3)*5,Math.sin(a)*r,-a,1+(i%3)*.25,()=>[[0,0,0,1.7],[1.8,-.2,.3,1.25],[-1.9,-.25,.1,1.35],[.8,.7,-.3,1.25],[-.8,.5,.4,1.1],[3,-.45,0,.75]].forEach(([x,y,z,q])=>ck.put(US,'#ffffff',x,y,z,q,q*.72,q)))}
+const clouds=new THREE.Group();ck.done([cloudM,glowM],clouds);clouds.children.forEach(m=>m.receiveShadow=false);S.add(clouds);
+
+const UT=new THREE.TorusGeometry(1,.2,8,18,Math.PI),eyes=[],EYE=(()=>{const K=kit(),g=new THREE.Group();[-1,1].forEach(b=>{K.put(US,'#2a2760',0,0,b*1.500,.14,.82,.62);K.put(US,'#ffffff',.1,.3,b*1.500-.2,.08,.26,.2)});K.done(MAT,g);return g.children[0].geometry})();
+const D=[];
+LINES.forEach((l,i)=>{
+ const a=A0+i*STEP,rad=V(Math.cos(a),0,Math.sin(a)),tan=V(-rad.z,0,rad.x),mat=new THREE.MeshStandardMaterial({color:l.c,roughness:.45}),g=new THREE.Group();S.add(g);
+ const st=RS.map((r,k)=>rad.clone().multiplyScalar(r).setY(HS[k])),fr=RS.map(()=>({rad,tan})),pts=[];
+ let hub=null; // ห้องร่วมวางบนแนวของสายกลาง รางสามเส้นวิ่งขนานกันแล้วค่อยแยก
+ if(l.tr){const h=(l.tr.lines.length-1)/2,TR=h<1?17.4:15.6,b=A0+(at(l.tr.lines[0])+h)*STEP,R0=V(Math.cos(b),0,Math.sin(b)),T0=V(-R0.z,0,R0.x),n=l.tr.lines.indexOf(l.id)-h,q=(x,y)=>R0.clone().multiplyScalar(x).addScaledVector(T0,n*1.05).setY(y);
+  hub=R0.clone().multiplyScalar(TR).addScaledVector(T0,-h*1.05).setY(HS[0]);fr[0]={rad:R0,tan:T0};st[0]=q(TR,HS[0]);pts.push(q(4,1.3),q(7,1.4));
+  const e=TR+WD[0]*.42,z=new THREE.CubicBezierCurve3(q(e+.6,HS[0]),q(e+.4*(27.7-e)+.8,HS[0]+.3),rad.clone().multiplyScalar(27.7-.45*(27.7-e)).setY(3.6),rad.clone().multiplyScalar(27.7).setY(4.5));pts.push(q(TR-WD[0]*.42,HS[0]),q(e,HS[0]),...z.getPoints(7))}
+ else pts.push(rad.clone().multiplyScalar(4).setY(1.3),rad.clone().multiplyScalar(7).setY(1.4));
+ st.forEach((p,k)=>(k||!l.tr)&&pts.push(p.clone().addScaledVector(rad,-WD[k]*.42),p.clone().addScaledVector(rad,WD[k]*.42)));
+ const cu=new THREE.CatmullRomCurve3(pts,false,'centripetal');cu.arcLengthDivisions=600;
+ const tg=sweep(cu,240,.95,.34,-.4),rail=new THREE.Mesh(tg,mat);rail.castShadow=rail.receiveShadow=true;g.add(rail);const tg2=sweep(cu,240,.34,.08,-.06),r2=new THREE.Mesh(tg2,new THREE.MeshStandardMaterial({color:'#f4f4f2',roughness:.5}));r2.receiveShadow=true;g.add(r2);
+ const us=st.map(p=>{let b=0,d=1e9;for(let u=0;u<=1;u+=.002){const q=cu.getPointAt(u).distanceTo(p);if(q<d){d=q;b=u}}return b});
+ const pk=kit();for(let u=.06;u<.99;u+=.052){const p=cu.getPointAt(u),h=p.y-.4;pk.in(p.x,0,p.z,-a,1,()=>{pk.rb(.4,h,.4,GRY,0,h/2,0,0,.08);pk.rb(1.1,.3,.55,WHT,0,h-.1,0,0,.1)})}pk.done(MAT,g);
+ const rooms=[],shells=[];
+ st.forEach((p0,k)=>{
+  const tr=k?null:l.tr,p=tr?hub:p0,tn=fr[k].tan;if(tr&&tr.room){rooms.push(tr.room);return}
+  const sg=new THREE.Group();sg.position.copy(p);sg.rotation.y=Math.atan2(tn.x,tn.z);(tr?S:g).add(sg);
+  const w=WD[k],d=DP[k],c=tr?tr.c:l.c,z0=-.75,zc=z0-d/2,zb=z0-d,K=kit(),h=p.y,tint=mix(c,'#ffffff',.55);
+  // ตึกใต้ห้อง
+  K.rb(w+.5,.34,d+.5,WHT,0,-.18,zc,0,.1);K.rb(w+.54,.12,d+.54,c,0,-.42,zc,0,.05);K.rb(w,h-.4,d,mix(c,'#ffffff',[.5,.42,.36,.3,.25][k]),0,-.4-(h-.4)/2,zc,0,.12);
+  // หน้าต่างสีเดียว (เปลี่ยนตามกลางวันกลางคืนที่ winM) กับแถบสีสายทุกสามชั้น
+  for(let y=-1.6,f=0;y>-h+.8;y-=1.55,f++){const n=Math.floor(w/1.5),m=Math.floor(d/1.5),o=q=>(q*5+f*3+k)%7<2?'#b9cdf2':'#ffffff';if(f%3===2&&!(k===4&&f===2))K.rb(w+.06,.1,d+.06,mix(c,'#ffffff',.15),0,y+.78,zc,0,.03);
+   for(let j=0;j<n;j++)K.bx(.8,.78,.06,o(j),(j-(n-1)/2)*1.45,y,z0+.01,0,2);if(k<4||f<1||f>4)for(let j=0;j<m;j++)for(const e of[-1,1])K.bx(.06,.78,.8,o(j+3),e*w/2,y,zc+(j-(m-1)/2)*1.45,0,2)}
+  K.rb(w,.05,d,'#ecd6b4',0,.01,zc,0,.02);for(let j=1;j<w;j++)K.bx(.02,.01,d-.1,'#d8bd96',-w/2+j,.04,zc);
+  K.rb(w,2.7,.16,tint,0,1.35,zb+.08);K.bx(w,.14,.04,c,0,.09,zb+.18);
+  if(k<4){K.rb(.16,2.7,d,mix(c,'#ffffff',.6),w/2-.08,1.35,zc);K.rb(.06,1.1,d*.5,WHT,w/2-.18,1.6,zc);K.bx(.04,.94,d*.5-.16,'#d9f1ff',w/2-.2,1.6,zc);K.bx(.05,.94,.05,WHT,w/2-.21,1.6,zc)}
+  else{K.cy(.07,5.4,INK,-w/2+.3,2.7,zb+.4);K.rb(2.2,1.3,.07,c,-w/2+1.45,4.6,zb+.4,0,.03);K.rb(.07,.6,d-.6,'#d6ecf5',-w/2+.1,.35,zc)}
+  // หน้ายิ้มบนตึกสูงสุดของแต่ละสาย หันเข้าและออกจากเมือง
+  if(k===4)for(const e of[-1,1]){const x=e*(w/2+.02);K.put(UT,'#2a2760',x,-5.700,zc,.8,.8,.8,0,Math.PI/2,Math.PI);[-1,1].forEach(b=>K.put(US,'#ff8fb1',x,-5.900,zc+b*2.500,.1,.42,.62));const m=new THREE.Mesh(EYE,solid);m.position.set(x,-4.700,zc);if(e<0)m.rotation.y=Math.PI;sg.add(m);eyes.push({m,at:1+i*.37%5+Math.random()*4})}
+  // ชานชาลา
+  K.bx(w,.03,.12,'#ffd166',0,.045,z0-.08);
+  K.done(MAT,sg);shells.push([sg,k]);
+  // ภายในห้อง
+  // ภาพรวมใช้ห้องแบบย่อ ส่วนห้องจริง (คน โต๊ะ อุปกรณ์) สร้างเมื่อเลือกสายนั้น
+  const lo=kit(),fg=new THREE.Group(),px=new THREE.Group(),[wx,ww]=[[-1.3,3],[-1.5,3.2],[-1.7,3.7],[-2,4.4],[-1.3,6]][k],[ox,oz]=[[1.6,-3.6],[1.5,-3.9],[2.2,-3.9],[2.5,-4],[3.6,-4.1]][k];
+  lo.bx(ww,1.5,.08,k%2?INK:WHT,wx,1.75,zb+.22);lo.bx(ww*.7,.18,.02,c,wx,2.1,zb+.27);lo.bx(ww*.5,.18,.02,'#8fd3ff',wx-ww*.1,1.7,zb+.27);
+  (k===4?[[-1.8,-4.3,4.4,1.4]]:k===3?[[-3.5,-2.6],[-1.8,-2.6],[-3.5,-4.7],[-1.8,-4.7]]:[[k?-2:-1.6,-3.1]]).forEach(([x,z,w2=1.4,d2=.72])=>{lo.bx(w2,.08,d2,WOOD,x,.62,z);lo.bx(w2*.55,.45,.06,INK,x,1,z-d2*.2);lo.bx(.38,.75,.3,SH[(k+i)%6],x,.6,z+d2*.5+.3);lo.bx(.26,.28,.26,SKIN[(k+i)%4],x,1.13,z+d2*.5+.3)});
+  lo.bx(1.7+k*.2,.2,.9,INK,ox,.1,oz);lo.bx(1.2+k*.15,.8+k*.2,.6,c,ox,.6+k*.1,oz);lo.done(MAT,px);sg.add(px,fg);rooms.push(fg);if(tr)tr.room=fg;
+  sg.updateMatrixWorld(true);const M0=sg.matrixWorld.clone(),W3=v=>V(...v).applyMatrix4(M0);fg.userData.mid=W3([0,.9,zc]);fg.userData.px=px;fg.visible=false;
+  fg.userData.build=()=>{fg.userData.build=null;
+  const F=kit(),wall=(x,y,ww)=>F.in(x,y,zb+.22,0,1,()=>WALL[k](F,c,ww)),work=(x,z,s)=>F.in(x,0,z,0,s,()=>(tr?TWORK[TRUNK.indexOf(tr)]:WORK[l.w])(F,k,c)),rug=(x,z,ww,dd)=>F.rb(ww,.03,dd,mix(c,'#ffffff',.45),x,.045,z,0,.01),S6=n=>SH[(n+i)%6];let A;
+  if(k==0){rug(-1.55,-2.7,2.7,2.6);desk(F,-1.6,-3,c,i,c);man(F,-.35,-2.7,-1.9,S6(0));work(1.6,-3.6,1);wall(-1.3,1.75,3);plant(F,-2.85,-5.1);plant(F,2.7,-1.6,.9);A=[[-1.6,1.5,-2.3],[1.6,1.55,-3.6],[-2,2.45,zb+.3]]}
+  if(k==1){rug(1,-3.1,3.6,2.8);desk(F,-2.2,-3.1,c,i,S6(1));work(1.5,-3.9,1.05);man(F,.05,-3.1,2.2,c);wall(-1.5,1.75,3.2);plant(F,-3.1,-5.3);plant(F,3,-1.6);A=[[.05,1.45,-3.1],[1.7,1.75,-3.9],[-2.2,2.45,zb+.3]]}
+  if(k==2){rug(-1.7,-3.5,4,3.4);wall(-1.7,1.6,3.7);man(F,-3.3,-5.3,.5,c,0,1);[[-2.4,-3],[-1.3,-2.8],[-.3,-3.3]].forEach((q,j)=>{man(F,q[0],q[1],Math.PI+(j-1)*-.15,S6(j),j<2)});work(2.2,-3.9,1.1);plant(F,3.5,-1.7,1.1);F.rb(.9,.32,.9,WHT,-1.75,.18,-4.1,0,.1);laptop(F,c,-1.75,.36,-4.1);A=[[-3.3,1.45,-5.3],[2.2,2.2,-3.9],[-.8,2.4,zb+.3]]}
+  if(k==3){rug(-2.6,-3.6,3.9,4.2);[[-3.5,-2.6],[-1.8,-2.6],[-3.5,-4.7],[-1.8,-4.7]].forEach((q,j)=>desk(F,q[0],q[1],c,j,S6(j)));man(F,-.35,-2.7,-1.4,c,0,1);man(F,.4,-4.3,2.6,S6(4));work(2.5,-4,1.2);wall(-2,1.75,4.4);plant(F,4.1,-1.7,1.2);plant(F,.75,-6.7);A=[[-.35,1.5,-2.7],[2.5,2.5,-4],[-1.5,2.65,zb+.3]]}
+  if(k==4){rug(-1.6,-4.3,6,4.4);F.rb(4.4,.12,1.4,DWOOD,-1.8,.66,-4.3);[-3.2,-.4].forEach(x=>F.rb(.2,.6,.9,INK,x,.3,-4.3));[-3.2,-1.8,-.4].forEach((x,j)=>{man(F,x,-5.35,0,S6(j),1);man(F,x,-3.25,Math.PI,S6(j+3),1);laptop(F,c,x,.74,-4.55);F.rb(.22,.01,.3,'#ffffff',x+.45,.73,-4.1,.2,.004)});man(F,1.1,-5.6,.2,c,0,1);wall(-1.3,1.6,6);F.rb(3.5,.4,2.6,WHT,3.6,.2,-4.3,0,.1);F.in(3.6,.4,-3.9,0,1.05,()=>WORK[l.w](F,k,c));plant(F,4.9,-1.5,1.2);plant(F,-4.9,-2,1.2);A=[[1.1,1.55,-5.6],[3.6,2.9,-4.1],[-2.6,2.55,zb+.3]]}
+  F.done(MAT,fg);fg.userData.A=A.map(W3)}});
+ const nm=sign(short(l).replace(' / IoT',''),l.code,l);nm.position.copy(st[4]).addScaledVector(tan,-4).add(V(0,4.6,0));{const n2=sign('',l.code,l);nm.userData.big=[nm.material.map,nm.userData.w];nm.userData.dot=[n2.material.map,1]}g.add(nm);
+ D.push({l,g,rad,tan,fr,mat,st,cu,us,tg,tg2,rooms,shells,nm,base:new THREE.Color(l.c)});
+});
+const walks=new THREE.Group();S.add(walks);
+LINKS.forEach(([p0,q0,k])=>{const i=at(p0),j0=at(q0),df=(j0-i+NL)%NL;if(df!==1&&df!==NL-1||!k&&D[i].l.tr&&D[i].l.tr===D[j0].l.tr)return;const a=D[i].st[k],b=D[j0].st[k],K=kit(),n=Math.round(a.distanceTo(b)/1.1);for(let j=2;j<n-1;j++){const p=a.clone().lerp(b,j/n);K.rb(.5,.12,.5,'#ffffff',p.x,.08,p.z,0,.05)}K.done(MAT,walks)});
+let fsign;
+// ป้าย Full-stack ตรงช่วง Mid ระหว่าง Backend กับ Frontend
+{const d=D[at('frontend')],p=d.rad.clone().multiplyScalar(26).addScaledVector(d.tan,-3.6),K=kit();K.cy(.09,3,INK,p.x,1.5,p.z);K.cy(.9,.14,WHT,p.x,.07,p.z);fsign=new THREE.Group();S.add(fsign);K.done(MAT,fsign);const f=sign('Full-stack','FS',{c:'#ffd166',t:'#15181b'});f.material.sizeAttenuation=true;f.material.depthTest=true;f.scale.set(1.3*f.userData.w,1.3,1);f.position.set(p.x,3,p.z);fsign.add(f)}
+// รถไฟ
+const tcol=new THREE.MeshStandardMaterial({color:'#fff',roughness:.3}),train=[0,1,2].map(n=>{const o=new THREE.Group(),K=kit();K.rb(1.06,1.05,2.15,WHT,0,.68,0,0,.24);K.bx(1.08,.36,1.6,'#17324a',0,.86,0);if(n)[-.5,0,.5].forEach(z=>K.bx(1.1,.28,.4,'#ffe7b0',0,.86,z,0,1));else{K.rb(1.13,.62,1.500,WHT,0,.86,0,0,.2);for(const e of[-1,1]){[-1,1].forEach(b=>{K.put(US,'#2a2760',e*.565,.93,b*.32,.03,.15,.115);K.put(US,'#ffffff',e*.59,.99,b*.32-.03,.02,.05,.04);K.put(US,'#ff8fb1',e*.565,.77,b*.52,.02,.06,.09)});K.put(UT,'#2a2760',e*.57,.8,0,.1,.1,.1,0,Math.PI/2,Math.PI)}K.cy(.17,.4,'#ffd23f',0,1.350,.55);K.cy(.23,.08,INK,0,1.560,.55)}K.rb(.9,.12,2,INK,0,.08,0);if(!n){K.bx(.74,.36,.04,'#17324a',0,.86,1.07);[-.32,.32].forEach(x=>K.sp(.07,'#fff6d5',x,.45,1.06,1))}K.done(MAT,o);const b=new THREE.Mesh(new THREE.BoxGeometry(1.085,.16,1.7),tcol);b.position.y=.42;o.add(b);S.add(o);return o});
+
+// ---------- สิ่งมีชีวิตในเมือง: รถไฟทุกสาย รถบนถนน บอลลูน ชิงช้าสวรรค์ ควันรถไฟ ----------
+const small=g=>g.children.forEach(m=>m.castShadow=false),tw=D.map((d,i)=>{const o=new THREE.Group(),K=kit();[0,-2.300].forEach((z,n)=>{K.rb(1.150,1.150,2.100,n?mix(d.l.c,'#ffffff',.35):d.l.c,0,.72,z,0,.3);K.bx(1.180,.34,1.300,'#fff6d5',0,.95,z,0,1)});K.cy(.2,.4,'#ffd23f',0,1.450,.5);K.done(MAT,o);small(o);o.rotation.order='YXZ';o.scale.setScalar(1.300);o.visible=false;d.g.add(o);return{o,d,ph:i*.618%1,sp:.034+i%4*.006}});
+const autos=[...Array(18)].map((_,i)=>{const o=new THREE.Group(),K=kit(),c=['#ff6b6b','#ffd23f','#5cc8ff','#ffffff','#ff9fc4','#9b8cff'][i%6];K.rb(.9,.5,1.800,c,0,.45,0,0,.2);K.rb(.78,.42,.95,'#dff4ff',0,.85,-.1,0,.16);[-1,1].forEach(a=>[-.55,.55].forEach(z=>K.put(US,INK,a*.42,.22,z,.12,.24,.24)));K.done(MAT,o);small(o);S.add(o);return{o,r:RB[1+i%5],dir:i%2?1:-1,ph:i*2.4}});
+const fun=new THREE.Group();S.add(fun);
+const balloons=[['#ff6b6b','#fff3c4',-99,122,60,.8],['#5cc8ff','#ffffff',-78,86,46,.85],['#ffd23f','#ff9fc4',-120,96,40,1.100],['#9b8cff','#ffd23f',-150,108,42,.85]].map(([a,b,deg,r2,y,z],i)=>{const o=new THREE.Group(),K=kit(),t=deg*Math.PI/180;K.put(US,a,0,0,0,4.200,4.600,4.200);for(let j=0;j<3;j++)K.put(US,b,0,0,0,4.260,4.660,1.300,0,j*Math.PI/3,0);K.cy(1.500,.5,a,0,-4.300,0);[-1,1].forEach(p=>[-1,1].forEach(q=>K.rod([p*1.100,-4.400,q*1.100],[p*.6,-6.200,q*.6],.05,INK)));K.rb(1.500,1.100,1.500,WOOD,0,-6.700,0,0,.2);K.done(MAT,o);small(o);o.position.set(Math.cos(t)*r2,y,Math.sin(t)*r2);o.scale.setScalar(z);fun.add(o);return{o,y,i}});
+const wheel=new THREE.Group(),pods=[];{const base=new THREE.Group(),K=kit(),F=kit(),t=17*Math.PI/180;[-1,1].forEach(z=>[-1,1].forEach(x=>F.rod([0,11.500,z*1.300],[x*5,0,z*2.400],.3,'#ffffff')));F.rb(13,.5,7,'#ff9fc4',0,.25,0,0,.2);F.done(MAT,base);
+ const T1=new THREE.TorusGeometry(9,.24,8,48);[-.8,.8].forEach(z=>K.put(T1,'#ff6b8f',0,0,z));for(let j=0;j<10;j++){const a=j*Math.PI/5,x=Math.cos(a)*9,y=Math.sin(a)*9;[-.8,.8].forEach(z=>K.rod([0,0,z],[x,y,z],.1,'#ffffff'));K.rod([x,y,-.9],[x,y,.9],.12,INK);
+  const p=new THREE.Group(),G=kit(),c=['#ffd23f','#5cc8ff','#7fdc9a','#b9a2ff','#ff9f5c'][j%5];G.rb(1.900,1.100,1.500,c,0,-1.500,0,0,.3);G.rb(2.100,.3,1.700,WHT,0,-.35,0,0,.14);G.rod([-.8,-1,0],[-.8,-.3,0],.06,WHT);G.rod([.8,-1,0],[.8,-.3,0],.06,WHT);G.done(MAT,p);small(p);p.position.set(x,y,0);wheel.add(p);pods.push(p)}
+ K.sp(1.100,'#ffd23f',0,0,0);K.done(MAT,wheel);wheel.position.y=11.500;base.add(wheel);base.position.set(Math.cos(t)*95,0,Math.sin(t)*95);base.rotation.y=Math.PI/4;fun.add(base)}
+const puffs=[...Array(6)].map((_,j)=>{const m=new THREE.Mesh(US,new THREE.MeshStandardMaterial({color:'#ffffff',roughness:1,transparent:true,opacity:.8}));m.visible=false;S.add(m);return{m,ph:j/6}});
+const born=performance.now(),pt=V(0,0,0);
+function live(){const t=(performance.now()-born)/1000,home=cur<0;
+ tw.forEach(({o,d,ph,sp})=>{o.visible=home&&t>2.200;if(!o.visible)return;const w=(t*sp+ph)%1,back=w>.5,v=back?2-w*2:w*2,u=.05+.92*(v*v*(3-2*v));d.cu.getPointAt(u,o.position);d.cu.getTangentAt(u,pt);if(back)pt.negate();o.rotation.set(-Math.asin(pt.y),Math.atan2(pt.x,pt.z),0)});
+ autos.forEach(({o,r,dir,ph})=>{const a=ph+dir*t*2.400/r,q=r+dir*.45;o.position.set(Math.cos(a)*q,.03,Math.sin(a)*q);o.rotation.y=-a+(dir>0?0:Math.PI)});
+ if(fun.visible){balloons.forEach(({o,y,i})=>{o.position.y=y+Math.sin(t*.5+i*1.700)*2.200;o.rotation.y=t*.12+i});wheel.rotation.z=t*.16;pods.forEach((p,j)=>p.rotation.z=-t*.16+Math.sin(t*1.200+j)*.06)}
+ clouds.rotation.y=Math.sin(t*.04)*.09;
+ eyes.forEach(e=>{const s=t-e.at;if(s>.18){e.at=t+2.500+Math.random()*5;e.m.scale.y=1}else if(s>0)e.m.scale.y=Math.max(.08,Math.abs(s-.09)/.09)});
+ puffs.forEach(({m,ph})=>{m.visible=!home;if(home)return;const v=(t*.42+ph)%1;m.position.set(0,1.700+v*2.100,.55-v*1.100);train[0].localToWorld(m.position);m.scale.setScalar(.1+v*.34);m.material.opacity=.85*(1-v)})}
+function funfair(on){gsap.killTweensOf(fun.scale);if(calm){fun.visible=on;return}if(on)fun.visible=true;gsap.to(fun.scale,{x:1,y:on?1:.001,z:1,duration:on?.9:.45,delay:on?.3:0,ease:on?'back.out(1.4)':'power2.in',onUpdate(){dirty=true},onComplete(){fun.visible=on;dirty=true}})}
+
+// ---------- กล้อง ----------
+const stops=[{pos:V(147,141,136.5),at:V(3,4,-7),line:-1,u:0,k:-1,z:88}];
+D.forEach((d,i)=>{const m=d.st[2];stops.push({pos:m.clone().addScaledVector(d.tan,52).addScaledVector(d.rad,-26).setY(38),at:m.clone().addScaledVector(d.rad,1).setY(9),line:i,u:.12,k:-1,z:46});
+ d.st.forEach((p,k)=>{const t=d.rooms[k].userData.mid,L=[17,18,20.5,23.5,29][k],v=k<4?V(-.46,.56,.72):V(.5,.5,.74);v.normalize();stops.push({pos:t.clone().addScaledVector(d.fr[k].rad,v.x*L).addScaledVector(d.fr[k].tan,v.z*L).add(V(0,v.y*L,0)),at:t.clone(),line:i,u:d.us[k]-WD[k]*.12/d.cu.getLength(),k,z:15})})});
+stops.push({pos:V(36,202,36),at:V(0,0,0),line:-1,u:0,k:-1,z:88});
+const secs=[...document.querySelectorAll('#main>section')],pins=[...document.querySelectorAll('#pins>div')];
+let mids=[],vis=[],far=1,cur=-2,sg=-1,near=0,dirty=true,W=0,H=0,sm=false,dk=false,pinA=null;
+const c={x:0,y:0,z:0,a:0,b:0,c:0,u:0,s:80},m={x:0,y:0},T=V(0,0,0),P=V(0,0,0),sky={t:new THREE.Color(),b:new THREE.Color()};
+const night=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+// ลดคุณภาพเองเมื่อช้ากว่า 25 fps ต่อเนื่อง: 1–2 ลดความละเอียด 3 ปิดเงา
+let still=false,turn=false,lite=0,ft=0,fs=0,fn=0,warm=0,fs2=false;
+function slower(){lite++;if(lite===2){sun.shadow.mapSize.set(2048,2048);sun.shadow.map?.dispose();sun.shadow.map=null}if(lite===3)sun.castShadow=false;if(lite===4)still=true;size();go(true)}
+// swap: เลือกว่าจะแสดงห้องจริงหรือแบบย่อ และทยอยสร้างห้องที่เหลือของสายทีละห้อง
+function swap(r,on){r.visible=on&&!r.userData.build;r.userData.px.visible=!r.visible}
+function furnish(i,k){const r=D[i].rooms[k];if(r.userData.build){r.userData.build();dirty=true}swap(r,true)}
+let todo=0;
+function rest(i){clearTimeout(todo);const k=D[i].rooms.findIndex(r=>r.userData.build);if(k<0)return;todo=setTimeout(()=>{if(cur!==i)return;furnish(i,k);rest(i)},60)}
+function pace(drew){const t=performance.now(),d=t-ft,was=fs2;ft=t;fs2=drew;if(!was||d>200||lite>3||++warm<90)return;fs+=d;if(++fn===60){if(fs/fn>34){warm=10;slower()}fs=fn=0}} // วัดเฉพาะเฟรมที่เพิ่งวาดจริง
+const lq=()=>sm?.021:.0225; // มือถือใช้ป้ายวงกลมรหัสย่อ ชื่อเต็มอยู่ในรายชื่อด้านล่าง
+function size(){W=innerWidth;H=innerHeight;R.setPixelRatio([Math.max(1.5,Math.min(devicePixelRatio||1,2)),1.5,1.5,1.25,1.25][lite]||1.25);R.setSize(W,H,false);sm=W<=640;cam.aspect=W/H;far=sm?1.55:W/H<1.35?1.35:W/H<1.6?1.1:1;S.fog.near=285*far*(sm?1.45:1);S.fog.far=430*far*(sm?1.45:1);
+ cam.setViewOffset(W,H,sm?0:-W*.21,sm?H*.2:-H*.01,W,H);cam.updateProjectionMatrix();const q=lq();D.forEach(({nm})=>{nm.userData.q=q});layKey='';measure();dirty=true}
+function measure(){vis=secs.map((s,n)=>n).filter(n=>!secs[n].hidden);mids=vis.map(n=>secs[n].offsetTop+secs[n].offsetHeight/2)} // vis: ช่องที่แสดงอยู่ ชี้ไปที่ stops
+const css=()=>{cv.style.background=`linear-gradient(#${sky.t.getHexString()},#${sky.b.getHexString()})`;S.fog.color.copy(sky.b)};
+function mood(d){ // สีฟ้าและพื้นตามสาย
+ const t=new THREE.Color(dk?'#1a1450':'#6ccbff'),b=new THREE.Color(dk?'#5a43a0':'#dff5ff'),o={duration:calm||!d?0:.9,onUpdate(){css();dirty=true}};
+ gsap.to(sky.t,{r:t.r,g:t.g,b:t.b,...o});gsap.to(sky.b,{r:b.r,g:b.g,b:b.b,...o});
+ [...zones,land.material].forEach((z,k)=>{const q=new THREE.Color(dk?['#4a4596','#403b87','#4a4596','#403b87','#4a4596','#383379'][k]:['#c9f3a8','#aee892','#c9f3a8','#aee892','#c9f3a8','#9fe08c'][k]);z.envMapIntensity=dk?.1:.25;gsap.to(z.color,{r:q.r,g:q.g,b:q.b,duration:o.duration})});
+ zlab.forEach(z=>z.color.set(dk?'#c3bcff':'#3f8a4c'));road.color.set(dk?'#6a62bb':'#aaa6e0');dash.color.set(dk?'#a79ff0':'#ffffff');winM.color.set(dk?'#ffdf80':'#f2fcff')}
+// ตึกและรางที่ไม่ใช้ค่อย ๆ จมลงพื้น แล้วโผล่กลับขึ้นมาเมื่อต้องใช้ ป้ายกับเมฆจางหาย
+const redraw=()=>{dirty=true};
+D.forEach(d=>[d.g,...d.shells.map(p=>p[0])].forEach(o=>o.userData.y0=o.position.y));[walks,fsign].forEach(o=>o.userData.y0=0);
+function lift(o,on,now,wait=0,deep=34,end){const u=o.userData;if((u.up??true)===on&&!now)return;u.up=on;
+ if(calm||now){gsap.killTweensOf(o.position);o.visible=on;o.position.y=u.y0;end?.();return}
+ if(on){if(!o.visible){o.visible=true;o.position.y=u.y0-deep}gsap.to(o.position,{y:u.y0,duration:.8,delay:wait,ease:'power3.out',overwrite:true,onUpdate:redraw})}
+ else gsap.to(o.position,{y:u.y0-deep,duration:1,delay:wait,ease:'power2.in',overwrite:true,onUpdate:redraw,onComplete(){o.visible=false;end?.();dirty=true}})}
+function fade(mats,objs,on,to=1){if(on)objs.forEach(o=>o.visible=true);const end=()=>{objs.forEach(o=>o.visible=on);dirty=true};if(calm){mats.forEach(m=>m.opacity=on?to:0);end();return}
+ gsap.to(mats,{opacity:on?to:0,duration:on?.6:.35,delay:on?.5:0,overwrite:true,onUpdate:redraw,onComplete:end})}
+// ---------- ป้ายบนแผนที่ ----------
+let layKey='',hot=-1,foc=-1;
+const full=j=>j===hot||W>=1000&&(foc<0||LINES[j].g===GROUPS[foc][0]),lit=j=>hot>=0?j===hot:foc<0||LINES[j].g===GROUPS[foc][0];
+function put(nm){const u=nm.userData,z=u.z??1,w=u.full?u.big[1]:1,c=u.full?u.cb:u.cd;if(!c)return;nm.scale.set(u.q*w*z,u.q*z,1);nm.center.set(.5-(.5-c[0])/z,.5-(.5-c[1])/z)}
+function lay(s){const key=[W,H,stops.indexOf(s),foc].join();if(key===layKey)return;layKey=key;
+ const p0=cam.position.clone(),q0=cam.quaternion.clone(),v=V(0,0,0),B=[];cam.position.copy(s.pos).sub(s.at).multiplyScalar(far*(sm?1.66:1)).add(s.at);cam.lookAt(s.at);cam.updateMatrixWorld();
+ D.forEach(({nm},j)=>{const u=nm.userData,keep=hot;hot=-1;const f=full(j);hot=keep;v.copy(nm.position).project(cam);const px=u.q*cam.projectionMatrix.elements[5]*H/2,x=(v.x+1)/2*W,b=(1-v.y)/2*H,
+  at0=w=>{const l=Math.max(W>1000&&s===stops[0]&&v.y>-.35?Math.max(W*.04,16)+436:8,Math.min(W-w-8,x-w/2));return Math.max(W>1000?-90/w:0,Math.min(1,(x-l)/w))};
+  u.cd=[at0(px),0];u.cb=[at0(px*u.big[1]),0];if(W>=1000){const w=f?px*u.big[1]:px,c=f?u.cb:u.cd;B.push({c,h:px,w,l:x-c[0]*w,b,i:B.length&1})}});
+ const O=[];B.sort((a,b)=>a.i-b.i||b.b-a.b).forEach(o=>{let y=o.b;for(let n=0;n<6;n++)O.forEach(p=>{if(o.l<p.l+p.w+3&&p.l<o.l+o.w+3&&y>p.y-p.h-3&&y-o.h<p.y+3)y=p.y-p.h-3});o.y=y;O.push(o);o.c[1]=(y-o.b)/o.h});
+ cam.position.copy(p0);cam.quaternion.copy(q0);cam.updateMatrixWorld();D.forEach(({nm},j)=>{const u=nm.userData;if(u.full===undefined){u.full=full(j);nm.material.map=(u.full?u.big:u.dot)[0]}put(nm)});names()}
+// เปลี่ยนระหว่างป้ายเต็มกับหมุดไอคอน: ย่อลง สลับ แล้วขยายกลับ
+function names(){D.forEach(({nm},j)=>{const u=nm.userData,f=full(j),z=j===hot?1.14:1;nm.renderOrder=j===hot?6:5;if(u.to===z&&u.f===f)return;u.to=z;u.f=f;u.z??=1;gsap.killTweensOf(u,'z');const up=()=>{put(nm);dirty=true},swap2=()=>{u.full=f;nm.material.map=(f?u.big:u.dot)[0]};
+ if(calm){swap2();u.z=z;up()}else if(u.full!==f)gsap.to(u,{z:.2,duration:.12,ease:'power1.in',onUpdate:up,onComplete(){swap2();gsap.to(u,{z,duration:.24,ease:'power2.out',onUpdate:up})}});else gsap.to(u,{z,duration:.2,ease:'power2.out',onUpdate:up})})}
+let wide=true;
+function tone(k){ // ที่ Junior ร่วมและ Mid รางของทุกสายที่แยกจากห้องนั้นติดสีพร้อมกัน
+ const mute=new THREE.Color(dk?'#46505c':'#d9dde0');D.forEach((d,j)=>{const t=cur<0&&lit(j)||j===cur||(k===0||k===1)&&d.l.tr&&d.l.tr===LINES[cur].tr?d.base:mute;gsap.to(d.mat.color,{r:t.r,g:t.g,b:t.b,duration:calm?0:.6,overwrite:true,onUpdate(){dirty=true}});
+ // ดูทีละสาย: ซ่อนตึกและรางของสายอื่น เหลือเฉพาะรางที่แยกจากห้อง Junior เดียวกัน
+ const on=cur<0||t===d.base,was=d.g.visible,gap=cur<0?j%5*.05:Math.min(Math.abs(j-cur),NL-Math.abs(j-cur))*.03,want=n=>cur<0||j===cur||!n&&!!d.l.tr&&d.l.tr===LINES[cur].tr;
+ d.shells.forEach(([p,n])=>{if(p.parent!==d.g)lift(p,want(n),false,gap);else if(on)lift(p,want(n),!was,gap)});
+ lift(d.g,on,false,gap,34,()=>{if(!on)d.shells.forEach(([p,n])=>{if(p.parent===d.g)lift(p,want(n),true)})})});
+ if(wide!==cur<0){wide=cur<0;funfair(wide);lift(walks,wide,false,0,1);fade([cloudM],[clouds],wide,.92);fade(zlab,zlab,wide);fade(D.map(d=>d.nm.material),D.map(d=>d.nm),wide)}}
+function setLine(i){if(i===cur)return;cur=i;sg=-1;tone(-1);
+ D.forEach((d,j)=>{const on=i<0||i===j;d.rooms.forEach((r,k)=>{if(i<0){gsap.killTweensOf(r.scale);r.scale.set(1,1,1)}swap(r,i>=0&&(on||!k&&!!d.l.tr&&d.l.tr===LINES[i].tr))})});if(i>=0)rest(i);
+ if(i>=0)tcol.color.copy(D[i].base);train.forEach(g=>g.visible=i>=0);mood(true);}
+function station(q){if(q===sg)return;sg=q;const s=stops[q];pinA=null;tone(s.k);if(fsign)lift(fsign,s.line<0||LINES[s.line].id==='backend'||s.k===0&&LINES[s.line].id==='frontend',false,0,8);if(s.k<0)return;const r=D[s.line].rooms[s.k];furnish(s.line,s.k);pinA=r.userData.A;
+ pins.forEach((e,j)=>{e.lastChild.textContent=LINES[s.line].act[s.k][j];e.style.setProperty('--c',LINES[s.line].c);e.style.setProperty('--t',LINES[s.line].t)});
+ if(!calm)gsap.fromTo(r.scale,{y:.02},{y:1,duration:.8,ease:'back.out(1.5)',overwrite:true,onUpdate(){dirty=true}})}
+function go(now){
+ const y=scrollY+innerHeight/2;let i=0;while(i<mids.length-2&&y>mids[i+1])i++;
+ const f0=Math.min(1,Math.max(0,(y-mids[i])/(mids[i+1]-mids[i])));let f=gsap.utils.clamp(0,1,(f0-.2)/.6);f=f*f*(3-2*f);
+ const A=stops[vis[i]],B=stops[vis[i+1]],nr=f<.5?A:B,prev=cur;setLine(nr.line);station(vis[f<.5?i:i+1]);near=1-Math.min(1,Math.min(f,1-f)*6);if(nr.line<0)lay(nr);
+ P.lerpVectors(A.pos,B.pos,f);T.lerpVectors(A.at,B.at,f);P.sub(T).multiplyScalar(far*(sm?1+.66*((A.line<0?1-f:0)+(B.line<0?f:0)):1)).add(T);if(A.line===B.line)P.y+=Math.sin(f*Math.PI)*2.5;
+ const u=A.line===B.line?A.u+(B.u-A.u)*f:nr.u;if(prev!==cur)c.u=u;
+ gsap.to(c,{x:P.x,y:P.y,z:P.z,a:T.x,b:T.y,c:T.z,u,s:A.z+(B.z-A.z)*f,duration:now||calm?0:1,ease:'power2.out',overwrite:true,onUpdate(){dirty=true}});dirty=true}
+function paint(){dk=night();hemi.intensity=dk?1.050:1.250;hemi.color.set(dk?'#a9a2ff':'#ffffff');hemi.groundColor.set(dk?'#5a3f8f':'#e8c9dc');sun.intensity=dk?1.150:2.050;sun.color.set(dk?'#d3c2ff':'#fff0d9');solid.envMapIntensity=dk?.25:.4;cloudM.opacity=dk?.35:.92;const l=cur;cur=-2;setLine(l<-1?-1:l);mood(false);css();go(true)}
+size();paint();
+let out=0;
+function light(){names();if(cur<0)tone(-1);dirty=true}
+window.city={sync(){measure();go(false)},focus(n){foc=n;layKey='';hot=-1;light();go(false)},
+ // ออกจากป้ายแล้วรอสั้น ๆ ก่อนคืนสี จะได้ไม่วาบตอนเลื่อนจากป้ายหนึ่งไปอีกป้าย
+ hover(i){clearTimeout(out);if(i===hot||cur>=0&&i>=0)return;const f=()=>{hot=i;light()};i<0?out=setTimeout(f,160):f()}};
+{const rc=new THREE.Raycaster(),hit=e=>{if(cur>=0)return-1;rc.setFromCamera(new THREE.Vector2(e.clientX/W*2-1,1-e.clientY/H*2),cam);const h=rc.intersectObjects(D.map(d=>d.nm),false)[0];return h?D.findIndex(d=>d.nm===h.object):-1};
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const i=hit(e);cv.classList.toggle('hit',i>=0);city.hover(i)});cv.addEventListener('click',e=>{const i=hit(e);if(i>=0){city.hover(-1);nav.visit(LINES[i].id,true)}})}
+ScrollTrigger.create({trigger:'#main',start:0,end:'bottom top',onUpdate:()=>go(false),onRefresh:()=>{size();go(true)}});
+new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);
+if(!calm&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>gsap.to(m,{x:e.clientX/W-.5,y:e.clientY/H-.5,duration:1.1,ease:'power2.out',overwrite:true,onUpdate(){turn=true}}),{passive:true});
+if(!calm&&scrollY<50){const n=D[0].tg.attributes.position.count,o={v:0};D.forEach(d=>{d.nm.material.opacity=0;const L=d.g.children[2];L.scale.y=.001;gsap.to(L.scale,{y:1,duration:1.3,delay:.5,ease:'power2.out'});d.shells.forEach(([p,k])=>{p.scale.set(1,.001,1);const y=p.position.y;p.position.y=0;gsap.to(p.scale,{y:1,duration:.8,delay:.2+k*.26,ease:'back.out(1.3)'});gsap.to(p.position,{y,duration:.8,delay:.2+k*.26,ease:'back.out(1.3)'})})});
+ gsap.to(o,{v:1,duration:1.8,ease:'power1.inOut',onUpdate(){dirty=true;D.forEach(d=>[d.tg,d.tg2].forEach(g=>g.setDrawRange(0,Math.floor(n*o.v/24)*24)))}});gsap.to(D.map(d=>d.nm.material),{opacity:1,duration:.4,delay:1.9,onUpdate(){dirty=true}})}
+const q=V(0,0,0),X=V(0,0,0);
+gsap.ticker.add(()=>{const amb=!calm&&!still;const idle=!dirty&&!turn&&!amb||scrollY>mids[mids.length-1]+H*1.2;pace(!idle);if(idle)return;if(dirty)R.shadowMap.needsUpdate=true;dirty=turn=false;
+ q.set(c.x-c.a,c.y-c.b,c.z-c.c);X.set(-q.z,0,q.x).normalize();const L=q.length(),nr=Math.max(1,L*.18);if(Math.abs(cam.near-nr)>nr*.05){cam.near=nr;cam.updateProjectionMatrix()}cam.position.set(c.x,c.y,c.z).addScaledVector(X,-m.x*L*.16);cam.position.y-=m.y*L*.1;cam.lookAt(c.a,c.b,c.c);
+ sun.target.position.set(c.a,c.b,c.c);sun.position.set(c.a-X.x*70+q.x*.7/L*70,c.b+95,c.c-X.z*70+q.z*.7/L*70);const z=c.s*(sm?1.1:1),k=sun.shadow.camera;if(Math.abs(k.right-z)>.3){k.left=k.bottom=-z;k.right=k.top=z;k.near=1;k.far=330;k.updateProjectionMatrix()}
+ if(cur>=0){const cu=D[cur].cu,Q=cu.getLength();train.forEach((g,n)=>{const u=gsap.utils.clamp(.001,.999,c.u-(1+n*2.25)/Q);cu.getPointAt(u,g.position);g.lookAt(g.position.clone().add(cu.getTangentAt(u)))})}
+ if(!calm)live();R.render(S,cam);
+ // ป้ายชี้: ฉายจุด 3D ลงจอ แล้วดันไม่ให้ทับกัน
+ const done=[],x0=sm?6:Math.min(W*.5,W*.04+456)+14;
+ pins.forEach((e,j)=>{if(!pinA||near<=0){e.style.opacity=0;return}q.copy(pinA[j]).project(cam);const x=(q.x+1)/2*W,y=(1-q.y)/2*H,w=e.offsetWidth,h=e.offsetHeight;let lx=Math.max(x0,Math.min(W-w-8,x-w*(sm?.5:[.8,.25,.5][j]))),ly=y-h-(sm?20:34);
+  for(let n=0;n<4;n++)for(const o of done)if(lx<o[0]+o[2]+6&&lx+w+6>o[0]&&ly<o[1]+o[3]+6&&ly+h+6>o[1])ly=o[1]-h-7;ly=Math.max(sm?116:62,ly);done.push([lx,ly,w,h]);
+  e.style.opacity=near;e.style.transform=`translate(${lx}px,${ly}px)`;e.style.setProperty('--x',Math.max(8,Math.min(w-8,x-lx))+'px');e.style.setProperty('--h',Math.max(0,y-ly-h)+'px')})});
+})();
+}
+</script>
+</body>
+</html>
